@@ -72,6 +72,7 @@ These are separate from the chronological VFM + Linear table. Both sets use the 
 | `CPTFormer`[\[19\]](#ref-detector-cptformer) | [51.41%](runs/additional-detectors/cptformer/val_mscoco_sd14.json) | [50.62%](runs/additional-detectors/cptformer/val_post_2026-08-19_sd14.json) | 96.48% | 4.76% | 0.5248 |
 | `SICA (train)`[\[20\]](#ref-detector-sica-train) | [77.75%](runs/additional-detectors/sica_train/val_mscoco_sd14.json) | [66.93%](runs/additional-detectors/sica_train/val_post_2026-08-19_sd14.json) | 86.38% | 47.48% | 0.7567 |
 | `ForensicConcept (DINOv3)`[\[21\]](#ref-detector-forensicconcept-dino) | [64.23%](runs/additional-detectors/forensicconcept_dino/val_mscoco_sd14.json) | [53.18%](runs/additional-detectors/forensicconcept_dino/val_post_2026-08-19_sd14.json) | 96.02% | 10.34% | 0.6007 |
+| `ForensicConcept (CLIP)`[\[21\]](#ref-detector-forensicconcept-dino) | [74.06%](runs/additional-detectors/forensicconcept_clip/val_mscoco_sd14.json) | [63.86%](runs/additional-detectors/forensicconcept_clip/val_post_2026-08-19_sd14.json) | 76.66% | 51.06% | 0.6801 |
 
 ## References
 

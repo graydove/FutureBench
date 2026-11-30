@@ -18,15 +18,15 @@ Checkpoint dates below are documented weight upload or commit dates for the meas
 | `CPTFormer`[\[19\]](README.md#ref-detector-cptformer) | Not verified | [51.41%](runs/additional-detectors/cptformer/val_mscoco_sd14.json) | 98.48% | 4.34% | 0.5742 | [50.62%](runs/additional-detectors/cptformer/val_post_2026-08-19_sd14.json) | 96.48% | 4.76% | 0.5248 | Native preprocessing with deterministic per-image blur seed |
 | `SICA (train)`[\[20\]](README.md#ref-detector-sica-train) | Not verified | [77.75%](runs/additional-detectors/sica_train/val_mscoco_sd14.json) | 97.80% | 57.70% | 0.9295 | [66.93%](runs/additional-detectors/sica_train/val_post_2026-08-19_sd14.json) | 86.38% | 47.48% | 0.7567 | Train checkpoint, not the full-data variant |
 | `ForensicConcept (DINOv3)`[\[21\]](README.md#ref-detector-forensicconcept-dino) | Not verified | [64.23%](runs/additional-detectors/forensicconcept_dino/val_mscoco_sd14.json) | 99.72% | 28.74% | 0.8116 | [53.18%](runs/additional-detectors/forensicconcept_dino/val_post_2026-08-19_sd14.json) | 96.02% | 10.34% | 0.6007 | DINOv3 ViT-L/16 stage-2 checkpoint and DINOv3 concept codebook |
+| `ForensicConcept (CLIP)`[\[21\]](README.md#ref-detector-forensicconcept-dino) | Not verified | [74.06%](runs/additional-detectors/forensicconcept_clip/val_mscoco_sd14.json) | 97.78% | 50.34% | 0.8471 | [63.86%](runs/additional-detectors/forensicconcept_clip/val_post_2026-08-19_sd14.json) | 76.66% | 51.06% | 0.6801 | CLIP stage-2 checkpoint and CLIP concept codebook |
 
 **MSCOCO interpretation.** The [DDA paper](https://arxiv.org/html/2505.14359v2#S4.SS1) uses MSCOCO-based training data and separately evaluates reconstructions of MSCOCO validation photographs. Its MSCOCO-SD14 result is a dataset-family control, not evidence of new-source transfer or proof of exact sample overlap.
 
-Published 10 configurations on both splits. The local audit recomputed confusion matrices and AUROC from the per-image scores before export. This release includes metrics and score checksums, not the input images or the full additional-detector score files.
+Published 11 configurations on both splits. The local audit recomputed confusion matrices and AUROC from the per-image scores before export. This release includes metrics and score checksums, not the input images or the full additional-detector score files.
 
 ## Runs Without a Verified Pair of Results
 
 - B-Free (DINOv2-reg4): pending.
-- ForensicConcept (CLIP): pending.
 - GenSign: pending.
 - PGC (joint): pending.
 - DoU: pending.

@@ -1,0 +1,49 @@
+{
+  "detector": "forensicconcept_clip",
+  "split": "val_mscoco_sd14",
+  "dataset_manifest_sha256": "acb027aec360a51d36a1fec4f4d0f1fe129f815dbd0dda0e88013fd57261ebae",
+  "count": 10000,
+  "correct": 7406,
+  "accuracy": 0.7406,
+  "real_recall": 0.9778,
+  "fake_recall": 0.5034,
+  "auroc": 0.84713008,
+  "confusion_rows_true_cols_pred_real_fake": [
+    [
+      4889,
+      111
+    ],
+    [
+      2483,
+      2517
+    ]
+  ],
+  "threshold": 0.5,
+  "prediction_sha256": "f5005a6d38f1f56a29dfe333878d58666c84b6176d671f72f55486b07caf13bb",
+  "assets": {
+    "checkpoint": {
+      "filename": "clip_vitl14_codebook_stage2.pth",
+      "sha256": "a81ebec9281aca3db4b0d88254d25424f37d5d498ae2c405eb6a5be4748dc498"
+    },
+    "concept_matrix_path": {
+      "filename": "dinov3_concept_matrix.npy",
+      "sha256": "9e6ce224d223dab804648bb46a9cc405bfef4cfcb13dc9cc21ad7fd94935959c"
+    },
+    "clip_model_path": {
+      "filename": "ViT-L-14.pt",
+      "sha256": "b8cca3fd41ae0c99ba7e8951adf17d267cdb84cd88be6f7c2e0eca1737a03836"
+    },
+    "codebook_path": {
+      "filename": "cleandift_codebook.npy",
+      "sha256": "0a7cd9555750c5f08b1db0a5a2dc0d866ef195fcd05210bffe53b2c82cdc87ab"
+    }
+  },
+  "torch_version": "2.12.0+cu132",
+  "batch_size": 32,
+  "test_calibration": false,
+  "display_name": "ForensicConcept (CLIP)",
+  "reference_url": "https://arxiv.org/abs/2606.07034",
+  "protocol_note": "CLIP stage-2 checkpoint and CLIP concept codebook",
+  "weights_upload_date_utc": null,
+  "weights_date_evidence": null
+}
