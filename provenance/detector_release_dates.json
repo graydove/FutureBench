@@ -2,72 +2,72 @@
   "clip-vit-large-patch14": {
     "date_utc": "2022-01-26",
     "source": "https://github.com/openai/CLIP/commit/67fc250eb6aa84ef9ad19a020e3f8eb4e698feb4",
-    "basis": "官方权重发布记录"
+    "basis": "Official weight release record"
   },
   "dinov3-vitl16-pretrain-lvd1689m": {
     "date_utc": "2025-08-14",
     "source": "https://ai.meta.com/blog/dinov3-self-supervised-vision-model/",
-    "basis": "官方权重发布记录"
+    "basis": "Official weight release record"
   },
   "dinov3-vith16plus-pretrain-lvd1689m": {
     "date_utc": "2025-08-14",
     "source": "https://ai.meta.com/blog/dinov3-self-supervised-vision-model/",
-    "basis": "官方权重发布记录"
+    "basis": "Official weight release record"
   },
   "dinov3-vit7b16-pretrain-lvd1689m": {
     "date_utc": "2025-08-14",
     "source": "https://ai.meta.com/blog/dinov3-self-supervised-vision-model/",
-    "basis": "官方权重发布记录"
+    "basis": "Official weight release record"
   },
   "lingbot-vision-vit-giant": {
     "date_utc": "2026-07-06",
     "source": "https://huggingface.co/robbyant/lingbot-vision-vit-giant/commit/7ca14190a041ddc2ce901aadd41afe6b7e831133",
-    "basis": "官方权重发布记录"
+    "basis": "Official weight release record"
   },
   "metaclip-2-worldwide-huge-378": {
     "date_utc": "2025-08-25",
     "source": "https://github.com/facebookresearch/MetaCLIP#updates",
-    "basis": "明确公开公告日"
+    "basis": "Date of the explicit public announcement"
   },
   "MoEViE-H14-448": {
     "date_utc": "2026-08-19",
     "source": "https://huggingface.co/facebook/MoEViE-H14-448/commit/9c5a613df3855620dd3ac9c1eeef3de65962d90a",
-    "basis": "官方权重发布记录"
+    "basis": "Official weight release record"
   },
   "PE-Core-G14-448": {
     "date_utc": "2025-04-17",
     "source": "https://ai.meta.com/blog/meta-fair-updates-perception-localization-reasoning/",
-    "basis": "官方权重发布记录"
+    "basis": "Official weight release record"
   },
   "siglip2-giant-opt-patch16-384": {
     "date_utc": "2025-02-21",
     "source": "https://huggingface.co/blog/siglip2#tldr",
-    "basis": "明确公开公告日"
+    "basis": "Date of the explicit public announcement"
   },
   "vjepa2-vitg-fpc64-384": {
     "date_utc": "2025-06-11",
     "source": "https://ai.meta.com/blog/v-jepa-2-world-model-benchmarks/",
-    "basis": "官方权重发布记录"
+    "basis": "Official weight release record"
   },
   "C-RADIOv4-H": {
     "date_utc": "2026-01-27",
     "source": "https://huggingface.co/nvidia/C-RADIOv4-H#release-date",
-    "basis": "官方权重发布记录"
+    "basis": "Official weight release record"
   },
   "PE-Spatial-G14-448": {
     "date_utc": "2025-04-17",
     "source": "https://ai.meta.com/blog/meta-fair-updates-perception-localization-reasoning/",
-    "basis": "官方权重发布记录"
+    "basis": "Official weight release record"
   },
   "tipsv2-g14": {
     "date_utc": "2026-04-09",
     "source": "https://huggingface.co/google/tipsv2-g14/commits/main",
-    "basis": "官方权重发布记录"
+    "basis": "Official weight release record"
   },
   "HybridDet": {
     "date_utc": "2026-05-21",
     "source": "https://github.com/graydove/HybridDet/commit/c0d59487d56909d51e986011236f252a12f0a211",
-    "basis": "官方双专家权重与路由首发提交日",
+    "basis": "Initial official commit containing both expert checkpoints and routing code",
     "release_commit": "c0d59487d56909d51e986011236f252a12f0a211",
     "commit_utc": "2026-05-21T07:30:51Z",
     "paper_online_date": "2026-11-06",

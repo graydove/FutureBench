@@ -1,10 +1,10 @@
-# MSCOCO-SD14：Linear（冻结骨干 + 已训练线性头）
+# MSCOCO-SD14: Linear Probes on Frozen Backbones
 
-13 个模型复用 Flickr Linear 的**同一历史 checkpoint**，只在此前发布的 MSCOCO-SD14 PNG 对照集上评估；无重训、无校准、无 JPEG 重编码。这不是旧版 MSCOCO 的原假图：假图与 Flickr 一样用 SD 1.4 VAE 从真图重建。
+The 13 runs reuse the exact same checkpoints as the Flickr Linear evaluation. The MSCOCO-SD14 control uses source photos from the prior MSCOCO validation set and SD 1.4 VAE reconstructions of those photos, not the prior validation set's fake images. No retraining, calibration, or JPEG re-encoding was performed.
 
-[数据与推理协议](PROTOCOL.md) · [配对清单](val_mscoco_sd14/manifest.jsonl) · [同头 Flickr 结果](RESULTS_VAL_FLICKR_LINEAR.md)
+[Protocol](PROTOCOL.md#linear) · [Paired manifest](val_mscoco_sd14/manifest.jsonl) · [Same-head Flickr results](RESULTS_VAL_FLICKR_LINEAR.md) · [References](README.md#references)
 
-| VFM | Acc | 正确数 | 真图召回 | 假图召回 |
+| Backbone | Accuracy | Correct | Real Recall | Fake Recall |
 | --- | ---: | ---: | ---: | ---: |
 | clip-vit-large-patch14 | [79.49%](runs/linear-val-mscoco/results/clip-vit-large-patch14.json) | 7,949 / 10,000 | 79.74% | 79.24% |
 | dinov3-vitl16-pretrain-lvd1689m | [71.03%](runs/linear-val-mscoco/results/dinov3-vitl16-pretrain-lvd1689m.json) | 7,103 / 10,000 | 71.28% | 70.78% |
@@ -20,4 +20,4 @@
 | PE-Spatial-G14-448 | [97.79%](runs/linear-val-mscoco/results/PE-Spatial-G14-448.json) | 9,779 / 10,000 | 98.30% | 97.28% |
 | tipsv2-g14 | [74.43%](runs/linear-val-mscoco/results/tipsv2-g14.json) | 7,443 / 10,000 | 73.28% | 75.58% |
 
-13 个骨干等权平均：**81.73%**。
+Equal-weight mean accuracy across 13 backbones: **81.73%**.

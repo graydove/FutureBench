@@ -143,17 +143,33 @@ def main():
         assert found[model, "Linear", COCO]["checkpoint_sha256"] == found[model, "Linear", FLICKR]["checkpoint_sha256"]
     readme = path("README.md").read_text()
     assert readme.startswith("# FutureBench: Benchmarking and Improving Temporal Generalization in AI-Generated Image Detection\n")
-    assert "Flickr 假图最早公开发布日期" not in readme
-    section = readme.split("## FutureBench 主表", 1)[1].split("## Results at a glance", 1)[0]
+    visible = re.sub(r"<!--.*?-->", "", readme, flags=re.S)
+    assert "## Results at a glance" not in visible
+    assert re.search(r"<!--\s*## Results at a glance\b.*?-->", readme, re.S)
+    section = visible.split("## FutureBench\n", 1)[1].split("## Temporal Separation", 1)[0]
+    refs = visible.split("## References\n", 1)[1]
+    anchors = set(re.findall(r'<a name="(ref-[a-z0-9-]+)"></a>', refs))
+    assert len(anchors) == 11
+    names = [n.removesuffix(" + Linear") for n in re.findall(r"^\| `([^`]+)` \|", section, re.M)]
+    assert len(names) == len(set(names)) == 14 and names[-1] == "HybridDet"
+    assert set(names) == set(dates_release)
+    ordered_dates = [dates_release[n]["date_utc"] for n in names[:-1]]
+    assert ordered_dates == sorted(ordered_dates)
+    referenced = set()
     for model, release in dates_release.items():
         method = "HybridDet" if model == "HybridDet" else "Linear"
         title = model if model == "HybridDet" else f"{model} + Linear"
         rows = [r for r in section.splitlines() if r.startswith(f"| `{title}` |")]
         assert len(rows) == 1 and release["date_utc"] in rows[0]
+        links = re.findall(r"\[\d+\]\(#(ref-[a-z0-9-]+)\)", rows[0])
+        assert len(links) == 1 and links[0] in anchors
+        referenced.add(links[0])
         for split in (COCO, FLICKR):
             assert f"{found[model, method, split]['accuracy']:.2%}" in rows[0]
-    assert "—" not in readme.split("## Results at a glance", 1)[1].split("## Flickr-Validation", 1)[0]
-    print("Verified: 14 main-table detectors, 54 results, 20,000 HybridDet scores, 5,000 Flickr timestamps.")
+    assert referenced == anchors
+    for p in (*ROOT.glob("*.md"), path("provenance/detector_release_dates.json")):
+        assert not re.search(r"[\u3400-\u9fff]", p.read_text()), p
+    print("Verified: 14 dated detectors, 11 linked references, 54 results, 20,000 HybridDet scores, 5,000 Flickr timestamps.")
 
 
 if __name__ == "__main__":
