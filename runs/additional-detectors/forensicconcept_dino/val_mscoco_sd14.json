@@ -1,0 +1,53 @@
+{
+  "detector": "forensicconcept_dino",
+  "split": "val_mscoco_sd14",
+  "dataset_manifest_sha256": "acb027aec360a51d36a1fec4f4d0f1fe129f815dbd0dda0e88013fd57261ebae",
+  "count": 10000,
+  "correct": 6423,
+  "accuracy": 0.6423,
+  "real_recall": 0.9972,
+  "fake_recall": 0.2874,
+  "auroc": 0.81158756,
+  "confusion_rows_true_cols_pred_real_fake": [
+    [
+      4986,
+      14
+    ],
+    [
+      3563,
+      1437
+    ]
+  ],
+  "threshold": 0.5,
+  "prediction_sha256": "edf0f7cdb49b8fd13f9d947397e33ec17824ea0d5f8af019e9679943836c8bfb",
+  "assets": {
+    "checkpoint": {
+      "filename": "dinov3_vitl16_concept_stage2.pth",
+      "sha256": "99162dbf6a56610be5a8bb9fa27e62311f723d0a4f34e384b084e76085491aad"
+    },
+    "concept_matrix_path": {
+      "filename": "dinov3_concept_matrix.npy",
+      "sha256": "9e6ce224d223dab804648bb46a9cc405bfef4cfcb13dc9cc21ad7fd94935959c"
+    },
+    "dinov3_weights": {
+      "filename": "model.safetensors",
+      "sha256": "dcb2e45127cccbf1601e5f42fef165eea275c8e5213197e8dcf3f48822718179"
+    },
+    "clip_model_path": {
+      "filename": "ViT-L-14.pt",
+      "sha256": "b8cca3fd41ae0c99ba7e8951adf17d267cdb84cd88be6f7c2e0eca1737a03836"
+    },
+    "codebook_path": {
+      "filename": "cleandift_codebook.npy",
+      "sha256": "0a7cd9555750c5f08b1db0a5a2dc0d866ef195fcd05210bffe53b2c82cdc87ab"
+    }
+  },
+  "torch_version": "2.12.0+cu132",
+  "batch_size": 32,
+  "test_calibration": false,
+  "display_name": "ForensicConcept (DINOv3)",
+  "reference_url": "https://arxiv.org/abs/2606.07034",
+  "protocol_note": "DINOv3 ViT-L/16 stage-2 checkpoint and DINOv3 concept codebook",
+  "weights_upload_date_utc": null,
+  "weights_date_evidence": null
+}

@@ -71,6 +71,7 @@ These are separate from the chronological VFM + Linear table. Both sets use the 
 | `GAPL`[\[18\]](#ref-detector-gapl) | [97.40%](runs/additional-detectors/gapl/val_mscoco_sd14.json) | [89.01%](runs/additional-detectors/gapl/val_post_2026-08-19_sd14.json) | 80.88% | 97.14% | 0.9757 |
 | `CPTFormer`[\[19\]](#ref-detector-cptformer) | [51.41%](runs/additional-detectors/cptformer/val_mscoco_sd14.json) | [50.62%](runs/additional-detectors/cptformer/val_post_2026-08-19_sd14.json) | 96.48% | 4.76% | 0.5248 |
 | `SICA (train)`[\[20\]](#ref-detector-sica-train) | [77.75%](runs/additional-detectors/sica_train/val_mscoco_sd14.json) | [66.93%](runs/additional-detectors/sica_train/val_post_2026-08-19_sd14.json) | 86.38% | 47.48% | 0.7567 |
+| `ForensicConcept (DINOv3)`[\[21\]](#ref-detector-forensicconcept-dino) | [64.23%](runs/additional-detectors/forensicconcept_dino/val_mscoco_sd14.json) | [53.18%](runs/additional-detectors/forensicconcept_dino/val_post_2026-08-19_sd14.json) | 96.02% | 10.34% | 0.6007 |
 
 ## References
 
@@ -137,3 +138,6 @@ These are the primary publications for the tested method families. For checkpoin
 
 <a name="ref-detector-sica-train"></a>
 **[20] SICA.** *[Can We Build a Monolithic Model for Fake Image Detection? SICA: Semantic-Induced Constrained Adaptation for Unified-Yet-Discriminative Artifact Feature Space Reconstruction](https://proceedings.mlr.press/v306/du26g.html)*. ICML 2026.
+
+<a name="ref-detector-forensicconcept-dino"></a>
+**[21] ForensicConcept.** *[ForensicConcept: Transferable Forensic Concepts for AIGI Detection](https://arxiv.org/abs/2606.07034)*. ICML 2026.
