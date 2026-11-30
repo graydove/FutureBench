@@ -1,0 +1,37 @@
+{
+  "detector": "dou",
+  "split": "val_mscoco_sd14",
+  "dataset_manifest_sha256": "acb027aec360a51d36a1fec4f4d0f1fe129f815dbd0dda0e88013fd57261ebae",
+  "count": 10000,
+  "correct": 9972,
+  "accuracy": 0.9972,
+  "real_recall": 1.0,
+  "fake_recall": 0.9944,
+  "auroc": 0.99998968,
+  "confusion_rows_true_cols_pred_real_fake": [
+    [
+      5000,
+      0
+    ],
+    [
+      28,
+      4972
+    ]
+  ],
+  "threshold": 0.5,
+  "prediction_sha256": "3adeee6e31b10eaecfdd2d5c010359c0e0462a5c4b6528de6206508091d07b9c",
+  "assets": {
+    "checkpoint": {
+      "filename": "dou_best.pth",
+      "sha256": "8c72da178616ed0405d027fd6375ff88e78cb66047667cf17000a5b5b6a6f6c1"
+    }
+  },
+  "torch_version": "2.12.0+cu132",
+  "batch_size": 32,
+  "test_calibration": false,
+  "display_name": "DoU",
+  "reference_url": "https://openaccess.thecvf.com/content/CVPR2026/papers/He_Diversity_over_Uniformity_Rethinking_Representation_in_Generated_Image_Detection_CVPR_2026_paper.pdf",
+  "protocol_note": "Released detector checkpoint",
+  "weights_upload_date_utc": null,
+  "weights_date_evidence": null
+}

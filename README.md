@@ -76,6 +76,7 @@ These are separate from the chronological VFM + Linear table. Both sets use the 
 | `B-Free (DINOv2-reg4)`[\[22\]](#ref-detector-bfree) | [99.29%](runs/additional-detectors/bfree/val_mscoco_sd14.json) | [96.37%](runs/additional-detectors/bfree/val_post_2026-08-19_sd14.json) | 93.48% | 99.26% | 0.9965 |
 | `GenSign`[\[23\]](#ref-detector-gensign) | [99.79%](runs/additional-detectors/gensign/val_mscoco_sd14.json) | [93.22%](runs/additional-detectors/gensign/val_post_2026-08-19_sd14.json) | 86.44% | 100.00% | 0.9963 |
 | `PGC (joint)`[\[24\]](#ref-detector-pgc) | [82.69%](runs/additional-detectors/pgc/val_mscoco_sd14.json) | [87.21%](runs/additional-detectors/pgc/val_post_2026-08-19_sd14.json) | 85.34% | 89.08% | 0.9626 |
+| `DoU`[\[25\]](#ref-detector-dou) | [99.72%](runs/additional-detectors/dou/val_mscoco_sd14.json) | [99.72%](runs/additional-detectors/dou/val_post_2026-08-19_sd14.json) | 99.48% | 99.96% | 0.9999 |
 
 ## References
 
@@ -154,3 +155,6 @@ These are the primary publications for the tested method families. For checkpoin
 
 <a name="ref-detector-pgc"></a>
 **[24] PGC.** *[PGC: Peak-Guided Calibration for Generalizable AI-Generated Image Detection](https://arxiv.org/abs/2605.21207)*. ICML 2026.
+
+<a name="ref-detector-dou"></a>
+**[25] DoU.** *[Diversity over Uniformity: Rethinking Representation in Generated Image Detection](https://openaccess.thecvf.com/content/CVPR2026/papers/He_Diversity_over_Uniformity_Rethinking_Representation_in_Generated_Image_Detection_CVPR_2026_paper.pdf)*. CVPR 2026.
