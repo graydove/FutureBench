@@ -23,12 +23,12 @@ Checkpoint dates below are documented weight upload or commit dates for the meas
 | `GenSign`[\[23\]](README.md#ref-detector-gensign) | Not verified | [99.79%](runs/additional-detectors/gensign/val_mscoco_sd14.json) | 99.86% | 99.72% | 0.9994 | [93.22%](runs/additional-detectors/gensign/val_post_2026-08-19_sd14.json) | 86.44% | 100.00% | 0.9963 | Dual-stream detector and denoising extractor |
 | `PGC (joint)`[\[24\]](README.md#ref-detector-pgc) | Not verified | [82.69%](runs/additional-detectors/pgc/val_mscoco_sd14.json) | 99.16% | 66.22% | 0.9904 | [87.21%](runs/additional-detectors/pgc/val_post_2026-08-19_sd14.json) | 85.34% | 89.08% | 0.9626 | Single detector trained jointly on ProGAN and SD v1.4 sources |
 | `DoU`[\[25\]](README.md#ref-detector-dou) | Not verified | [99.72%](runs/additional-detectors/dou/val_mscoco_sd14.json) | 100.00% | 99.44% | 1.0000 | [99.72%](runs/additional-detectors/dou/val_post_2026-08-19_sd14.json) | 99.48% | 99.96% | 0.9999 | Released detector checkpoint |
+| `OmniAID (DINO v2 checkpoint)`[\[26\]](README.md#ref-detector-omniaid) | Not verified | [93.56%](runs/additional-detectors/omniaid/val_mscoco_sd14.json) | 98.90% | 88.22% | 0.9889 | [52.65%](runs/additional-detectors/omniaid/val_post_2026-08-19_sd14.json) | 98.72% | 6.58% | 0.6898 | DINO-family v2 checkpoint, not the CLIP variant |
 
 **MSCOCO interpretation.** The [DDA paper](https://arxiv.org/html/2505.14359v2#S4.SS1) uses MSCOCO-based training data and separately evaluates reconstructions of MSCOCO validation photographs. Its MSCOCO-SD14 result is a dataset-family control, not evidence of new-source transfer or proof of exact sample overlap.
 
-Published 15 configurations on both splits. The local audit recomputed confusion matrices and AUROC from the per-image scores before export. This release includes metrics and score checksums, not the input images or the full additional-detector score files.
+Published 16 configurations on both splits. The local audit recomputed confusion matrices and AUROC from the per-image scores before export. This release includes metrics and score checksums, not the input images or the full additional-detector score files.
 
 ## Runs Without a Verified Pair of Results
 
-- OmniAID (DINO v2 checkpoint): pending.
 - PROBE (DINOv2): pending.

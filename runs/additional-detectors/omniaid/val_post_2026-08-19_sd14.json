@@ -1,0 +1,37 @@
+{
+  "detector": "omniaid",
+  "split": "val_post_2026-08-19_sd14",
+  "dataset_manifest_sha256": "36b93fd4a4ba0358e6626c72460655ba1012847eccd1f2f45a877eedc31f2e3e",
+  "count": 10000,
+  "correct": 5265,
+  "accuracy": 0.5265,
+  "real_recall": 0.9872,
+  "fake_recall": 0.0658,
+  "auroc": 0.6898403,
+  "confusion_rows_true_cols_pred_real_fake": [
+    [
+      4936,
+      64
+    ],
+    [
+      4671,
+      329
+    ]
+  ],
+  "threshold": 0.5,
+  "prediction_sha256": "5eb41f2bccaf9cd3511e2c28e064ba89a7d19c49f0795cb49ceec069acd1d278",
+  "assets": {
+    "checkpoint": {
+      "filename": "omniaid_dino_v2.pth",
+      "sha256": "8135cf83a7acbd3d88e457062f7ad693b1f2e27ffc8d5ae7ec73fcb5de806ea9"
+    }
+  },
+  "torch_version": "2.12.0+cu132",
+  "batch_size": 32,
+  "test_calibration": false,
+  "display_name": "OmniAID (DINO v2 checkpoint)",
+  "reference_url": "https://arxiv.org/abs/2511.08423",
+  "protocol_note": "DINO-family v2 checkpoint, not the CLIP variant",
+  "weights_upload_date_utc": null,
+  "weights_date_evidence": null
+}
