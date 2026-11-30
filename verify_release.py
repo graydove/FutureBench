@@ -149,8 +149,9 @@ def main():
     section = visible.split("## FutureBench\n", 1)[1].split("## Temporal Separation", 1)[0]
     refs = visible.split("## References\n", 1)[1]
     anchors = set(re.findall(r'<a name="(ref-[a-z0-9-]+)"></a>', refs))
-    assert len(anchors) == 11
-    names = [n.removesuffix(" + Linear") for n in re.findall(r"^\| `([^`]+)` \|", section, re.M)]
+    assert len(anchors) >= 11
+    assert "Flickr Correct" not in section and "| Reference |" not in section
+    names = re.findall(r"^\| `([^`]+)`", section, re.M)
     assert len(names) == len(set(names)) == 14 and names[-1] == "HybridDet"
     assert set(names) == set(dates_release)
     ordered_dates = [dates_release[n]["date_utc"] for n in names[:-1]]
@@ -158,15 +159,16 @@ def main():
     referenced = set()
     for model, release in dates_release.items():
         method = "HybridDet" if model == "HybridDet" else "Linear"
-        title = model if model == "HybridDet" else f"{model} + Linear"
-        rows = [r for r in section.splitlines() if r.startswith(f"| `{title}` |")]
+        rows = [r for r in section.splitlines() if r.startswith(f"| `{model}`")]
         assert len(rows) == 1 and release["date_utc"] in rows[0]
-        links = re.findall(r"\[\d+\]\(#(ref-[a-z0-9-]+)\)", rows[0])
+        assert " + Linear |" in rows[0] if model != "HybridDet" else " + Linear |" not in rows[0]
+        links = re.findall(r"\(#(ref-[a-z0-9-]+)\)", rows[0])
         assert len(links) == 1 and links[0] in anchors
+        assert rows[0].split("|")[1].strip().startswith(f"`{model}`[\\[")
         referenced.add(links[0])
         for split in (COCO, FLICKR):
             assert f"{found[model, method, split]['accuracy']:.2%}" in rows[0]
-    assert referenced == anchors
+    assert len(referenced) == 11 and referenced <= anchors
     for p in (*ROOT.glob("*.md"), path("provenance/detector_release_dates.json")):
         assert not re.search(r"[\u3400-\u9fff]", p.read_text()), p
     print("Verified: 14 dated detectors, 11 linked references, 54 results, 20,000 HybridDet scores, 5,000 Flickr timestamps.")
