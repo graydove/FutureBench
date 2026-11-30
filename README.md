@@ -67,6 +67,7 @@ These are separate from the chronological VFM + Linear table. Both sets use the 
 | `BCNet`[\[14\]](#ref-detector-bcnet) | [65.77%](runs/additional-detectors/bcnet/val_mscoco_sd14.json) | [52.32%](runs/additional-detectors/bcnet/val_post_2026-08-19_sd14.json) | 97.26% | 7.38% | 0.5672 |
 | `DDA`[\[15\]](#ref-detector-dual-data-alignment) | [99.12%](runs/additional-detectors/dual_data_alignment/val_mscoco_sd14.json) | [95.87%](runs/additional-detectors/dual_data_alignment/val_post_2026-08-19_sd14.json) | 93.00% | 98.74% | 0.9958 |
 | `RealNet (no crop)`[\[16\]](#ref-detector-realnet-nocrop) | [49.98%](runs/additional-detectors/realnet_nocrop/val_mscoco_sd14.json) | [50.00%](runs/additional-detectors/realnet_nocrop/val_post_2026-08-19_sd14.json) | 100.00% | 0.00% | 0.5021 |
+| `MIRROR (no JPEG)`[\[17\]](#ref-detector-mirror-nojpeg) | [87.19%](runs/additional-detectors/mirror_nojpeg/val_mscoco_sd14.json) | [55.82%](runs/additional-detectors/mirror_nojpeg/val_post_2026-08-19_sd14.json) | 98.14% | 13.50% | 0.6859 |
 
 ## References
 
@@ -121,3 +122,6 @@ These are the primary publications for the tested method families. For checkpoin
 
 <a name="ref-detector-realnet-nocrop"></a>
 **[16] RealNet.** *[RealNet: Efficient and Unsupervised Detection of AI-Generated Images via Real-Only Representation Learning](https://ojs.aaai.org/index.php/AAAI/article/view/41234)*. AAAI 2026.
+
+<a name="ref-detector-mirror-nojpeg"></a>
+**[17] MIRROR.** *[MIRROR: Manifold Ideal Reference ReconstructOR for Generalizable AI-Generated Image Detection](https://arxiv.org/abs/2602.02222)*. NeurIPS 2026.
