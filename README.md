@@ -74,6 +74,8 @@ These are separate from the chronological VFM + Linear table. Both sets use the 
 | `ForensicConcept (DINOv3)`[\[21\]](#ref-detector-forensicconcept-dino) | [64.23%](runs/additional-detectors/forensicconcept_dino/val_mscoco_sd14.json) | [53.18%](runs/additional-detectors/forensicconcept_dino/val_post_2026-08-19_sd14.json) | 96.02% | 10.34% | 0.6007 |
 | `ForensicConcept (CLIP)`[\[21\]](#ref-detector-forensicconcept-dino) | [74.06%](runs/additional-detectors/forensicconcept_clip/val_mscoco_sd14.json) | [63.86%](runs/additional-detectors/forensicconcept_clip/val_post_2026-08-19_sd14.json) | 76.66% | 51.06% | 0.6801 |
 | `B-Free (DINOv2-reg4)`[\[22\]](#ref-detector-bfree) | [99.29%](runs/additional-detectors/bfree/val_mscoco_sd14.json) | [96.37%](runs/additional-detectors/bfree/val_post_2026-08-19_sd14.json) | 93.48% | 99.26% | 0.9965 |
+| `GenSign`[\[23\]](#ref-detector-gensign) | [99.79%](runs/additional-detectors/gensign/val_mscoco_sd14.json) | [93.22%](runs/additional-detectors/gensign/val_post_2026-08-19_sd14.json) | 86.44% | 100.00% | 0.9963 |
+| `PGC (joint)`[\[24\]](#ref-detector-pgc) | [82.69%](runs/additional-detectors/pgc/val_mscoco_sd14.json) | [87.21%](runs/additional-detectors/pgc/val_post_2026-08-19_sd14.json) | 85.34% | 89.08% | 0.9626 |
 
 ## References
 
@@ -146,3 +148,9 @@ These are the primary publications for the tested method families. For checkpoin
 
 <a name="ref-detector-bfree"></a>
 **[22] B-Free.** *[A Bias-Free Training Paradigm for More General AI-generated Image Detection](https://openaccess.thecvf.com/content/CVPR2025/html/Guillaro_A_Bias-Free_Training_Paradigm_for_More_General_AI-generated_Image_Detection_CVPR_2025_paper.html)*. CVPR 2025.
+
+<a name="ref-detector-gensign"></a>
+**[23] GenSign.** *[Enabling Supervised Learning of Generative Signatures for Generalized AI-Generated Images Detection](https://openaccess.thecvf.com/content/CVPR2026/papers/Fei_Enabling_Supervised_Learning_of_Generative_Signatures_for_Generalized_AI-Generated_Images_CVPR_2026_paper.pdf)*. CVPR 2026.
+
+<a name="ref-detector-pgc"></a>
+**[24] PGC.** *[PGC: Peak-Guided Calibration for Generalizable AI-Generated Image Detection](https://arxiv.org/abs/2605.21207)*. ICML 2026.

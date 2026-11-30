@@ -1,0 +1,41 @@
+{
+  "detector": "gensign",
+  "split": "val_mscoco_sd14",
+  "dataset_manifest_sha256": "acb027aec360a51d36a1fec4f4d0f1fe129f815dbd0dda0e88013fd57261ebae",
+  "count": 10000,
+  "correct": 9979,
+  "accuracy": 0.9979,
+  "real_recall": 0.9986,
+  "fake_recall": 0.9972,
+  "auroc": 0.9993844199999999,
+  "confusion_rows_true_cols_pred_real_fake": [
+    [
+      4993,
+      7
+    ],
+    [
+      14,
+      4986
+    ]
+  ],
+  "threshold": 0.5,
+  "prediction_sha256": "601015fe3c1c29d5bc6b8d262ebdac2f81aeb81e3a14b1267c6a05cdfa32c921",
+  "assets": {
+    "checkpoint": {
+      "filename": "gensign_detector.pth",
+      "sha256": "3d12e34918ab1a5a6b23449f7c2a3255600d51247f67767e9d5960159c8a8b20"
+    },
+    "extractor_checkpoint": {
+      "filename": "gensign_extractor.pth",
+      "sha256": "a0329a509ac92bc767d64ccfb300e3e8f3614bcb1813ad2077d62f3ee0fe78c8"
+    }
+  },
+  "torch_version": "2.12.0+cu132",
+  "batch_size": 32,
+  "test_calibration": false,
+  "display_name": "GenSign",
+  "reference_url": "https://openaccess.thecvf.com/content/CVPR2026/papers/Fei_Enabling_Supervised_Learning_of_Generative_Signatures_for_Generalized_AI-Generated_Images_CVPR_2026_paper.pdf",
+  "protocol_note": "Dual-stream detector and denoising extractor",
+  "weights_upload_date_utc": null,
+  "weights_date_evidence": null
+}

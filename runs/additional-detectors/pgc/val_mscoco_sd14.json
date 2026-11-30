@@ -1,0 +1,37 @@
+{
+  "detector": "pgc",
+  "split": "val_mscoco_sd14",
+  "dataset_manifest_sha256": "acb027aec360a51d36a1fec4f4d0f1fe129f815dbd0dda0e88013fd57261ebae",
+  "count": 10000,
+  "correct": 8269,
+  "accuracy": 0.8269,
+  "real_recall": 0.9916,
+  "fake_recall": 0.6622,
+  "auroc": 0.99042278,
+  "confusion_rows_true_cols_pred_real_fake": [
+    [
+      4958,
+      42
+    ],
+    [
+      1689,
+      3311
+    ]
+  ],
+  "threshold": 0.5,
+  "prediction_sha256": "b9c8e006f2d51d7a0daa3789a00a37faa916d8caf260bbec4bc378d06423de7d",
+  "assets": {
+    "checkpoint": {
+      "filename": "pgc_joint.pth",
+      "sha256": "234ca835f4219892acacaea6f2bd15ac698e4491c91b2125f109901fdb56ece6"
+    }
+  },
+  "torch_version": "2.12.0+cu132",
+  "batch_size": 32,
+  "test_calibration": false,
+  "display_name": "PGC (joint)",
+  "reference_url": "https://arxiv.org/abs/2605.21207",
+  "protocol_note": "Single detector trained jointly on ProGAN and SD v1.4 sources",
+  "weights_upload_date_utc": null,
+  "weights_date_evidence": null
+}

@@ -20,15 +20,15 @@ Checkpoint dates below are documented weight upload or commit dates for the meas
 | `ForensicConcept (DINOv3)`[\[21\]](README.md#ref-detector-forensicconcept-dino) | Not verified | [64.23%](runs/additional-detectors/forensicconcept_dino/val_mscoco_sd14.json) | 99.72% | 28.74% | 0.8116 | [53.18%](runs/additional-detectors/forensicconcept_dino/val_post_2026-08-19_sd14.json) | 96.02% | 10.34% | 0.6007 | DINOv3 ViT-L/16 stage-2 checkpoint and DINOv3 concept codebook |
 | `ForensicConcept (CLIP)`[\[21\]](README.md#ref-detector-forensicconcept-dino) | Not verified | [74.06%](runs/additional-detectors/forensicconcept_clip/val_mscoco_sd14.json) | 97.78% | 50.34% | 0.8471 | [63.86%](runs/additional-detectors/forensicconcept_clip/val_post_2026-08-19_sd14.json) | 76.66% | 51.06% | 0.6801 | CLIP stage-2 checkpoint and CLIP concept codebook |
 | `B-Free (DINOv2-reg4)`[\[22\]](README.md#ref-detector-bfree) | Not verified | [99.29%](runs/additional-detectors/bfree/val_mscoco_sd14.json) | 99.08% | 99.50% | 0.9997 | [96.37%](runs/additional-detectors/bfree/val_post_2026-08-19_sd14.json) | 93.48% | 99.26% | 0.9965 | Released DINOv2-reg4 checkpoint |
+| `GenSign`[\[23\]](README.md#ref-detector-gensign) | Not verified | [99.79%](runs/additional-detectors/gensign/val_mscoco_sd14.json) | 99.86% | 99.72% | 0.9994 | [93.22%](runs/additional-detectors/gensign/val_post_2026-08-19_sd14.json) | 86.44% | 100.00% | 0.9963 | Dual-stream detector and denoising extractor |
+| `PGC (joint)`[\[24\]](README.md#ref-detector-pgc) | Not verified | [82.69%](runs/additional-detectors/pgc/val_mscoco_sd14.json) | 99.16% | 66.22% | 0.9904 | [87.21%](runs/additional-detectors/pgc/val_post_2026-08-19_sd14.json) | 85.34% | 89.08% | 0.9626 | Single detector trained jointly on ProGAN and SD v1.4 sources |
 
 **MSCOCO interpretation.** The [DDA paper](https://arxiv.org/html/2505.14359v2#S4.SS1) uses MSCOCO-based training data and separately evaluates reconstructions of MSCOCO validation photographs. Its MSCOCO-SD14 result is a dataset-family control, not evidence of new-source transfer or proof of exact sample overlap.
 
-Published 12 configurations on both splits. The local audit recomputed confusion matrices and AUROC from the per-image scores before export. This release includes metrics and score checksums, not the input images or the full additional-detector score files.
+Published 14 configurations on both splits. The local audit recomputed confusion matrices and AUROC from the per-image scores before export. This release includes metrics and score checksums, not the input images or the full additional-detector score files.
 
 ## Runs Without a Verified Pair of Results
 
-- GenSign: pending.
-- PGC (joint): pending.
 - DoU: pending.
 - OmniAID (DINO v2 checkpoint): pending.
 - PROBE (DINOv2): pending.
