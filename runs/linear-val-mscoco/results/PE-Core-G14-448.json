@@ -1,0 +1,34 @@
+{
+  "model": "PE-Core-G14-448",
+  "split": "val_mscoco_sd14",
+  "dataset_manifest_sha256": "acb027aec360a51d36a1fec4f4d0f1fe129f815dbd0dda0e88013fd57261ebae",
+  "correct": 9918,
+  "accuracy": 0.9918,
+  "real_recall": 0.9906,
+  "fake_recall": 0.993,
+  "method": "Linear",
+  "count": 10000,
+  "confusion_rows_true_cols_pred_real_fake": [
+    [
+      4953,
+      47
+    ],
+    [
+      35,
+      4965
+    ]
+  ],
+  "batch_size": 128,
+  "head_dtype": "fp32",
+  "model_dtype": "bf16",
+  "jpeg_reencode": false,
+  "checkpoint_sha256": "096151cba0e37db376a6406b81996905041f4b67480cb8623c0849e1f5d38e92",
+  "original_train_images": 236574,
+  "original_head_trainable_parameters": 1281,
+  "original_epochs": 1,
+  "original_lrs": [
+    0.0001
+  ],
+  "logit_threshold": 0.0,
+  "target_val_trained_or_tuned": false
+}

@@ -1,0 +1,34 @@
+{
+  "model": "MoEViE-H14-448",
+  "split": "val_mscoco_sd14",
+  "dataset_manifest_sha256": "acb027aec360a51d36a1fec4f4d0f1fe129f815dbd0dda0e88013fd57261ebae",
+  "correct": 9967,
+  "accuracy": 0.9967,
+  "real_recall": 0.9964,
+  "fake_recall": 0.997,
+  "method": "Linear",
+  "count": 10000,
+  "confusion_rows_true_cols_pred_real_fake": [
+    [
+      4982,
+      18
+    ],
+    [
+      15,
+      4985
+    ]
+  ],
+  "batch_size": 128,
+  "head_dtype": "fp32",
+  "model_dtype": "bf16",
+  "jpeg_reencode": false,
+  "checkpoint_sha256": "77e1c61acafb9be4e36ce8eb89dd3554ace8895e30fd67f46d7c70e6f5dcf86d",
+  "original_train_images": 236574,
+  "original_head_trainable_parameters": 1025,
+  "original_epochs": 1,
+  "original_lrs": [
+    0.0001
+  ],
+  "logit_threshold": 0.0,
+  "target_val_trained_or_tuned": false
+}

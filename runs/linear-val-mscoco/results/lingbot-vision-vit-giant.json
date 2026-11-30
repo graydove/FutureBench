@@ -1,0 +1,34 @@
+{
+  "model": "lingbot-vision-vit-giant",
+  "split": "val_mscoco_sd14",
+  "dataset_manifest_sha256": "acb027aec360a51d36a1fec4f4d0f1fe129f815dbd0dda0e88013fd57261ebae",
+  "correct": 7316,
+  "accuracy": 0.7316,
+  "real_recall": 0.7488,
+  "fake_recall": 0.7144,
+  "method": "Linear",
+  "count": 10000,
+  "confusion_rows_true_cols_pred_real_fake": [
+    [
+      3744,
+      1256
+    ],
+    [
+      1428,
+      3572
+    ]
+  ],
+  "batch_size": 128,
+  "head_dtype": "fp32",
+  "model_dtype": "bf16",
+  "jpeg_reencode": false,
+  "checkpoint_sha256": "e53a3dbb7a5c68c7b63cd2e091402582ebb4bc51625fa80080fef26f01e1696c",
+  "original_train_images": 236574,
+  "original_head_trainable_parameters": 1537,
+  "original_epochs": 1,
+  "original_lrs": [
+    0.0001
+  ],
+  "logit_threshold": 0.0,
+  "target_val_trained_or_tuned": false
+}

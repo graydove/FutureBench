@@ -1,6 +1,6 @@
 {
   "checkpoints": 13,
-  "verified_result_rows": 40,
+  "verified_result_rows": 54,
   "val_real_and_fake_per_source": 5000,
   "flickr_photographers": 935,
   "flickr_long_edge_median": 2048.0,
@@ -8,5 +8,6 @@
   "manifests_sha256": {
     "val_mscoco_sd14": "acb027aec360a51d36a1fec4f4d0f1fe129f815dbd0dda0e88013fd57261ebae",
     "val_post_2026-08-19_sd14": "36b93fd4a4ba0358e6626c72460655ba1012847eccd1f2f45a877eedc31f2e3e"
-  }
+  },
+  "benchmark_detectors": 14
 }

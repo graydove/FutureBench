@@ -4,13 +4,14 @@ import hashlib
 import itertools
 import json
 import math
+import re
+import struct
 from datetime import datetime
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent
 FLICKR = "val_post_2026-08-19_sd14"
 COCO = "val_mscoco_sd14"
-HYBRID = "runs/hybriddet-val-flickr"
 
 
 def path(name):
@@ -82,40 +83,77 @@ def main():
     assert min(r["fake_generated_utc"] for r in dates) == time["earliest_recorded_fake_generation_utc"]
     assert time["earliest_fake_publication_day_utc"] is None
 
+    dates_release = load("provenance/detector_release_dates.json")
+    assert len(dates_release) == 14 and dates_release["HybridDet"]["date_utc"] == "2026-05-21"
+    assert all(re.fullmatch(r"\d{4}-\d{2}-\d{2}", d["date_utc"]) for d in dates_release.values())
     found = {}
     for f in path("runs/val-flickr-13/results").glob("*.json"):
         d = json.loads(f.read_text())
         assert d["method"] in {"1nn", "prompt"}
         found[d["model"], d["method"], d["split"]] = d
-    for f in path("runs/linear-val-flickr/results").glob("*.json"):
-        d = json.loads(f.read_text())
-        assert d["method"] == "Linear" and d["split"] == FLICKR
-        found[d["model"], d["method"], d["split"]] = d
-    assert sum(d["method"] in {"1nn", "prompt"} for d in found.values()) == 26
-    assert sum(d["method"] == "Linear" for d in found.values()) == 13
+    assert len(found) == 26
+    for split, folder in [(COCO, "mscoco"), (FLICKR, "flickr")]:
+        fitted = path(f"runs/linear-val-{folder}/results")
+        linear = set()
+        for f in fitted.glob("*.json"):
+            d = json.loads(f.read_text())
+            assert d["method"] == "Linear" and d["split"] == split
+            assert d["original_train_images"] == 236574 and d["original_epochs"] == 1
+            assert d["original_lrs"] == [0.0001] and d["jpeg_reencode"] is False
+            found[d["model"], d["method"], d["split"]] = d
+            linear.add(d["model"])
+        assert linear == set(dates_release) - {"HybridDet"}
 
-    h = load(f"{HYBRID}/metrics.json")
-    samples = jsonl(f"{HYBRID}/predictions-0.jsonl") + jsonl(f"{HYBRID}/predictions-1.jsonl")
-    labels = {f"{FLICKR}/{r[k]}": y for r in maps[FLICKR].values()
-              for y, k in enumerate(("real_path", "fake_path"))}
-    assert len(samples) == 10000 and {r["path"] for r in samples} == set(labels)
-    assert sum(r["label"] == r["pred"] for r in samples) == h["correct"] == 9729
-    assert all(r["label"] == labels[r["path"]] and r["pred"] == int(r["score"] >= 0.5) for r in samples)
-    assert math.isclose(rank_auc(samples), h["auroc"], abs_tol=1e-12)
-    found[h["model"], h["method"], h["split"]] = h
+        h = load(f"runs/hybriddet-val-{folder}/metrics.json")
+        assert h["split"] == split and h["method"] == "HybridDet"
+        samples = list(itertools.chain.from_iterable(jsonl(p) for p in h["prediction_files"]))
+        labels = {f"{split}/{r[k]}": y for r in maps[split].values()
+                  for y, k in enumerate(("real_path", "fake_path"))}
+        assert len(samples) == 10000 and {r["path"] for r in samples} == set(labels)
+        assert sum(r["label"] == r["pred"] for r in samples) == h["correct"]
+        m = [[0, 0], [0, 0]]
+        artifact_counts = [0, 0]
+        min_artifact = struct.unpack("f", struct.pack("f", h["artifact_min"]))[0]
+        for r in samples:
+            expected_route = r["artifact"] >= min_artifact and r["representation"] < h["representation_below"]
+            assert r["use_artifact"] == expected_route
+            assert r["score"] == r["artifact" if expected_route else "representation"]
+            assert r["label"] == labels[r["path"]] and r["pred"] == int(r["score"] >= h["threshold"])
+            m[r["label"]][r["pred"]] += 1
+            artifact_counts[r["label"]] += int(expected_route)
+        assert m == h["confusion_rows_true_cols_pred_real_fake"]
+        assert artifact_counts == [h["artifact_route_count"]["real"], h["artifact_route_count"]["fake"]]
+        assert math.isclose(rank_auc(samples), h["auroc"], abs_tol=1e-12)
+        found[h["model"], h["method"], h["split"]] = h
 
-    assert len(found) == 40
+    assert len(found) == 54
     with path("results.csv").open(newline="") as f:
         report = list(csv.DictReader(f))
-    assert len(report) == 40
+    keys = {(row["model"], row["method"], row["split"]) for row in report}
+    assert len(report) == len(keys) == 54 and keys == set(found)
     for row in report:
         d = found[row["model"], row["method"], row["split"]]
         assert d["dataset_manifest_sha256"] == row["dataset_manifest_sha256"] == hashes[row["split"]]
+        assert row["weights_release_date_utc"] == dates_release[row["model"]]["date_utc"]
         matrix(d)
         assert int(row["count"]) == d["count"] and int(row["correct"]) == d["correct"]
         for k in ("accuracy", "real_recall", "fake_recall"):
             assert float(row[k]) == d[k]
-    print("Verified: 2 paired dataset manifests, 5,000 Flickr timestamps, 40 result rows, 10,000 HybridDet scores.")
+    for model in set(dates_release) - {"HybridDet"}:
+        assert found[model, "Linear", COCO]["checkpoint_sha256"] == found[model, "Linear", FLICKR]["checkpoint_sha256"]
+    readme = path("README.md").read_text()
+    assert readme.startswith("# FutureBench: Benchmarking and Improving Temporal Generalization in AI-Generated Image Detection\n")
+    assert "Flickr 假图最早公开发布日期" not in readme
+    section = readme.split("## FutureBench 主表", 1)[1].split("## Results at a glance", 1)[0]
+    for model, release in dates_release.items():
+        method = "HybridDet" if model == "HybridDet" else "Linear"
+        title = model if model == "HybridDet" else f"{model} + Linear"
+        rows = [r for r in section.splitlines() if r.startswith(f"| `{title}` |")]
+        assert len(rows) == 1 and release["date_utc"] in rows[0]
+        for split in (COCO, FLICKR):
+            assert f"{found[model, method, split]['accuracy']:.2%}" in rows[0]
+    assert "—" not in readme.split("## Results at a glance", 1)[1].split("## Flickr-Validation", 1)[0]
+    print("Verified: 14 main-table detectors, 54 results, 20,000 HybridDet scores, 5,000 Flickr timestamps.")
 
 
 if __name__ == "__main__":

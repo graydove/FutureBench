@@ -35,5 +35,9 @@
     "artifact": "c8e7cd1c993bb362c44b6fc70aa4e23a6bfa8dfbbb0201514f347a5232f74b5a",
     "representation": "18d8da6fa49317da679047b92da44b8fbdd643ade613c5e3657c98c34e9227c1"
   },
-  "representation_only_accuracy": 0.9723
+  "representation_only_accuracy": 0.9723,
+  "prediction_files": [
+    "runs/hybriddet-val-flickr/predictions-0.jsonl",
+    "runs/hybriddet-val-flickr/predictions-1.jsonl"
+  ]
 }

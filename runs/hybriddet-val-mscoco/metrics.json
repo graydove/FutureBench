@@ -1,0 +1,42 @@
+{
+  "model": "HybridDet",
+  "split": "val_mscoco_sd14",
+  "dataset_manifest_sha256": "acb027aec360a51d36a1fec4f4d0f1fe129f815dbd0dda0e88013fd57261ebae",
+  "correct": 9968,
+  "accuracy": 0.9968,
+  "real_recall": 0.9936,
+  "fake_recall": 1.0,
+  "method": "HybridDet",
+  "count": 10000,
+  "confusion_rows_true_cols_pred_real_fake": [
+    [
+      4968,
+      32
+    ],
+    [
+      0,
+      5000
+    ]
+  ],
+  "precision": "FP32, autocast off, TF32 off",
+  "reencoded": false,
+  "recalibrated": false,
+  "upstream_commit": "c0d59487d56909d51e986011236f252a12f0a211",
+  "artifact_route_count": {
+    "real": 31,
+    "fake": 1,
+    "total": 32
+  },
+  "artifact_min": 0.992167,
+  "representation_below": 0.5,
+  "threshold": 0.5,
+  "auroc": 0.99702726,
+  "released_expert_weights_sha256": {
+    "artifact": "c8e7cd1c993bb362c44b6fc70aa4e23a6bfa8dfbbb0201514f347a5232f74b5a",
+    "representation": "18d8da6fa49317da679047b92da44b8fbdd643ade613c5e3657c98c34e9227c1"
+  },
+  "representation_only_accuracy": 0.9998,
+  "prediction_files": [
+    "runs/hybriddet-val-mscoco/predictions-0.jsonl"
+  ]
+}

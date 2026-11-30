@@ -30,3 +30,5 @@
 - 提升 12 个、下降 1 个、持平 0 个；Linear 最高：`MoEViE-H14-448` **63.78%**。
 
 [逐项结果](runs/linear-val-flickr/results/)
+
+同一组线性头的 [MSCOCO-SD14 补测](RESULTS_VAL_MSCOCO_SD14_LINEAR.md) 和 [FutureBench 主表](README.md#futurebench-主表) 已发布。
