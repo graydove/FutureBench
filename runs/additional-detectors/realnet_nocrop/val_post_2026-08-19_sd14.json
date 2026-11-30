@@ -1,0 +1,41 @@
+{
+  "detector": "realnet_nocrop",
+  "split": "val_post_2026-08-19_sd14",
+  "dataset_manifest_sha256": "36b93fd4a4ba0358e6626c72460655ba1012847eccd1f2f45a877eedc31f2e3e",
+  "count": 10000,
+  "correct": 5000,
+  "accuracy": 0.5,
+  "real_recall": 1.0,
+  "fake_recall": 0.0,
+  "auroc": 0.50206934,
+  "confusion_rows_true_cols_pred_real_fake": [
+    [
+      5000,
+      0
+    ],
+    [
+      5000,
+      0
+    ]
+  ],
+  "threshold": 0.5,
+  "prediction_sha256": "d31f25893b7a8917fb4c24076ded3b2abca5575231f1b6873c07f90dc7e16a48",
+  "assets": {
+    "checkpoint": {
+      "filename": "all_model_best.pth",
+      "sha256": "71bbde560e273d868355b8129bc696f6c5d65e7692b0e8e306a01d73298851c4"
+    },
+    "rpe_checkpoint": {
+      "filename": "RPE.pt",
+      "sha256": "03c9c9d975658299894525112b5ce22926f3285818a9f507113e0fc71ec822a0"
+    }
+  },
+  "torch_version": "2.12.0+cu132",
+  "batch_size": 8,
+  "test_calibration": false,
+  "display_name": "RealNet (no crop)",
+  "reference_url": "https://ojs.aaai.org/index.php/AAAI/article/view/41234",
+  "protocol_note": "Full-image RPE input; no oversized-input center-crop override",
+  "weights_upload_date_utc": null,
+  "weights_date_evidence": null
+}
