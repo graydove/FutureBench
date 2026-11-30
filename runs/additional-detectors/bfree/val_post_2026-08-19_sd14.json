@@ -1,0 +1,41 @@
+{
+  "detector": "bfree",
+  "split": "val_post_2026-08-19_sd14",
+  "dataset_manifest_sha256": "36b93fd4a4ba0358e6626c72460655ba1012847eccd1f2f45a877eedc31f2e3e",
+  "count": 10000,
+  "correct": 9637,
+  "accuracy": 0.9637,
+  "real_recall": 0.9348,
+  "fake_recall": 0.9926,
+  "auroc": 0.99652836,
+  "confusion_rows_true_cols_pred_real_fake": [
+    [
+      4674,
+      326
+    ],
+    [
+      37,
+      4963
+    ]
+  ],
+  "threshold": 0.5,
+  "prediction_sha256": "5b1dfc02e358b1f7260fd419dba10aea39a4388327933c80a07da0ff3ac53cf1",
+  "assets": {
+    "checkpoint": {
+      "filename": "model_epoch_best.pth",
+      "sha256": "5948ca78f4d94e820c250d24cdf155035b4a85960443800bfe6bb7f06bffe947"
+    },
+    "config_yaml": {
+      "filename": "config.yaml",
+      "sha256": "1f0cb4988933de06a4c2427b1b5b015baa18cea7bc5223a9f54ca5e077ec8d40"
+    }
+  },
+  "torch_version": "2.12.0+cu132",
+  "batch_size": 16,
+  "test_calibration": false,
+  "display_name": "B-Free (DINOv2-reg4)",
+  "reference_url": "https://openaccess.thecvf.com/content/CVPR2025/html/Guillaro_A_Bias-Free_Training_Paradigm_for_More_General_AI-generated_Image_Detection_CVPR_2025_paper.html",
+  "protocol_note": "Released DINOv2-reg4 checkpoint",
+  "weights_upload_date_utc": null,
+  "weights_date_evidence": null
+}

@@ -73,6 +73,7 @@ These are separate from the chronological VFM + Linear table. Both sets use the 
 | `SICA (train)`[\[20\]](#ref-detector-sica-train) | [77.75%](runs/additional-detectors/sica_train/val_mscoco_sd14.json) | [66.93%](runs/additional-detectors/sica_train/val_post_2026-08-19_sd14.json) | 86.38% | 47.48% | 0.7567 |
 | `ForensicConcept (DINOv3)`[\[21\]](#ref-detector-forensicconcept-dino) | [64.23%](runs/additional-detectors/forensicconcept_dino/val_mscoco_sd14.json) | [53.18%](runs/additional-detectors/forensicconcept_dino/val_post_2026-08-19_sd14.json) | 96.02% | 10.34% | 0.6007 |
 | `ForensicConcept (CLIP)`[\[21\]](#ref-detector-forensicconcept-dino) | [74.06%](runs/additional-detectors/forensicconcept_clip/val_mscoco_sd14.json) | [63.86%](runs/additional-detectors/forensicconcept_clip/val_post_2026-08-19_sd14.json) | 76.66% | 51.06% | 0.6801 |
+| `B-Free (DINOv2-reg4)`[\[22\]](#ref-detector-bfree) | [99.29%](runs/additional-detectors/bfree/val_mscoco_sd14.json) | [96.37%](runs/additional-detectors/bfree/val_post_2026-08-19_sd14.json) | 93.48% | 99.26% | 0.9965 |
 
 ## References
 
@@ -142,3 +143,6 @@ These are the primary publications for the tested method families. For checkpoin
 
 <a name="ref-detector-forensicconcept-dino"></a>
 **[21] ForensicConcept.** *[ForensicConcept: Transferable Forensic Concepts for AIGI Detection](https://arxiv.org/abs/2606.07034)*. ICML 2026.
+
+<a name="ref-detector-bfree"></a>
+**[22] B-Free.** *[A Bias-Free Training Paradigm for More General AI-generated Image Detection](https://openaccess.thecvf.com/content/CVPR2025/html/Guillaro_A_Bias-Free_Training_Paradigm_for_More_General_AI-generated_Image_Detection_CVPR_2025_paper.html)*. CVPR 2025.
