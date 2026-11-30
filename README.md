@@ -69,6 +69,7 @@ These are separate from the chronological VFM + Linear table. Both sets use the 
 | `RealNet (no crop)`[\[16\]](#ref-detector-realnet-nocrop) | [49.98%](runs/additional-detectors/realnet_nocrop/val_mscoco_sd14.json) | [50.00%](runs/additional-detectors/realnet_nocrop/val_post_2026-08-19_sd14.json) | 100.00% | 0.00% | 0.5021 |
 | `MIRROR (no JPEG)`[\[17\]](#ref-detector-mirror-nojpeg) | [87.19%](runs/additional-detectors/mirror_nojpeg/val_mscoco_sd14.json) | [55.82%](runs/additional-detectors/mirror_nojpeg/val_post_2026-08-19_sd14.json) | 98.14% | 13.50% | 0.6859 |
 | `GAPL`[\[18\]](#ref-detector-gapl) | [97.40%](runs/additional-detectors/gapl/val_mscoco_sd14.json) | [89.01%](runs/additional-detectors/gapl/val_post_2026-08-19_sd14.json) | 80.88% | 97.14% | 0.9757 |
+| `CPTFormer`[\[19\]](#ref-detector-cptformer) | [51.41%](runs/additional-detectors/cptformer/val_mscoco_sd14.json) | [50.62%](runs/additional-detectors/cptformer/val_post_2026-08-19_sd14.json) | 96.48% | 4.76% | 0.5248 |
 
 ## References
 
@@ -129,3 +130,6 @@ These are the primary publications for the tested method families. For checkpoin
 
 <a name="ref-detector-gapl"></a>
 **[18] GAPL.** *[Scaling Up AI-Generated Image Detection with Generator-Aware Prototypes](https://openaccess.thecvf.com/content/CVPR2026/html/Qin_Scaling_Up_AI-Generated_Image_Detection_with_Generator-Aware_Prototypes_CVPR_2026_paper.html)*. CVPR 2026.
+
+<a name="ref-detector-cptformer"></a>
+**[19] CPTFormer.** *[Detecting Compressed AI-Generated Images via Phase Spectrum Robustness](https://openaccess.thecvf.com/content/CVPR2026/papers/Li_Detecting_Compressed_AI-Generated_Images_via_Phase_Spectrum_Robustness_CVPR_2026_paper.pdf)*. CVPR 2026.

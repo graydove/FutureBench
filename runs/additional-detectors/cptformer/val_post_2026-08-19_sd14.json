@@ -1,0 +1,37 @@
+{
+  "detector": "cptformer",
+  "split": "val_post_2026-08-19_sd14",
+  "dataset_manifest_sha256": "36b93fd4a4ba0358e6626c72460655ba1012847eccd1f2f45a877eedc31f2e3e",
+  "count": 10000,
+  "correct": 5062,
+  "accuracy": 0.5062,
+  "real_recall": 0.9648,
+  "fake_recall": 0.0476,
+  "auroc": 0.5248081,
+  "confusion_rows_true_cols_pred_real_fake": [
+    [
+      4824,
+      176
+    ],
+    [
+      4762,
+      238
+    ]
+  ],
+  "threshold": 0.5,
+  "prediction_sha256": "4214f663a29c235550d19600c62d0fda599df5f0c77ab2fa388099c00c2f10dc",
+  "assets": {
+    "checkpoint": {
+      "filename": "CPTFormer.pth",
+      "sha256": "e4a33994b3819b3c63c29331d2b76e08a84de2f66b472249570040f43297d18e"
+    }
+  },
+  "torch_version": "2.12.0+cu132",
+  "batch_size": 32,
+  "test_calibration": false,
+  "display_name": "CPTFormer",
+  "reference_url": "https://openaccess.thecvf.com/content/CVPR2026/papers/Li_Detecting_Compressed_AI-Generated_Images_via_Phase_Spectrum_Robustness_CVPR_2026_paper.pdf",
+  "protocol_note": "Native preprocessing with deterministic per-image blur seed",
+  "weights_upload_date_utc": null,
+  "weights_date_evidence": null
+}

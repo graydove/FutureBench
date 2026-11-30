@@ -15,15 +15,15 @@ Checkpoint dates below are documented weight upload or commit dates for the meas
 | `RealNet (no crop)`[\[16\]](README.md#ref-detector-realnet-nocrop) | Not verified | [49.98%](runs/additional-detectors/realnet_nocrop/val_mscoco_sd14.json) | 99.88% | 0.08% | 0.4994 | [50.00%](runs/additional-detectors/realnet_nocrop/val_post_2026-08-19_sd14.json) | 100.00% | 0.00% | 0.5021 | Full-image RPE input; no oversized-input center-crop override |
 | `MIRROR (no JPEG)`[\[17\]](README.md#ref-detector-mirror-nojpeg) | Not verified | [87.19%](runs/additional-detectors/mirror_nojpeg/val_mscoco_sd14.json) | 99.98% | 74.40% | 0.9810 | [55.82%](runs/additional-detectors/mirror_nojpeg/val_post_2026-08-19_sd14.json) | 98.14% | 13.50% | 0.6859 | Ablation: skips native JPEG re-encoding; preserves spatial preprocessing |
 | `GAPL`[\[18\]](README.md#ref-detector-gapl) | Not verified | [97.40%](runs/additional-detectors/gapl/val_mscoco_sd14.json) | 98.96% | 95.84% | 0.9978 | [89.01%](runs/additional-detectors/gapl/val_post_2026-08-19_sd14.json) | 80.88% | 97.14% | 0.9757 | Final detector and prototype checkpoint |
+| `CPTFormer`[\[19\]](README.md#ref-detector-cptformer) | Not verified | [51.41%](runs/additional-detectors/cptformer/val_mscoco_sd14.json) | 98.48% | 4.34% | 0.5742 | [50.62%](runs/additional-detectors/cptformer/val_post_2026-08-19_sd14.json) | 96.48% | 4.76% | 0.5248 | Native preprocessing with deterministic per-image blur seed |
 
 **MSCOCO interpretation.** The [DDA paper](https://arxiv.org/html/2505.14359v2#S4.SS1) uses MSCOCO-based training data and separately evaluates reconstructions of MSCOCO validation photographs. Its MSCOCO-SD14 result is a dataset-family control, not evidence of new-source transfer or proof of exact sample overlap.
 
-Published 7 configurations on both splits. The local audit recomputed confusion matrices and AUROC from the per-image scores before export. This release includes metrics and score checksums, not the input images or the full additional-detector score files.
+Published 8 configurations on both splits. The local audit recomputed confusion matrices and AUROC from the per-image scores before export. This release includes metrics and score checksums, not the input images or the full additional-detector score files.
 
 ## Runs Without a Verified Pair of Results
 
 - B-Free (DINOv2-reg4): pending.
-- CPTFormer: pending.
 - SICA (train): pending.
 - ForensicConcept (DINOv3): pending.
 - ForensicConcept (CLIP): pending.
