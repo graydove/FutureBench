@@ -1,0 +1,34 @@
+{
+  "model": "PE-Core-G14-448",
+  "split": "val_post_2026-08-19_sd14",
+  "dataset_manifest_sha256": "36b93fd4a4ba0358e6626c72460655ba1012847eccd1f2f45a877eedc31f2e3e",
+  "correct": 6091,
+  "accuracy": 0.6091,
+  "real_recall": 0.3382,
+  "fake_recall": 0.88,
+  "method": "Linear",
+  "count": 10000,
+  "confusion_rows_true_cols_pred_real_fake": [
+    [
+      1691,
+      3309
+    ],
+    [
+      600,
+      4400
+    ]
+  ],
+  "batch_size": 128,
+  "head_dtype": "fp32",
+  "model_dtype": "bf16",
+  "jpeg_reencode": false,
+  "flickr_trained_or_tuned": false,
+  "checkpoint_sha256": "096151cba0e37db376a6406b81996905041f4b67480cb8623c0849e1f5d38e92",
+  "original_train_images": 236574,
+  "original_head_trainable_parameters": 1281,
+  "original_epochs": 1,
+  "original_lrs": [
+    0.0001
+  ],
+  "logit_threshold": 0.0
+}

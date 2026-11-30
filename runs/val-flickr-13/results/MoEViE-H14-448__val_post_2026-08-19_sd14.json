@@ -1,0 +1,31 @@
+{
+  "model": "MoEViE-H14-448",
+  "split": "val_post_2026-08-19_sd14",
+  "dataset_manifest_sha256": "36b93fd4a4ba0358e6626c72460655ba1012847eccd1f2f45a877eedc31f2e3e",
+  "correct": 6097,
+  "accuracy": 0.6097,
+  "real_recall": 0.802,
+  "fake_recall": 0.4174,
+  "method": "prompt",
+  "count": 10000,
+  "confusion_rows_true_cols_pred_real_fake": [
+    [
+      4010,
+      990
+    ],
+    [
+      2913,
+      2087
+    ]
+  ],
+  "prompts_real_fake": [
+    "a real photograph",
+    "an AI-generated photograph"
+  ],
+  "batch_size": 128,
+  "amp": "bf16",
+  "reencoded": false,
+  "trained_for_task": false,
+  "preprocessing": "448 bicubic shorter-edge resize and center crop; mean/std=0.5; native packed patches",
+  "classification": "cosine argmax"
+}

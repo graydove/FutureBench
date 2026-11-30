@@ -1,0 +1,29 @@
+{
+  "model": "clip-vit-large-patch14",
+  "split": "val_mscoco_sd14",
+  "dataset_manifest_sha256": "acb027aec360a51d36a1fec4f4d0f1fe129f815dbd0dda0e88013fd57261ebae",
+  "correct": 5388,
+  "accuracy": 0.5388,
+  "real_recall": 0.4016,
+  "fake_recall": 0.676,
+  "method": "prompt",
+  "count": 10000,
+  "confusion_rows_true_cols_pred_real_fake": [
+    [
+      2008,
+      2992
+    ],
+    [
+      1620,
+      3380
+    ]
+  ],
+  "prompts": [
+    "a real photograph",
+    "an AI-generated photograph"
+  ],
+  "batch_size": 128,
+  "model_dtype": "torch.bfloat16",
+  "cosine_dtype": "torch.float32",
+  "jpeg_reencode": false
+}

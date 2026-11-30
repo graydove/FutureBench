@@ -1,0 +1,31 @@
+{
+  "model": "C-RADIOv4-H",
+  "split": "val_post_2026-08-19_sd14",
+  "dataset_manifest_sha256": "36b93fd4a4ba0358e6626c72460655ba1012847eccd1f2f45a877eedc31f2e3e",
+  "correct": 5112,
+  "accuracy": 0.5112,
+  "real_recall": 0.346,
+  "fake_recall": 0.6764,
+  "method": "1nn",
+  "count": 10000,
+  "confusion_rows_true_cols_pred_real_fake": [
+    [
+      1730,
+      3270
+    ],
+    [
+      1618,
+      3382
+    ]
+  ],
+  "batch_size": 128,
+  "model_dtype": "torch.bfloat16",
+  "cosine_dtype": "torch.float32",
+  "jpeg_reencode": false,
+  "trained_for_task": false,
+  "reference_pair_count": 5000,
+  "reference_rng_seed": 42,
+  "neighbors": 1,
+  "reference_manifest_relpaths_sha256": "92284d9972712f58e871ef88590b9dd43d6755552c98d5edfdafad86c118eeae",
+  "train_val_shared_filename_stems": 0
+}

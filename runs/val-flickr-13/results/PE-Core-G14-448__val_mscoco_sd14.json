@@ -1,0 +1,31 @@
+{
+  "model": "PE-Core-G14-448",
+  "split": "val_mscoco_sd14",
+  "dataset_manifest_sha256": "acb027aec360a51d36a1fec4f4d0f1fe129f815dbd0dda0e88013fd57261ebae",
+  "correct": 9278,
+  "accuracy": 0.9278,
+  "real_recall": 0.925,
+  "fake_recall": 0.9306,
+  "method": "prompt",
+  "count": 10000,
+  "confusion_rows_true_cols_pred_real_fake": [
+    [
+      4625,
+      375
+    ],
+    [
+      347,
+      4653
+    ]
+  ],
+  "prompts": [
+    "a real photograph",
+    "an AI-generated photograph"
+  ],
+  "batch_size": 64,
+  "text_precision": "bf16",
+  "vision_precision": "bf16",
+  "cosine_precision": "fp32",
+  "jpeg_reencode": false,
+  "trained_for_task": false
+}

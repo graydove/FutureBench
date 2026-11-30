@@ -1,0 +1,21 @@
+{
+  "evaluated_latest_backbone": "MoEViE-H14-448",
+  "latest_weights_release_day_utc": "2026-08-19",
+  "latest_weights_release_utc": "2026-08-19T00:55:13Z",
+  "latest_weights_release_commit": "9c5a613df3855620dd3ac9c1eeef3de65962d90a",
+  "latest_weights_sha256": "43ed30ed9e53c981a5a67157e0b34a1449ed70912a143fec3f8ac28d0e1d328c",
+  "flickr_pairs": 5000,
+  "flickr_manifest_sha256": "36b93fd4a4ba0358e6626c72460655ba1012847eccd1f2f45a877eedc31f2e3e",
+  "earliest_reported_real_capture_day": "2026-08-20",
+  "latest_reported_real_capture_day": "2026-10-16",
+  "conservative_earliest_capture_bound_utc": "2026-08-19T10:03:12Z",
+  "earliest_verified_flickr_upload_day_utc": "2026-08-20",
+  "earliest_verified_flickr_upload_utc": "2026-08-20T09:56:51Z",
+  "latest_verified_flickr_upload_utc": "2026-10-16T04:49:05Z",
+  "earliest_recorded_fake_generation_day_utc": "2026-11-30",
+  "earliest_recorded_fake_generation_utc": "2026-11-30T00:15:11Z",
+  "latest_recorded_fake_generation_utc": "2026-11-30T00:41:35Z",
+  "earliest_fake_publication_day_utc": null,
+  "fake_publication_status": "Images not released; this repository contains metadata and results only.",
+  "fake_timestamp_basis": "PNG completion mtime checked against matching per-sample generation receipt."
+}

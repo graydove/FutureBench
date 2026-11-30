@@ -1,0 +1,39 @@
+{
+  "model": "HybridDet",
+  "split": "val_post_2026-08-19_sd14",
+  "dataset_manifest_sha256": "36b93fd4a4ba0358e6626c72460655ba1012847eccd1f2f45a877eedc31f2e3e",
+  "correct": 9729,
+  "accuracy": 0.9729,
+  "real_recall": 0.946,
+  "fake_recall": 0.9998,
+  "method": "HybridDet",
+  "count": 10000,
+  "confusion_rows_true_cols_pred_real_fake": [
+    [
+      4730,
+      270
+    ],
+    [
+      1,
+      4999
+    ]
+  ],
+  "precision": "FP32, autocast off, TF32 off",
+  "reencoded": false,
+  "recalibrated": false,
+  "upstream_commit": "c0d59487d56909d51e986011236f252a12f0a211",
+  "artifact_route_count": {
+    "real": 13,
+    "fake": 19,
+    "total": 32
+  },
+  "artifact_min": 0.992167,
+  "representation_below": 0.5,
+  "threshold": 0.5,
+  "auroc": 0.99630252,
+  "released_expert_weights_sha256": {
+    "artifact": "c8e7cd1c993bb362c44b6fc70aa4e23a6bfa8dfbbb0201514f347a5232f74b5a",
+    "representation": "18d8da6fa49317da679047b92da44b8fbdd643ade613c5e3657c98c34e9227c1"
+  },
+  "representation_only_accuracy": 0.9723
+}

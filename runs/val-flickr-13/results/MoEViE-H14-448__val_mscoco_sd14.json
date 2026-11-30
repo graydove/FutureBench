@@ -1,0 +1,31 @@
+{
+  "model": "MoEViE-H14-448",
+  "split": "val_mscoco_sd14",
+  "dataset_manifest_sha256": "acb027aec360a51d36a1fec4f4d0f1fe129f815dbd0dda0e88013fd57261ebae",
+  "correct": 9464,
+  "accuracy": 0.9464,
+  "real_recall": 0.9934,
+  "fake_recall": 0.8994,
+  "method": "prompt",
+  "count": 10000,
+  "confusion_rows_true_cols_pred_real_fake": [
+    [
+      4967,
+      33
+    ],
+    [
+      503,
+      4497
+    ]
+  ],
+  "prompts_real_fake": [
+    "a real photograph",
+    "an AI-generated photograph"
+  ],
+  "batch_size": 128,
+  "amp": "bf16",
+  "reencoded": false,
+  "trained_for_task": false,
+  "preprocessing": "448 bicubic shorter-edge resize and center crop; mean/std=0.5; native packed patches",
+  "classification": "cosine argmax"
+}

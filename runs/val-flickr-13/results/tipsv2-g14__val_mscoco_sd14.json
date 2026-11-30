@@ -1,0 +1,31 @@
+{
+  "model": "tipsv2-g14",
+  "split": "val_mscoco_sd14",
+  "dataset_manifest_sha256": "acb027aec360a51d36a1fec4f4d0f1fe129f815dbd0dda0e88013fd57261ebae",
+  "correct": 4857,
+  "accuracy": 0.4857,
+  "real_recall": 0.59,
+  "fake_recall": 0.3814,
+  "method": "prompt",
+  "count": 10000,
+  "confusion_rows_true_cols_pred_real_fake": [
+    [
+      2950,
+      2050
+    ],
+    [
+      3093,
+      1907
+    ]
+  ],
+  "prompts": [
+    "a real photograph",
+    "an AI-generated photograph"
+  ],
+  "batch_size": 64,
+  "text_precision": "fp32",
+  "vision_precision": "bf16",
+  "cosine_precision": "fp32",
+  "jpeg_reencode": false,
+  "trained_for_task": false
+}

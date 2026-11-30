@@ -1,0 +1,63 @@
+{
+  "selection": {
+    "selected": 5000,
+    "eligible_candidates": 171955,
+    "seed": 42,
+    "exclude_id_count": 0,
+    "eligible_unique_owners": 935,
+    "unique_owners": 935,
+    "max_per_owner": 7,
+    "owners_by_selected_photo_count": {
+      "1": 104,
+      "2": 57,
+      "3": 33,
+      "4": 19,
+      "5": 32,
+      "6": 383,
+      "7": 307
+    },
+    "unique_camera_makes": 42,
+    "unique_camera_systems": 491,
+    "missing_camera_model": 0,
+    "capture_date_min": "2026-08-20",
+    "capture_date_max": "2026-10-16",
+    "distinct_capture_days": 58,
+    "by_capture_month": {
+      "2026-08": 1621,
+      "2026-09": 1746,
+      "2026-10": 1633
+    }
+  },
+  "verification": {
+    "pair_count": 5000,
+    "real_count": 5000,
+    "fake_count": 5000,
+    "all_pairs_dimension_matched": true,
+    "decoded_sample_pairs": 34,
+    "all_outputs_png_crc_checked": true,
+    "original_file_hashes_unique": true,
+    "tiled_pairs": 0,
+    "output_png_bytes": {
+      "real": 19250593079,
+      "fake": 22894440371
+    },
+    "manifest_sha256": "36b93fd4a4ba0358e6626c72460655ba1012847eccd1f2f45a877eedc31f2e3e",
+    "recipe_id": "ef6d0c69d806c1b49dac7c90f78773f2c96defcdb060b5e772ee1fda6afaf153"
+  },
+  "reconstruction": {
+    "weights_sha256": "a2b5134f4dbc140d9c11f11cba3233099e00af40f262f136c691fb7d38d2194c",
+    "latent": "posterior_mode",
+    "precision": "torch.float16",
+    "input": "Pillow native EXIF-oriented size, convert to RGB, no ICC color transform; replicate-pad right and bottom to multiples of 8; normalize to [-1,1]",
+    "decode": "direct VAE decode; clamp, round to uint8, crop to native EXIF-oriented size",
+    "pair_output": "both untagged RGB PNG with compress_level=1; no JPEG re-encoding",
+    "tile_over_padded_pixels": 4194304,
+    "out_of_memory_policy": "split batch, then enable diffusers tiling for single-image OOM",
+    "versions": {
+      "torch": "2.12.0+cu132",
+      "diffusers": "0.40.0.dev0",
+      "Pillow": "12.2.0"
+    },
+    "vae": "CompVis/stable-diffusion-v1-4 VAE"
+  }
+}

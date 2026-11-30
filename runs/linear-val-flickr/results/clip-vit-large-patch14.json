@@ -1,0 +1,34 @@
+{
+  "model": "clip-vit-large-patch14",
+  "split": "val_post_2026-08-19_sd14",
+  "dataset_manifest_sha256": "36b93fd4a4ba0358e6626c72460655ba1012847eccd1f2f45a877eedc31f2e3e",
+  "correct": 5527,
+  "accuracy": 0.5527,
+  "real_recall": 0.4972,
+  "fake_recall": 0.6082,
+  "method": "Linear",
+  "count": 10000,
+  "confusion_rows_true_cols_pred_real_fake": [
+    [
+      2486,
+      2514
+    ],
+    [
+      1959,
+      3041
+    ]
+  ],
+  "batch_size": 128,
+  "head_dtype": "fp32",
+  "model_dtype": "bf16",
+  "jpeg_reencode": false,
+  "flickr_trained_or_tuned": false,
+  "checkpoint_sha256": "5f5bfcb50cfbf1bc1c8cde3adbbb235772719fe8d4e938b28bc3e0bac4947151",
+  "original_train_images": 236574,
+  "original_head_trainable_parameters": 769,
+  "original_epochs": 1,
+  "original_lrs": [
+    0.0001
+  ],
+  "logit_threshold": 0.0
+}

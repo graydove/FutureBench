@@ -1,0 +1,30 @@
+{
+  "model": "siglip2-giant-opt-patch16-384",
+  "split": "val_mscoco_sd14",
+  "dataset_manifest_sha256": "acb027aec360a51d36a1fec4f4d0f1fe129f815dbd0dda0e88013fd57261ebae",
+  "correct": 5059,
+  "accuracy": 0.5059,
+  "real_recall": 0.3308,
+  "fake_recall": 0.681,
+  "method": "prompt",
+  "count": 10000,
+  "confusion_rows_true_cols_pred_real_fake": [
+    [
+      1654,
+      3346
+    ],
+    [
+      1595,
+      3405
+    ]
+  ],
+  "prompts": [
+    "a real photograph",
+    "an AI-generated photograph"
+  ],
+  "batch_size": 128,
+  "model_dtype": "torch.bfloat16",
+  "cosine_dtype": "torch.float32",
+  "jpeg_reencode": false,
+  "trained_for_task": false
+}

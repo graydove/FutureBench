@@ -1,0 +1,30 @@
+{
+  "model": "metaclip-2-worldwide-huge-378",
+  "split": "val_post_2026-08-19_sd14",
+  "dataset_manifest_sha256": "36b93fd4a4ba0358e6626c72460655ba1012847eccd1f2f45a877eedc31f2e3e",
+  "correct": 5161,
+  "accuracy": 0.5161,
+  "real_recall": 0.643,
+  "fake_recall": 0.3892,
+  "method": "prompt",
+  "count": 10000,
+  "confusion_rows_true_cols_pred_real_fake": [
+    [
+      3215,
+      1785
+    ],
+    [
+      3054,
+      1946
+    ]
+  ],
+  "prompts": [
+    "a real photograph",
+    "an AI-generated photograph"
+  ],
+  "batch_size": 128,
+  "model_dtype": "torch.bfloat16",
+  "cosine_dtype": "torch.float32",
+  "jpeg_reencode": false,
+  "trained_for_task": false
+}

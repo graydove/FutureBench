@@ -1,0 +1,31 @@
+{
+  "model": "dinov3-vitl16-pretrain-lvd1689m",
+  "split": "val_mscoco_sd14",
+  "dataset_manifest_sha256": "acb027aec360a51d36a1fec4f4d0f1fe129f815dbd0dda0e88013fd57261ebae",
+  "correct": 5640,
+  "accuracy": 0.564,
+  "real_recall": 0.527,
+  "fake_recall": 0.601,
+  "method": "1nn",
+  "count": 10000,
+  "confusion_rows_true_cols_pred_real_fake": [
+    [
+      2635,
+      2365
+    ],
+    [
+      1995,
+      3005
+    ]
+  ],
+  "batch_size": 128,
+  "model_dtype": "torch.bfloat16",
+  "cosine_dtype": "torch.float32",
+  "jpeg_reencode": false,
+  "trained_for_task": false,
+  "reference_pair_count": 5000,
+  "reference_rng_seed": 42,
+  "neighbors": 1,
+  "reference_manifest_relpaths_sha256": "92284d9972712f58e871ef88590b9dd43d6755552c98d5edfdafad86c118eeae",
+  "train_val_shared_filename_stems": 0
+}
