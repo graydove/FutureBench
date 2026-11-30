@@ -1,0 +1,49 @@
+{
+  "detector": "mirror",
+  "split": "val_mscoco_sd14",
+  "dataset_manifest_sha256": "acb027aec360a51d36a1fec4f4d0f1fe129f815dbd0dda0e88013fd57261ebae",
+  "count": 10000,
+  "correct": 9006,
+  "accuracy": 0.9006,
+  "real_recall": 0.9986,
+  "fake_recall": 0.8026,
+  "auroc": 0.9855761,
+  "confusion_rows_true_cols_pred_real_fake": [
+    [
+      4993,
+      7
+    ],
+    [
+      987,
+      4013
+    ]
+  ],
+  "threshold": 0.5,
+  "prediction_sha256": "b4069633e6d0fa6e335deccc6c4afa5299662794483ab412e2b4ae541d22748b",
+  "assets": {
+    "checkpoint": {
+      "filename": "checkpoint-h-cur.pth",
+      "sha256": "829ef07b52caa26c1cb3917e603a275cfd1c7f494f7b750f86fb218710ac66d5"
+    },
+    "memory": {
+      "filename": "mirror_phase1.pth",
+      "sha256": "b1ae70a6cd8ec3f3f792c64a58c4db469fd248194be07ed98a836b6430af144a"
+    },
+    "archive": {
+      "filename": "MIRROR-main.zip",
+      "sha256": "740cd814671a034d5296cf5195ab0fecd02ba920bda7a908f1bfd96bbb492977"
+    },
+    "backbone": {
+      "filename": "model.safetensors",
+      "sha256": "3e1d4d18b9bfa9f28fad8e9de6a783f1313532d3460efa4cd0b12521d81d1a4d"
+    }
+  },
+  "torch_version": "2.12.0+cu132",
+  "batch_size": 32,
+  "test_calibration": false,
+  "display_name": "MIRROR (official JPEG QF=96)",
+  "reference_url": "https://arxiv.org/abs/2602.02222",
+  "protocol_note": "Native preprocessing: in-memory JPEG QF=96 after spatial preprocessing for all paired PNGs",
+  "weights_upload_date_utc": null,
+  "weights_date_evidence": null
+}

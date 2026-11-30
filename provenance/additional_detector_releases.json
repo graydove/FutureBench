@@ -1,0 +1,236 @@
+{
+  "venues": {
+    "CVPR 2025": {
+      "month": "2025-06",
+      "source": "https://cvpr.thecvf.com/Conferences/2025"
+    },
+    "ICML 2025": {
+      "month": "2025-07",
+      "source": "https://icml.cc/Conferences/2025"
+    },
+    "NeurIPS 2025": {
+      "month": "2025-12",
+      "source": "https://neurips.cc/Conferences/2025"
+    },
+    "AAAI 2026": {
+      "month": "2026-01",
+      "source": "https://aaai.org/conference/aaai/aaai-26/"
+    },
+    "CVPR 2026": {
+      "month": "2026-06",
+      "source": "https://cvpr.thecvf.com/Conferences/2026"
+    },
+    "ICML 2026": {
+      "month": "2026-07",
+      "source": "https://icml.cc/Conferences/2026"
+    },
+    "ECCV 2026": {
+      "month": "2026-09",
+      "source": "https://eccv.ecva.net/Conferences/2026"
+    },
+    "NeurIPS 2026": {
+      "month": "2026-12",
+      "source": "https://neurips.cc/Conferences/2026"
+    }
+  },
+  "detectors": [
+    {
+      "detector": "bfree",
+      "venue": "CVPR 2025",
+      "reference_anchor": "ref-detector-bfree",
+      "weights_upload_date_utc": null,
+      "weights_date_evidence": null,
+      "download_link_commit_date_utc": "2025-06-13",
+      "download_link_evidence": "https://github.com/grip-unina/B-Free/blob/ecdebf5f25233481ec8c9baa1f552800aed105a0/code/README.md",
+      "announced_weights_month": null,
+      "announcement_evidence": null
+    },
+    {
+      "detector": "community_forensics",
+      "venue": "CVPR 2025",
+      "reference_anchor": "ref-detector-community-forensics",
+      "weights_upload_date_utc": "2025-08-28",
+      "weights_date_evidence": "https://huggingface.co/OwensLab/commfor-model-384/commit/87b013b3d134dea22518e743bd7a1901e52fe9da",
+      "download_link_commit_date_utc": null,
+      "download_link_evidence": null,
+      "announced_weights_month": null,
+      "announcement_evidence": null
+    },
+    {
+      "detector": "effort",
+      "venue": "ICML 2025",
+      "reference_anchor": "ref-detector-effort",
+      "weights_upload_date_utc": null,
+      "weights_date_evidence": null,
+      "download_link_commit_date_utc": "2025-05-20",
+      "download_link_evidence": "https://github.com/YZY-stack/Effort-AIGI-Detection/blob/31d8f042dd1fc40ece2eab2766a6b3a19e33ee64/README.md",
+      "announced_weights_month": null,
+      "announcement_evidence": null
+    },
+    {
+      "detector": "dual_data_alignment",
+      "venue": "NeurIPS 2025",
+      "reference_anchor": "ref-detector-dual-data-alignment",
+      "weights_upload_date_utc": "2025-12-16",
+      "weights_date_evidence": "https://huggingface.co/Junwei-Xi/Dual-Data-Alignment/commit/21a83bae9df37e5dd64ed995441764caf26ee1ab",
+      "download_link_commit_date_utc": null,
+      "download_link_evidence": null,
+      "announced_weights_month": null,
+      "announcement_evidence": null
+    },
+    {
+      "detector": "realnet_nocrop",
+      "venue": "AAAI 2026",
+      "reference_anchor": "ref-detector-realnet-nocrop",
+      "weights_upload_date_utc": "2026-03-21",
+      "weights_date_evidence": "https://github.com/realnet2026/RealNet/commit/ef4d09a24ee1baf82926c2f6343591601559763d",
+      "download_link_commit_date_utc": null,
+      "download_link_evidence": null,
+      "announced_weights_month": null,
+      "announcement_evidence": null
+    },
+    {
+      "detector": "cptformer",
+      "venue": "CVPR 2026",
+      "reference_anchor": "ref-detector-cptformer",
+      "weights_upload_date_utc": null,
+      "weights_date_evidence": null,
+      "download_link_commit_date_utc": "2026-05-16",
+      "download_link_evidence": "https://github.com/gdmn-evone/CPTFormer/blob/89d55d39189bf5c5270341904f92d6599614b513/README.md",
+      "announced_weights_month": null,
+      "announcement_evidence": null
+    },
+    {
+      "detector": "dou",
+      "venue": "CVPR 2026",
+      "reference_anchor": "ref-detector-dou",
+      "weights_upload_date_utc": null,
+      "weights_date_evidence": null,
+      "download_link_commit_date_utc": "2026-06-03",
+      "download_link_evidence": "https://github.com/Yanmou-Hui/DoU/blob/230856fabd137e00580d5457b3b1ce7b664bcf99/README.md",
+      "announced_weights_month": null,
+      "announcement_evidence": null
+    },
+    {
+      "detector": "gapl",
+      "venue": "CVPR 2026",
+      "reference_anchor": "ref-detector-gapl",
+      "weights_upload_date_utc": "2025-12-13",
+      "weights_date_evidence": "https://huggingface.co/AbyssLumine/GAPL/commit/f42c524883a3b22eebe4e6de6c8f7b286091362c",
+      "download_link_commit_date_utc": null,
+      "download_link_evidence": null,
+      "announced_weights_month": null,
+      "announcement_evidence": null
+    },
+    {
+      "detector": "gensign",
+      "venue": "CVPR 2026",
+      "reference_anchor": "ref-detector-gensign",
+      "weights_upload_date_utc": null,
+      "weights_date_evidence": null,
+      "download_link_commit_date_utc": "2026-06-12",
+      "download_link_evidence": "https://github.com/jumpycat/GenSign/blob/6eaad4f8c7fef57fbff125d7e877dad8c694f42f/README.md",
+      "announced_weights_month": null,
+      "announcement_evidence": null
+    },
+    {
+      "detector": "forensicconcept_dino",
+      "venue": "ICML 2026",
+      "reference_anchor": "ref-detector-forensicconcept-dino",
+      "weights_upload_date_utc": "2026-07-20",
+      "weights_date_evidence": "https://huggingface.co/ethan225/ForensicConcept/commit/b0594bea321f1b90bfa89e632896d5dea50170e8",
+      "download_link_commit_date_utc": null,
+      "download_link_evidence": null,
+      "announced_weights_month": null,
+      "announcement_evidence": null
+    },
+    {
+      "detector": "forensicconcept_clip",
+      "venue": "ICML 2026",
+      "reference_anchor": "ref-detector-forensicconcept-dino",
+      "weights_upload_date_utc": "2026-07-20",
+      "weights_date_evidence": "https://huggingface.co/ethan225/ForensicConcept/commit/b0594bea321f1b90bfa89e632896d5dea50170e8",
+      "download_link_commit_date_utc": null,
+      "download_link_evidence": null,
+      "announced_weights_month": null,
+      "announcement_evidence": null
+    },
+    {
+      "detector": "omniaid",
+      "venue": "ICML 2026",
+      "reference_anchor": "ref-detector-omniaid",
+      "weights_upload_date_utc": "2026-06-26",
+      "weights_date_evidence": "https://huggingface.co/Yunncheng/OmniAID/commit/279cae7398ac6636f46fc4668f755f11210b36bf",
+      "download_link_commit_date_utc": null,
+      "download_link_evidence": null,
+      "announced_weights_month": null,
+      "announcement_evidence": null
+    },
+    {
+      "detector": "pgc",
+      "venue": "ICML 2026",
+      "reference_anchor": "ref-detector-pgc",
+      "weights_upload_date_utc": "2026-05-27",
+      "weights_date_evidence": "https://huggingface.co/xiaoyuzhou68/PGC_ckpt/commit/13f01de79f9f5e65bdb34abf434073f19c288c78",
+      "download_link_commit_date_utc": null,
+      "download_link_evidence": null,
+      "announced_weights_month": null,
+      "announcement_evidence": null
+    },
+    {
+      "detector": "probe",
+      "venue": "ICML 2026",
+      "reference_anchor": "ref-detector-probe",
+      "weights_upload_date_utc": "2026-05-23",
+      "weights_date_evidence": "https://modelscope.cn/api/v1/models/shuinishaojiu/PROBE-AIGI-Detection/repo/files?Revision=423e5877bc5ac51248508de56f3ac22f7dd1128f&Recursive=true",
+      "download_link_commit_date_utc": null,
+      "download_link_evidence": null,
+      "announced_weights_month": null,
+      "announcement_evidence": null
+    },
+    {
+      "detector": "sica_train",
+      "venue": "ICML 2026",
+      "reference_anchor": "ref-detector-sica-train",
+      "weights_upload_date_utc": null,
+      "weights_date_evidence": null,
+      "download_link_commit_date_utc": "2026-09-21",
+      "download_link_evidence": "https://github.com/venus-guangjian/SICA_OpenMMSec/blob/def6e344ca3f18a2313adb6be3bd1f8fb8d27e7d/README.md",
+      "announced_weights_month": null,
+      "announcement_evidence": null
+    },
+    {
+      "detector": "bcnet",
+      "venue": "ECCV 2026",
+      "reference_anchor": "ref-detector-bcnet",
+      "weights_upload_date_utc": null,
+      "weights_date_evidence": null,
+      "download_link_commit_date_utc": "2026-06-18",
+      "download_link_evidence": "https://github.com/rstao-bjtu/BCNet/blob/61fff5ec041dfa195cfe8f8d187cc30a4fac4f2e/README.md",
+      "announced_weights_month": null,
+      "announcement_evidence": null
+    },
+    {
+      "detector": "mirror",
+      "venue": "NeurIPS 2026",
+      "reference_anchor": "ref-detector-mirror-nojpeg",
+      "weights_upload_date_utc": null,
+      "weights_date_evidence": null,
+      "download_link_commit_date_utc": null,
+      "download_link_evidence": null,
+      "announced_weights_month": "2026-04",
+      "announcement_evidence": "RESULTS_ADDITIONAL_DETECTORS.md#mirror-weight-release-evidence"
+    },
+    {
+      "detector": "mirror_nojpeg",
+      "venue": "NeurIPS 2026",
+      "reference_anchor": "ref-detector-mirror-nojpeg",
+      "weights_upload_date_utc": null,
+      "weights_date_evidence": null,
+      "download_link_commit_date_utc": null,
+      "download_link_evidence": null,
+      "announced_weights_month": "2026-04",
+      "announcement_evidence": "RESULTS_ADDITIONAL_DETECTORS.md#mirror-weight-release-evidence"
+    }
+  ]
+}

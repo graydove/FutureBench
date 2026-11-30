@@ -58,31 +58,32 @@ The two validation splits use the same VAE and PNG protocol but differ in photo 
 
 ## Additional Task-Trained Detectors
 
-These are separate from the chronological VFM + Linear table. Both sets use the same paired inputs and fixed inference settings. See [full results, checkpoint evidence, and variant notes](RESULTS_ADDITIONAL_DETECTORS.md).
+These detectors use the same paired inputs and fixed thresholds as described in the [evaluation details](RESULTS_ADDITIONAL_DETECTORS.md). Rows are ordered by the month of the formal conference, from earliest to latest, then by method name within a venue. Variants of the same paper stay together. This is not the order of preprints, proceedings deposits, or weight uploads. Weight dates are shown separately from publication. The VFM + Linear table above retains its weight-release ordering.
 
-| Detector | MSCOCO Val Acc | Flickr Val Acc | Flickr Real Recall | Flickr Fake Recall | Flickr AUROC |
-| --- | ---: | ---: | ---: | ---: | ---: |
-| `Effort`[\[12\]](#ref-detector-effort) | [73.19%](runs/additional-detectors/effort/val_mscoco_sd14.json) | [66.64%](runs/additional-detectors/effort/val_post_2026-08-19_sd14.json) | 76.52% | 56.76% | 0.7254 |
-| `Community Forensics (384)`[\[13\]](#ref-detector-community-forensics) | [98.39%](runs/additional-detectors/community_forensics/val_mscoco_sd14.json) | [69.52%](runs/additional-detectors/community_forensics/val_post_2026-08-19_sd14.json) | 98.54% | 40.50% | 0.8606 |
-| `BCNet`[\[14\]](#ref-detector-bcnet) | [65.77%](runs/additional-detectors/bcnet/val_mscoco_sd14.json) | [52.32%](runs/additional-detectors/bcnet/val_post_2026-08-19_sd14.json) | 97.26% | 7.38% | 0.5672 |
-| `DDA`[\[15\]](#ref-detector-dual-data-alignment) | [99.12%](runs/additional-detectors/dual_data_alignment/val_mscoco_sd14.json) | [95.87%](runs/additional-detectors/dual_data_alignment/val_post_2026-08-19_sd14.json) | 93.00% | 98.74% | 0.9958 |
-| `RealNet (no crop)`[\[16\]](#ref-detector-realnet-nocrop) | [49.98%](runs/additional-detectors/realnet_nocrop/val_mscoco_sd14.json) | [50.00%](runs/additional-detectors/realnet_nocrop/val_post_2026-08-19_sd14.json) | 100.00% | 0.00% | 0.5021 |
-| `MIRROR (no JPEG)`[\[17\]](#ref-detector-mirror-nojpeg) | [87.19%](runs/additional-detectors/mirror_nojpeg/val_mscoco_sd14.json) | [55.82%](runs/additional-detectors/mirror_nojpeg/val_post_2026-08-19_sd14.json) | 98.14% | 13.50% | 0.6859 |
-| `GAPL`[\[18\]](#ref-detector-gapl) | [97.40%](runs/additional-detectors/gapl/val_mscoco_sd14.json) | [89.01%](runs/additional-detectors/gapl/val_post_2026-08-19_sd14.json) | 80.88% | 97.14% | 0.9757 |
-| `CPTFormer`[\[19\]](#ref-detector-cptformer) | [51.41%](runs/additional-detectors/cptformer/val_mscoco_sd14.json) | [50.62%](runs/additional-detectors/cptformer/val_post_2026-08-19_sd14.json) | 96.48% | 4.76% | 0.5248 |
-| `SICA (train)`[\[20\]](#ref-detector-sica-train) | [77.75%](runs/additional-detectors/sica_train/val_mscoco_sd14.json) | [66.93%](runs/additional-detectors/sica_train/val_post_2026-08-19_sd14.json) | 86.38% | 47.48% | 0.7567 |
-| `ForensicConcept (DINOv3)`[\[21\]](#ref-detector-forensicconcept-dino) | [64.23%](runs/additional-detectors/forensicconcept_dino/val_mscoco_sd14.json) | [53.18%](runs/additional-detectors/forensicconcept_dino/val_post_2026-08-19_sd14.json) | 96.02% | 10.34% | 0.6007 |
-| `ForensicConcept (CLIP)`[\[21\]](#ref-detector-forensicconcept-dino) | [74.06%](runs/additional-detectors/forensicconcept_clip/val_mscoco_sd14.json) | [63.86%](runs/additional-detectors/forensicconcept_clip/val_post_2026-08-19_sd14.json) | 76.66% | 51.06% | 0.6801 |
-| `B-Free (DINOv2-reg4)`[\[22\]](#ref-detector-bfree) | [99.29%](runs/additional-detectors/bfree/val_mscoco_sd14.json) | [96.37%](runs/additional-detectors/bfree/val_post_2026-08-19_sd14.json) | 93.48% | 99.26% | 0.9965 |
-| `GenSign`[\[23\]](#ref-detector-gensign) | [99.79%](runs/additional-detectors/gensign/val_mscoco_sd14.json) | [93.22%](runs/additional-detectors/gensign/val_post_2026-08-19_sd14.json) | 86.44% | 100.00% | 0.9963 |
-| `PGC (joint)`[\[24\]](#ref-detector-pgc) | [82.69%](runs/additional-detectors/pgc/val_mscoco_sd14.json) | [87.21%](runs/additional-detectors/pgc/val_post_2026-08-19_sd14.json) | 85.34% | 89.08% | 0.9626 |
-| `DoU`[\[25\]](#ref-detector-dou) | [99.72%](runs/additional-detectors/dou/val_mscoco_sd14.json) | [99.72%](runs/additional-detectors/dou/val_post_2026-08-19_sd14.json) | 99.48% | 99.96% | 0.9999 |
-| `OmniAID (DINO v2 checkpoint)`[\[26\]](#ref-detector-omniaid) | [93.56%](runs/additional-detectors/omniaid/val_mscoco_sd14.json) | [52.65%](runs/additional-detectors/omniaid/val_post_2026-08-19_sd14.json) | 98.72% | 6.58% | 0.6898 |
-| `PROBE (DINOv2)`[\[27\]](#ref-detector-probe) | [99.70%](runs/additional-detectors/probe/val_mscoco_sd14.json) | [98.46%](runs/additional-detectors/probe/val_post_2026-08-19_sd14.json) | 97.02% | 99.90% | 0.9994 |
+| Detector | Publication | Weight Release Date (UTC) | MSCOCO Val Acc | Flickr Val Acc | Flickr Real Recall | Flickr Fake Recall | Flickr AUROC |
+| --- | --- | --- | ---: | ---: | ---: | ---: | ---: |
+| `B-Free (DINOv2-reg4)`[\[12\]](#ref-detector-bfree) | [CVPR 2025](https://cvpr.thecvf.com/Conferences/2025) · 2025-06 | Not verified · [download link dated 2025-06-13](https://github.com/grip-unina/B-Free/blob/ecdebf5f25233481ec8c9baa1f552800aed105a0/code/README.md) | [99.29%](runs/additional-detectors/bfree/val_mscoco_sd14.json) | [96.37%](runs/additional-detectors/bfree/val_post_2026-08-19_sd14.json) | 93.48% | 99.26% | 0.9965 |
+| `Community Forensics (384)`[\[13\]](#ref-detector-community-forensics) | [CVPR 2025](https://cvpr.thecvf.com/Conferences/2025) · 2025-06 | [2025-08-28](https://huggingface.co/OwensLab/commfor-model-384/commit/87b013b3d134dea22518e743bd7a1901e52fe9da) | [98.39%](runs/additional-detectors/community_forensics/val_mscoco_sd14.json) | [69.52%](runs/additional-detectors/community_forensics/val_post_2026-08-19_sd14.json) | 98.54% | 40.50% | 0.8606 |
+| `Effort`[\[14\]](#ref-detector-effort) | [ICML 2025](https://icml.cc/Conferences/2025) · 2025-07 | Not verified · [download link dated 2025-05-20](https://github.com/YZY-stack/Effort-AIGI-Detection/blob/31d8f042dd1fc40ece2eab2766a6b3a19e33ee64/README.md) | [73.19%](runs/additional-detectors/effort/val_mscoco_sd14.json) | [66.64%](runs/additional-detectors/effort/val_post_2026-08-19_sd14.json) | 76.52% | 56.76% | 0.7254 |
+| `DDA`[\[15\]](#ref-detector-dual-data-alignment) | [NeurIPS 2025](https://neurips.cc/Conferences/2025) · 2025-12 | [2025-12-16](https://huggingface.co/Junwei-Xi/Dual-Data-Alignment/commit/21a83bae9df37e5dd64ed995441764caf26ee1ab) | [99.12%](runs/additional-detectors/dual_data_alignment/val_mscoco_sd14.json) | [95.87%](runs/additional-detectors/dual_data_alignment/val_post_2026-08-19_sd14.json) | 93.00% | 98.74% | 0.9958 |
+| `RealNet (no crop)`[\[16\]](#ref-detector-realnet-nocrop) | [AAAI 2026](https://aaai.org/conference/aaai/aaai-26/) · 2026-01 | [2026-03-21](https://github.com/realnet2026/RealNet/commit/ef4d09a24ee1baf82926c2f6343591601559763d) | [49.98%](runs/additional-detectors/realnet_nocrop/val_mscoco_sd14.json) | [50.00%](runs/additional-detectors/realnet_nocrop/val_post_2026-08-19_sd14.json) | 100.00% | 0.00% | 0.5021 |
+| `CPTFormer`[\[17\]](#ref-detector-cptformer) | [CVPR 2026](https://cvpr.thecvf.com/Conferences/2026) · 2026-06 | Not verified · [download link dated 2026-05-16](https://github.com/gdmn-evone/CPTFormer/blob/89d55d39189bf5c5270341904f92d6599614b513/README.md) | [51.41%](runs/additional-detectors/cptformer/val_mscoco_sd14.json) | [50.62%](runs/additional-detectors/cptformer/val_post_2026-08-19_sd14.json) | 96.48% | 4.76% | 0.5248 |
+| `DoU`[\[18\]](#ref-detector-dou) | [CVPR 2026](https://cvpr.thecvf.com/Conferences/2026) · 2026-06 | Not verified · [download link dated 2026-06-03](https://github.com/Yanmou-Hui/DoU/blob/230856fabd137e00580d5457b3b1ce7b664bcf99/README.md) | [99.72%](runs/additional-detectors/dou/val_mscoco_sd14.json) | [99.72%](runs/additional-detectors/dou/val_post_2026-08-19_sd14.json) | 99.48% | 99.96% | 0.9999 |
+| `GAPL`[\[19\]](#ref-detector-gapl) | [CVPR 2026](https://cvpr.thecvf.com/Conferences/2026) · 2026-06 | [2025-12-13](https://huggingface.co/AbyssLumine/GAPL/commit/f42c524883a3b22eebe4e6de6c8f7b286091362c) | [97.40%](runs/additional-detectors/gapl/val_mscoco_sd14.json) | [89.01%](runs/additional-detectors/gapl/val_post_2026-08-19_sd14.json) | 80.88% | 97.14% | 0.9757 |
+| `GenSign`[\[20\]](#ref-detector-gensign) | [CVPR 2026](https://cvpr.thecvf.com/Conferences/2026) · 2026-06 | Not verified · [download link dated 2026-06-12](https://github.com/jumpycat/GenSign/blob/6eaad4f8c7fef57fbff125d7e877dad8c694f42f/README.md) | [99.79%](runs/additional-detectors/gensign/val_mscoco_sd14.json) | [93.22%](runs/additional-detectors/gensign/val_post_2026-08-19_sd14.json) | 86.44% | 100.00% | 0.9963 |
+| `ForensicConcept (DINOv3)`[\[21\]](#ref-detector-forensicconcept-dino) | [ICML 2026](https://icml.cc/Conferences/2026) · 2026-07 | [2026-07-20](https://huggingface.co/ethan225/ForensicConcept/commit/b0594bea321f1b90bfa89e632896d5dea50170e8) | [64.23%](runs/additional-detectors/forensicconcept_dino/val_mscoco_sd14.json) | [53.18%](runs/additional-detectors/forensicconcept_dino/val_post_2026-08-19_sd14.json) | 96.02% | 10.34% | 0.6007 |
+| `ForensicConcept (CLIP)`[\[21\]](#ref-detector-forensicconcept-dino) | [ICML 2026](https://icml.cc/Conferences/2026) · 2026-07 | [2026-07-20](https://huggingface.co/ethan225/ForensicConcept/commit/b0594bea321f1b90bfa89e632896d5dea50170e8) | [74.06%](runs/additional-detectors/forensicconcept_clip/val_mscoco_sd14.json) | [63.86%](runs/additional-detectors/forensicconcept_clip/val_post_2026-08-19_sd14.json) | 76.66% | 51.06% | 0.6801 |
+| `OmniAID-DINO v2 (DINOv3 ViT-L/16)`[\[22\]](#ref-detector-omniaid) | [ICML 2026](https://icml.cc/Conferences/2026) · 2026-07 | [2026-06-26](https://huggingface.co/Yunncheng/OmniAID/commit/279cae7398ac6636f46fc4668f755f11210b36bf) | [93.56%](runs/additional-detectors/omniaid/val_mscoco_sd14.json) | [52.65%](runs/additional-detectors/omniaid/val_post_2026-08-19_sd14.json) | 98.72% | 6.58% | 0.6898 |
+| `PGC (joint)`[\[23\]](#ref-detector-pgc) | [ICML 2026](https://icml.cc/Conferences/2026) · 2026-07 | [2026-05-27](https://huggingface.co/xiaoyuzhou68/PGC_ckpt/commit/13f01de79f9f5e65bdb34abf434073f19c288c78) | [82.69%](runs/additional-detectors/pgc/val_mscoco_sd14.json) | [87.21%](runs/additional-detectors/pgc/val_post_2026-08-19_sd14.json) | 85.34% | 89.08% | 0.9626 |
+| `PROBE (DINOv2)`[\[24\]](#ref-detector-probe) | [ICML 2026](https://icml.cc/Conferences/2026) · 2026-07 | [2026-05-23](https://modelscope.cn/api/v1/models/shuinishaojiu/PROBE-AIGI-Detection/repo/files?Revision=423e5877bc5ac51248508de56f3ac22f7dd1128f&Recursive=true) | [99.70%](runs/additional-detectors/probe/val_mscoco_sd14.json) | [98.46%](runs/additional-detectors/probe/val_post_2026-08-19_sd14.json) | 97.02% | 99.90% | 0.9994 |
+| `SICA (train)`[\[25\]](#ref-detector-sica-train) | [ICML 2026](https://icml.cc/Conferences/2026) · 2026-07 | Not verified · [download link dated 2026-09-21](https://github.com/venus-guangjian/SICA_OpenMMSec/blob/def6e344ca3f18a2313adb6be3bd1f8fb8d27e7d/README.md) | [77.75%](runs/additional-detectors/sica_train/val_mscoco_sd14.json) | [66.93%](runs/additional-detectors/sica_train/val_post_2026-08-19_sd14.json) | 86.38% | 47.48% | 0.7567 |
+| `BCNet`[\[26\]](#ref-detector-bcnet) | [ECCV 2026](https://eccv.ecva.net/Conferences/2026) · 2026-09 | Not verified · [download link dated 2026-06-18](https://github.com/rstao-bjtu/BCNet/blob/61fff5ec041dfa195cfe8f8d187cc30a4fac4f2e/README.md) | [65.77%](runs/additional-detectors/bcnet/val_mscoco_sd14.json) | [52.32%](runs/additional-detectors/bcnet/val_post_2026-08-19_sd14.json) | 97.26% | 7.38% | 0.5672 |
+| `MIRROR (official JPEG QF=96)`[\[27\]](#ref-detector-mirror-nojpeg) | [NeurIPS 2026 (accepted)](https://neurips.cc/virtual/2026/poster/149292) · 2026-12 | [2026-04 (author announcement)](RESULTS_ADDITIONAL_DETECTORS.md#mirror-weight-release-evidence); day unverified | [90.06%](runs/additional-detectors/mirror/val_mscoco_sd14.json) | [56.79%](runs/additional-detectors/mirror/val_post_2026-08-19_sd14.json) | 96.36% | 17.22% | 0.6956 |
+| `MIRROR (no JPEG)`[\[27\]](#ref-detector-mirror-nojpeg) | [NeurIPS 2026 (accepted)](https://neurips.cc/virtual/2026/poster/149292) · 2026-12 | [2026-04 (author announcement)](RESULTS_ADDITIONAL_DETECTORS.md#mirror-weight-release-evidence); day unverified | [87.19%](runs/additional-detectors/mirror_nojpeg/val_mscoco_sd14.json) | [55.82%](runs/additional-detectors/mirror_nojpeg/val_post_2026-08-19_sd14.json) | 98.14% | 13.50% | 0.6859 |
 
 ## References
 
-These are the primary publications for the tested method families. For checkpoint release dates, see [Weight Release Evidence](VFM_RELEASE_DATES.md).
+These are the primary publications for the tested method families. See [VFM weight release evidence](VFM_RELEASE_DATES.md) and [additional-detector dates](RESULTS_ADDITIONAL_DETECTORS.md).
 
 <a name="ref-clip"></a>
 **[1] CLIP ViT-L/14.** Radford et al., *[Learning Transferable Visual Models From Natural Language Supervision](https://proceedings.mlr.press/v139/radford21a.html)*. ICML 2021.
@@ -119,14 +120,14 @@ These are the primary publications for the tested method families. For checkpoin
 
 <!-- Additional detector references begin -->
 
-<a name="ref-detector-effort"></a>
-**[12] Effort.** *[Orthogonal Subspace Decomposition for Generalizable AI-Generated Image Detection](https://proceedings.mlr.press/v267/yan25b.html)*. ICML 2025.
+<a name="ref-detector-bfree"></a>
+**[12] B-Free.** *[A Bias-Free Training Paradigm for More General AI-generated Image Detection](https://openaccess.thecvf.com/content/CVPR2025/html/Guillaro_A_Bias-Free_Training_Paradigm_for_More_General_AI-generated_Image_Detection_CVPR_2025_paper.html)*. CVPR 2025.
 
 <a name="ref-detector-community-forensics"></a>
 **[13] Community Forensics.** *[Community Forensics: Using Thousands of Generators to Train Fake Image Detectors](https://openaccess.thecvf.com/content/CVPR2025/papers/Park_Community_Forensics_Using_Thousands_of_Generators_to_Train_Fake_Image_CVPR_2025_paper.pdf)*. CVPR 2025.
 
-<a name="ref-detector-bcnet"></a>
-**[14] BCNet.** *[Revisiting Deepfake Detection: BCNet for Robust Generalization Beyond Semantic Dependence](https://rstao-bjtu.github.io/assets/pdf/ECCV2026_JianYang.pdf)*. ECCV 2026.
+<a name="ref-detector-effort"></a>
+**[14] Effort.** *[Orthogonal Subspace Decomposition for Generalizable AI-Generated Image Detection](https://proceedings.mlr.press/v267/yan25b.html)*. ICML 2025.
 
 <a name="ref-detector-dual-data-alignment"></a>
 **[15] DDA.** *[Dual Data Alignment Makes AI-Generated Image Detector Easier Generalizable](https://papers.nips.cc/paper_files/paper/2025/hash/991c9f1799cfeebb4217baaacc462d86-Abstract-Conference.html)*. NeurIPS 2025.
@@ -134,35 +135,35 @@ These are the primary publications for the tested method families. For checkpoin
 <a name="ref-detector-realnet-nocrop"></a>
 **[16] RealNet.** *[RealNet: Efficient and Unsupervised Detection of AI-Generated Images via Real-Only Representation Learning](https://ojs.aaai.org/index.php/AAAI/article/view/41234)*. AAAI 2026.
 
-<a name="ref-detector-mirror-nojpeg"></a>
-**[17] MIRROR.** *[MIRROR: Manifold Ideal Reference ReconstructOR for Generalizable AI-Generated Image Detection](https://arxiv.org/abs/2602.02222)*. NeurIPS 2026.
+<a name="ref-detector-cptformer"></a>
+**[17] CPTFormer.** *[Detecting Compressed AI-Generated Images via Phase Spectrum Robustness](https://openaccess.thecvf.com/content/CVPR2026/papers/Li_Detecting_Compressed_AI-Generated_Images_via_Phase_Spectrum_Robustness_CVPR_2026_paper.pdf)*. CVPR 2026.
+
+<a name="ref-detector-dou"></a>
+**[18] DoU.** *[Diversity over Uniformity: Rethinking Representation in Generated Image Detection](https://openaccess.thecvf.com/content/CVPR2026/papers/He_Diversity_over_Uniformity_Rethinking_Representation_in_Generated_Image_Detection_CVPR_2026_paper.pdf)*. CVPR 2026.
 
 <a name="ref-detector-gapl"></a>
-**[18] GAPL.** *[Scaling Up AI-Generated Image Detection with Generator-Aware Prototypes](https://openaccess.thecvf.com/content/CVPR2026/html/Qin_Scaling_Up_AI-Generated_Image_Detection_with_Generator-Aware_Prototypes_CVPR_2026_paper.html)*. CVPR 2026.
+**[19] GAPL.** *[Scaling Up AI-Generated Image Detection with Generator-Aware Prototypes](https://openaccess.thecvf.com/content/CVPR2026/html/Qin_Scaling_Up_AI-Generated_Image_Detection_with_Generator-Aware_Prototypes_CVPR_2026_paper.html)*. CVPR 2026.
 
-<a name="ref-detector-cptformer"></a>
-**[19] CPTFormer.** *[Detecting Compressed AI-Generated Images via Phase Spectrum Robustness](https://openaccess.thecvf.com/content/CVPR2026/papers/Li_Detecting_Compressed_AI-Generated_Images_via_Phase_Spectrum_Robustness_CVPR_2026_paper.pdf)*. CVPR 2026.
-
-<a name="ref-detector-sica-train"></a>
-**[20] SICA.** *[Can We Build a Monolithic Model for Fake Image Detection? SICA: Semantic-Induced Constrained Adaptation for Unified-Yet-Discriminative Artifact Feature Space Reconstruction](https://proceedings.mlr.press/v306/du26g.html)*. ICML 2026.
+<a name="ref-detector-gensign"></a>
+**[20] GenSign.** *[Enabling Supervised Learning of Generative Signatures for Generalized AI-Generated Images Detection](https://openaccess.thecvf.com/content/CVPR2026/papers/Fei_Enabling_Supervised_Learning_of_Generative_Signatures_for_Generalized_AI-Generated_Images_CVPR_2026_paper.pdf)*. CVPR 2026.
 
 <a name="ref-detector-forensicconcept-dino"></a>
 **[21] ForensicConcept.** *[ForensicConcept: Transferable Forensic Concepts for AIGI Detection](https://arxiv.org/abs/2606.07034)*. ICML 2026.
 
-<a name="ref-detector-bfree"></a>
-**[22] B-Free.** *[A Bias-Free Training Paradigm for More General AI-generated Image Detection](https://openaccess.thecvf.com/content/CVPR2025/html/Guillaro_A_Bias-Free_Training_Paradigm_for_More_General_AI-generated_Image_Detection_CVPR_2025_paper.html)*. CVPR 2025.
-
-<a name="ref-detector-gensign"></a>
-**[23] GenSign.** *[Enabling Supervised Learning of Generative Signatures for Generalized AI-Generated Images Detection](https://openaccess.thecvf.com/content/CVPR2026/papers/Fei_Enabling_Supervised_Learning_of_Generative_Signatures_for_Generalized_AI-Generated_Images_CVPR_2026_paper.pdf)*. CVPR 2026.
+<a name="ref-detector-omniaid"></a>
+**[22] OmniAID.** *[OmniAID: Decoupling Semantics and Artifacts for Universal AI-Generated Image Detection in the Wild](https://arxiv.org/abs/2511.08423)*. ICML 2026.
 
 <a name="ref-detector-pgc"></a>
-**[24] PGC.** *[PGC: Peak-Guided Calibration for Generalizable AI-Generated Image Detection](https://arxiv.org/abs/2605.21207)*. ICML 2026.
-
-<a name="ref-detector-dou"></a>
-**[25] DoU.** *[Diversity over Uniformity: Rethinking Representation in Generated Image Detection](https://openaccess.thecvf.com/content/CVPR2026/papers/He_Diversity_over_Uniformity_Rethinking_Representation_in_Generated_Image_Detection_CVPR_2026_paper.pdf)*. CVPR 2026.
-
-<a name="ref-detector-omniaid"></a>
-**[26] OmniAID.** *[OmniAID: Decoupling Semantics and Artifacts for Universal AI-Generated Image Detection in the Wild](https://arxiv.org/abs/2511.08423)*. ICML 2026.
+**[23] PGC.** *[PGC: Peak-Guided Calibration for Generalizable AI-Generated Image Detection](https://arxiv.org/abs/2605.21207)*. ICML 2026.
 
 <a name="ref-detector-probe"></a>
-**[27] PROBE.** *[Where Detectors Fail: Probing Generative Space for Generalizable AI-Generated Image Detection](https://arxiv.org/abs/2605.24906)*. ICML 2026.
+**[24] PROBE.** *[Where Detectors Fail: Probing Generative Space for Generalizable AI-Generated Image Detection](https://arxiv.org/abs/2605.24906)*. ICML 2026.
+
+<a name="ref-detector-sica-train"></a>
+**[25] SICA.** *[Can We Build a Monolithic Model for Fake Image Detection? SICA: Semantic-Induced Constrained Adaptation for Unified-Yet-Discriminative Artifact Feature Space Reconstruction](https://proceedings.mlr.press/v306/du26g.html)*. ICML 2026.
+
+<a name="ref-detector-bcnet"></a>
+**[26] BCNet.** *[Revisiting Deepfake Detection: BCNet for Robust Generalization Beyond Semantic Dependence](https://rstao-bjtu.github.io/assets/pdf/ECCV2026_JianYang.pdf)*. ECCV 2026.
+
+<a name="ref-detector-mirror-nojpeg"></a>
+**[27] MIRROR.** *[MIRROR: Manifold Ideal Reference ReconstructOR for Generalizable AI-Generated Image Detection](https://arxiv.org/abs/2602.02222)*. [NeurIPS 2026 (accepted)](https://neurips.cc/virtual/2026/poster/149292).

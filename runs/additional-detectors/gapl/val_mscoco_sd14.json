@@ -36,6 +36,6 @@
   "display_name": "GAPL",
   "reference_url": "https://openaccess.thecvf.com/content/CVPR2026/html/Qin_Scaling_Up_AI-Generated_Image_Detection_with_Generator-Aware_Prototypes_CVPR_2026_paper.html",
   "protocol_note": "Final detector and prototype checkpoint",
-  "weights_upload_date_utc": null,
-  "weights_date_evidence": null
+  "weights_upload_date_utc": "2025-12-13",
+  "weights_date_evidence": "https://huggingface.co/AbyssLumine/GAPL/commit/f42c524883a3b22eebe4e6de6c8f7b286091362c"
 }

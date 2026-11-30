@@ -32,6 +32,6 @@
   "display_name": "DDA",
   "reference_url": "https://papers.nips.cc/paper_files/paper/2025/hash/991c9f1799cfeebb4217baaacc462d86-Abstract-Conference.html",
   "protocol_note": "Official DINOv2-LoRA checkpoint",
-  "weights_upload_date_utc": null,
-  "weights_date_evidence": null
+  "weights_upload_date_utc": "2025-12-16",
+  "weights_date_evidence": "https://huggingface.co/Junwei-Xi/Dual-Data-Alignment/commit/21a83bae9df37e5dd64ed995441764caf26ee1ab"
 }

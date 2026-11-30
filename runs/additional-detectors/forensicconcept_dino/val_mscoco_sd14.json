@@ -48,6 +48,6 @@
   "display_name": "ForensicConcept (DINOv3)",
   "reference_url": "https://arxiv.org/abs/2606.07034",
   "protocol_note": "DINOv3 ViT-L/16 stage-2 checkpoint and DINOv3 concept codebook",
-  "weights_upload_date_utc": null,
-  "weights_date_evidence": null
+  "weights_upload_date_utc": "2026-07-20",
+  "weights_date_evidence": "https://huggingface.co/ethan225/ForensicConcept/commit/b0594bea321f1b90bfa89e632896d5dea50170e8"
 }

@@ -36,6 +36,6 @@
   "display_name": "RealNet (no crop)",
   "reference_url": "https://ojs.aaai.org/index.php/AAAI/article/view/41234",
   "protocol_note": "Full-image RPE input; no oversized-input center-crop override",
-  "weights_upload_date_utc": null,
-  "weights_date_evidence": null
+  "weights_upload_date_utc": "2026-03-21",
+  "weights_date_evidence": "https://github.com/realnet2026/RealNet/commit/ef4d09a24ee1baf82926c2f6343591601559763d"
 }

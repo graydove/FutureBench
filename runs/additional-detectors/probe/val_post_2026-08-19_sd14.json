@@ -32,6 +32,6 @@
   "display_name": "PROBE (DINOv2)",
   "reference_url": "https://arxiv.org/abs/2605.24906",
   "protocol_note": "DINOv2 checkpoint, not the ResNet-50 variant",
-  "weights_upload_date_utc": null,
-  "weights_date_evidence": null
+  "weights_upload_date_utc": "2026-05-23",
+  "weights_date_evidence": "https://modelscope.cn/api/v1/models/shuinishaojiu/PROBE-AIGI-Detection/repo/files?Revision=423e5877bc5ac51248508de56f3ac22f7dd1128f&Recursive=true"
 }

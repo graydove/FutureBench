@@ -29,9 +29,9 @@
   "torch_version": "2.12.0+cu132",
   "batch_size": 32,
   "test_calibration": false,
-  "display_name": "OmniAID (DINO v2 checkpoint)",
+  "display_name": "OmniAID-DINO v2 (DINOv3 ViT-L/16)",
   "reference_url": "https://arxiv.org/abs/2511.08423",
-  "protocol_note": "DINO-family v2 checkpoint, not the CLIP variant",
-  "weights_upload_date_utc": null,
-  "weights_date_evidence": null
+  "protocol_note": "Official OmniAID checkpoint v2 on DINOv3 ViT-L/16; v2 is the checkpoint revision",
+  "weights_upload_date_utc": "2026-06-26",
+  "weights_date_evidence": "https://huggingface.co/Yunncheng/OmniAID/commit/279cae7398ac6636f46fc4668f755f11210b36bf"
 }

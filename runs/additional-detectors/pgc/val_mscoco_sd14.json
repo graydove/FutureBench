@@ -32,6 +32,6 @@
   "display_name": "PGC (joint)",
   "reference_url": "https://arxiv.org/abs/2605.21207",
   "protocol_note": "Single detector trained jointly on ProGAN and SD v1.4 sources",
-  "weights_upload_date_utc": null,
-  "weights_date_evidence": null
+  "weights_upload_date_utc": "2026-05-27",
+  "weights_date_evidence": "https://huggingface.co/xiaoyuzhou68/PGC_ckpt/commit/13f01de79f9f5e65bdb34abf434073f19c288c78"
 }
