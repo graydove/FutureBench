@@ -78,6 +78,7 @@ These are separate from the chronological VFM + Linear table. Both sets use the 
 | `PGC (joint)`[\[24\]](#ref-detector-pgc) | [82.69%](runs/additional-detectors/pgc/val_mscoco_sd14.json) | [87.21%](runs/additional-detectors/pgc/val_post_2026-08-19_sd14.json) | 85.34% | 89.08% | 0.9626 |
 | `DoU`[\[25\]](#ref-detector-dou) | [99.72%](runs/additional-detectors/dou/val_mscoco_sd14.json) | [99.72%](runs/additional-detectors/dou/val_post_2026-08-19_sd14.json) | 99.48% | 99.96% | 0.9999 |
 | `OmniAID (DINO v2 checkpoint)`[\[26\]](#ref-detector-omniaid) | [93.56%](runs/additional-detectors/omniaid/val_mscoco_sd14.json) | [52.65%](runs/additional-detectors/omniaid/val_post_2026-08-19_sd14.json) | 98.72% | 6.58% | 0.6898 |
+| `PROBE (DINOv2)`[\[27\]](#ref-detector-probe) | [99.70%](runs/additional-detectors/probe/val_mscoco_sd14.json) | [98.46%](runs/additional-detectors/probe/val_post_2026-08-19_sd14.json) | 97.02% | 99.90% | 0.9994 |
 
 ## References
 
@@ -162,3 +163,6 @@ These are the primary publications for the tested method families. For checkpoin
 
 <a name="ref-detector-omniaid"></a>
 **[26] OmniAID.** *[OmniAID: Decoupling Semantics and Artifacts for Universal AI-Generated Image Detection in the Wild](https://arxiv.org/abs/2511.08423)*. ICML 2026.
+
+<a name="ref-detector-probe"></a>
+**[27] PROBE.** *[Where Detectors Fail: Probing Generative Space for Generalizable AI-Generated Image Detection](https://arxiv.org/abs/2605.24906)*. ICML 2026.

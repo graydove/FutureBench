@@ -24,11 +24,8 @@ Checkpoint dates below are documented weight upload or commit dates for the meas
 | `PGC (joint)`[\[24\]](README.md#ref-detector-pgc) | Not verified | [82.69%](runs/additional-detectors/pgc/val_mscoco_sd14.json) | 99.16% | 66.22% | 0.9904 | [87.21%](runs/additional-detectors/pgc/val_post_2026-08-19_sd14.json) | 85.34% | 89.08% | 0.9626 | Single detector trained jointly on ProGAN and SD v1.4 sources |
 | `DoU`[\[25\]](README.md#ref-detector-dou) | Not verified | [99.72%](runs/additional-detectors/dou/val_mscoco_sd14.json) | 100.00% | 99.44% | 1.0000 | [99.72%](runs/additional-detectors/dou/val_post_2026-08-19_sd14.json) | 99.48% | 99.96% | 0.9999 | Released detector checkpoint |
 | `OmniAID (DINO v2 checkpoint)`[\[26\]](README.md#ref-detector-omniaid) | Not verified | [93.56%](runs/additional-detectors/omniaid/val_mscoco_sd14.json) | 98.90% | 88.22% | 0.9889 | [52.65%](runs/additional-detectors/omniaid/val_post_2026-08-19_sd14.json) | 98.72% | 6.58% | 0.6898 | DINO-family v2 checkpoint, not the CLIP variant |
+| `PROBE (DINOv2)`[\[27\]](README.md#ref-detector-probe) | Not verified | [99.70%](runs/additional-detectors/probe/val_mscoco_sd14.json) | 99.54% | 99.86% | 1.0000 | [98.46%](runs/additional-detectors/probe/val_post_2026-08-19_sd14.json) | 97.02% | 99.90% | 0.9994 | DINOv2 checkpoint, not the ResNet-50 variant |
 
 **MSCOCO interpretation.** The [DDA paper](https://arxiv.org/html/2505.14359v2#S4.SS1) uses MSCOCO-based training data and separately evaluates reconstructions of MSCOCO validation photographs. Its MSCOCO-SD14 result is a dataset-family control, not evidence of new-source transfer or proof of exact sample overlap.
 
-Published 16 configurations on both splits. The local audit recomputed confusion matrices and AUROC from the per-image scores before export. This release includes metrics and score checksums, not the input images or the full additional-detector score files.
-
-## Runs Without a Verified Pair of Results
-
-- PROBE (DINOv2): pending.
+Published 17 configurations on both splits. The local audit recomputed confusion matrices and AUROC from the per-image scores before export. This release includes metrics and score checksums, not the input images or the full additional-detector score files.

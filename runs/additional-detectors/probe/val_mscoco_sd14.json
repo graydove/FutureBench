@@ -1,0 +1,37 @@
+{
+  "detector": "probe",
+  "split": "val_mscoco_sd14",
+  "dataset_manifest_sha256": "acb027aec360a51d36a1fec4f4d0f1fe129f815dbd0dda0e88013fd57261ebae",
+  "count": 10000,
+  "correct": 9970,
+  "accuracy": 0.997,
+  "real_recall": 0.9954,
+  "fake_recall": 0.9986,
+  "auroc": 0.9999625600000001,
+  "confusion_rows_true_cols_pred_real_fake": [
+    [
+      4977,
+      23
+    ],
+    [
+      7,
+      4993
+    ]
+  ],
+  "threshold": 0.5,
+  "prediction_sha256": "c2d5279c07903bad8ebeefe0512931d42c44964ad2e930efebf95947757c9b67",
+  "assets": {
+    "checkpoint": {
+      "filename": "probe_dino.pth",
+      "sha256": "c8caa9bad54c029e4d22e1909c4673e46a239d8419a986e0ab461d423a450156"
+    }
+  },
+  "torch_version": "2.12.0+cu132",
+  "batch_size": 32,
+  "test_calibration": false,
+  "display_name": "PROBE (DINOv2)",
+  "reference_url": "https://arxiv.org/abs/2605.24906",
+  "protocol_note": "DINOv2 checkpoint, not the ResNet-50 variant",
+  "weights_upload_date_utc": null,
+  "weights_date_evidence": null
+}

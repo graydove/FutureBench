@@ -31,3 +31,5 @@ dou,DoU,val_mscoco_sd14,10000,9972,0.9972,1.0,0.9944,0.99998968,acb027aec360a51d
 dou,DoU,val_post_2026-08-19_sd14,10000,9972,0.9972,0.9948,0.9996,0.9999126799999999,36b93fd4a4ba0358e6626c72460655ba1012847eccd1f2f45a877eedc31f2e3e,https://openaccess.thecvf.com/content/CVPR2026/papers/He_Diversity_over_Uniformity_Rethinking_Representation_in_Generated_Image_Detection_CVPR_2026_paper.pdf,
 omniaid,OmniAID (DINO v2 checkpoint),val_mscoco_sd14,10000,9356,0.9356,0.989,0.8822,0.98885432,acb027aec360a51d36a1fec4f4d0f1fe129f815dbd0dda0e88013fd57261ebae,https://arxiv.org/abs/2511.08423,
 omniaid,OmniAID (DINO v2 checkpoint),val_post_2026-08-19_sd14,10000,5265,0.5265,0.9872,0.0658,0.6898403,36b93fd4a4ba0358e6626c72460655ba1012847eccd1f2f45a877eedc31f2e3e,https://arxiv.org/abs/2511.08423,
+probe,PROBE (DINOv2),val_mscoco_sd14,10000,9970,0.997,0.9954,0.9986,0.9999625600000001,acb027aec360a51d36a1fec4f4d0f1fe129f815dbd0dda0e88013fd57261ebae,https://arxiv.org/abs/2605.24906,
+probe,PROBE (DINOv2),val_post_2026-08-19_sd14,10000,9846,0.9846,0.9702,0.999,0.99943814,36b93fd4a4ba0358e6626c72460655ba1012847eccd1f2f45a877eedc31f2e3e,https://arxiv.org/abs/2605.24906,
