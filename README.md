@@ -23,6 +23,32 @@ VFM + Linear rows are ordered by the upstream backbone weight release date, earl
 | `MoEViE-H14-448`[\[10\]](#ref-moevie) + Linear | [2026-08-19](https://huggingface.co/facebook/MoEViE-H14-448/commit/9c5a613df3855620dd3ac9c1eeef3de65962d90a) | [99.67%](runs/linear-val-mscoco/results/MoEViE-H14-448.json) | [63.78%](runs/linear-val-flickr/results/MoEViE-H14-448.json) | 33.36% | 94.20% |
 | `HybridDet`[\[11\]](#ref-hybriddet) | [2026-05-21](https://github.com/graydove/HybridDet/commit/c0d59487d56909d51e986011236f252a12f0a211) | [99.68%](runs/hybriddet-val-mscoco/metrics.json) | [97.29%](runs/hybriddet-val-flickr/metrics.json) | 94.60% | 99.98% |
 
+### Frozen VFM baselines
+
+The same 13 backbones are shown in the same weight-release order, without fitting a linear head. **Text zero-shot** uses two fixed prompts. **Frozen 1-NN** uses the same labeled training reference pool on both splits; it is not text zero-shot. Δ Acc is Flickr minus MSCOCO, in percentage points. See the [full frozen protocol and results](RESULTS_VAL_FLICKR.md).
+
+| Backbone | Inference method | MSCOCO Val Acc | MSCOCO Real Recall | MSCOCO Fake Recall | Flickr Val Acc | Flickr Real Recall | Flickr Fake Recall | Δ Acc (pp) |
+| --- | --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| `clip-vit-large-patch14` | Text zero-shot | [53.88%](runs/val-flickr-13/results/clip-vit-large-patch14__val_mscoco_sd14.json) | 40.16% | 67.60% | [50.61%](runs/val-flickr-13/results/clip-vit-large-patch14__val_post_2026-08-19_sd14.json) | 20.72% | 80.50% | -3.27 |
+| `siglip2-giant-opt-patch16-384` | Text zero-shot | [50.59%](runs/val-flickr-13/results/siglip2-giant-opt-patch16-384__val_mscoco_sd14.json) | 33.08% | 68.10% | [49.83%](runs/val-flickr-13/results/siglip2-giant-opt-patch16-384__val_post_2026-08-19_sd14.json) | 20.14% | 79.52% | -0.76 |
+| `PE-Core-G14-448` | Text zero-shot | [92.78%](runs/val-flickr-13/results/PE-Core-G14-448__val_mscoco_sd14.json) | 92.50% | 93.06% | [61.03%](runs/val-flickr-13/results/PE-Core-G14-448__val_post_2026-08-19_sd14.json) | 53.02% | 69.04% | -31.75 |
+| `PE-Spatial-G14-448` | Frozen 1-NN | [80.01%](runs/val-flickr-13/results/PE-Spatial-G14-448__val_mscoco_sd14.json) | 64.64% | 95.38% | [60.77%](runs/val-flickr-13/results/PE-Spatial-G14-448__val_post_2026-08-19_sd14.json) | 50.62% | 70.92% | -19.24 |
+| `vjepa2-vitg-fpc64-384` | Frozen 1-NN | [63.18%](runs/val-flickr-13/results/vjepa2-vitg-fpc64-384__val_mscoco_sd14.json) | 54.90% | 71.46% | [52.09%](runs/val-flickr-13/results/vjepa2-vitg-fpc64-384__val_post_2026-08-19_sd14.json) | 39.22% | 64.96% | -11.09 |
+| `dinov3-vit7b16-pretrain-lvd1689m` | Frozen 1-NN | [56.60%](runs/val-flickr-13/results/dinov3-vit7b16-pretrain-lvd1689m__val_mscoco_sd14.json) | 54.16% | 59.04% | [50.84%](runs/val-flickr-13/results/dinov3-vit7b16-pretrain-lvd1689m__val_post_2026-08-19_sd14.json) | 41.94% | 59.74% | -5.76 |
+| `dinov3-vith16plus-pretrain-lvd1689m` | Frozen 1-NN | [55.48%](runs/val-flickr-13/results/dinov3-vith16plus-pretrain-lvd1689m__val_mscoco_sd14.json) | 51.76% | 59.20% | [50.51%](runs/val-flickr-13/results/dinov3-vith16plus-pretrain-lvd1689m__val_post_2026-08-19_sd14.json) | 44.78% | 56.24% | -4.97 |
+| `dinov3-vitl16-pretrain-lvd1689m` | Frozen 1-NN | [56.40%](runs/val-flickr-13/results/dinov3-vitl16-pretrain-lvd1689m__val_mscoco_sd14.json) | 52.70% | 60.10% | [50.95%](runs/val-flickr-13/results/dinov3-vitl16-pretrain-lvd1689m__val_post_2026-08-19_sd14.json) | 42.06% | 59.84% | -5.45 |
+| `metaclip-2-worldwide-huge-378` | Text zero-shot | [51.78%](runs/val-flickr-13/results/metaclip-2-worldwide-huge-378__val_mscoco_sd14.json) | 99.10% | 4.46% | [51.61%](runs/val-flickr-13/results/metaclip-2-worldwide-huge-378__val_post_2026-08-19_sd14.json) | 64.30% | 38.92% | -0.17 |
+| `C-RADIOv4-H` | Frozen 1-NN | [59.30%](runs/val-flickr-13/results/C-RADIOv4-H__val_mscoco_sd14.json) | 45.68% | 72.92% | [51.12%](runs/val-flickr-13/results/C-RADIOv4-H__val_post_2026-08-19_sd14.json) | 34.60% | 67.64% | -8.18 |
+| `tipsv2-g14` | Text zero-shot | [48.57%](runs/val-flickr-13/results/tipsv2-g14__val_mscoco_sd14.json) | 59.00% | 38.14% | [49.86%](runs/val-flickr-13/results/tipsv2-g14__val_post_2026-08-19_sd14.json) | 47.74% | 51.98% | +1.29 |
+| `lingbot-vision-vit-giant` | Frozen 1-NN | [55.68%](runs/val-flickr-13/results/lingbot-vision-vit-giant__val_mscoco_sd14.json) | 59.24% | 52.12% | [50.28%](runs/val-flickr-13/results/lingbot-vision-vit-giant__val_post_2026-08-19_sd14.json) | 56.34% | 44.22% | -5.40 |
+| `MoEViE-H14-448` | Text zero-shot | [94.64%](runs/val-flickr-13/results/MoEViE-H14-448__val_mscoco_sd14.json) | 99.34% | 89.94% | [60.97%](runs/val-flickr-13/results/MoEViE-H14-448__val_post_2026-08-19_sd14.json) | 80.20% | 41.74% | -33.67 |
+
+### Possible MSCOCO validation overlap
+
+**PE-Core-G14-448**, **PE-Spatial-G14-448**, and **MoEViE-H14-448** show the three largest drops from MSCOCO to Flickr among the 13 frozen baselines: **31.75**, **19.24**, and **33.67 pp**, respectively. None of the other ten drops by more than 11.09 pp. The same three backbones also show large gaps with linear heads. For PE-Core and MoEViE, the gap is already visible in native text zero-shot inference, without fitting a local classifier. PE-Spatial's frozen result uses labeled 1-NN references.
+
+This pattern motivates checking for possible **MSCOCO validation data contamination**: upstream training or alignment may have seen the original photos or near-duplicates. **The accuracy gap does not establish that exposure or prove evaluation leakage.** The two splits also differ in photo source, resolution, and camera distribution; PE-Spatial's 1-NN result may also reflect how closely the labeled reference pool matches each split. The exact MSCOCO VAE reconstructions used here were newly generated. Confirming overlap would require an audit of upstream training data against the MSCOCO validation photos and their near-duplicates.
+
 <!--
 ## Results at a glance
 

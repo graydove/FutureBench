@@ -143,15 +143,16 @@ def main():
         assert found[model, "Linear", COCO]["checkpoint_sha256"] == found[model, "Linear", FLICKR]["checkpoint_sha256"]
     readme = path("README.md").read_text()
     assert readme.startswith("# FutureBench: Benchmarking and Improving Temporal Generalization in AI-Generated Image Detection\n")
-    visible = re.sub(r"<!--.*?-->", "", readme, flags=re.S)
+    visible = re.sub(r"<!--.*?-->", "", readme, flags=re.DOTALL)
     assert "## Results at a glance" not in visible
-    assert re.search(r"<!--\s*## Results at a glance\b.*?-->", readme, re.S)
-    section = visible.split("## FutureBench\n", 1)[1].split("## Temporal Separation", 1)[0]
+    assert re.search(r"<!--\s*## Results at a glance\b.*?-->", readme, re.DOTALL)
+    section, frozen_section = visible.split("## FutureBench\n", 1)[1].split("### Frozen VFM baselines\n", 1)
+    frozen_section = frozen_section.split("### Possible MSCOCO validation overlap\n", 1)[0]
     refs = visible.split("## References\n", 1)[1]
     anchors = set(re.findall(r'<a name="(ref-[a-z0-9-]+)"></a>', refs))
     assert len(anchors) >= 11
     assert "Flickr Correct" not in section and "| Reference |" not in section
-    names = re.findall(r"^\| `([^`]+)`", section, re.M)
+    names = re.findall(r"^\| `([^`]+)`", section, re.MULTILINE)
     assert len(names) == len(set(names)) == 14 and names[-1] == "HybridDet"
     assert set(names) == set(dates_release)
     ordered_dates = [dates_release[n]["date_utc"] for n in names[:-1]]
@@ -169,9 +170,32 @@ def main():
         for split in (COCO, FLICKR):
             assert f"{found[model, method, split]['accuracy']:.2%}" in rows[0]
     assert len(referenced) == 11 and referenced <= anchors
+
+    frozen_rows = [
+        [cell.strip() for cell in line.split("|")[1:-1]]
+        for line in frozen_section.splitlines()
+        if line.startswith("| `")
+    ]
+    assert [row[0] for row in frozen_rows] == [f"`{model}`" for model in names[:-1]]
+    for model, row in zip(names[:-1], frozen_rows, strict=True):
+        method, = (m for m in ("prompt", "1nn") if (model, m, COCO) in found)
+        label = "Text zero-shot" if method == "prompt" else "Frozen 1-NN"
+        cells = [f"`{model}`", label]
+        for split in (COCO, FLICKR):
+            result = found[model, method, split]
+            link = f"runs/val-flickr-13/results/{model}__{split}.json"
+            cells.extend([
+                f"[{result['accuracy']:.2%}]({link})",
+                f"{result['real_recall']:.2%}",
+                f"{result['fake_recall']:.2%}",
+            ])
+        gap = (found[model, method, FLICKR]["correct"] - found[model, method, COCO]["correct"]) / 100
+        assert row == cells + [f"{gap:+.2f}"], row
+
     for p in (*ROOT.glob("*.md"), path("provenance/detector_release_dates.json")):
         assert not re.search(r"[\u3400-\u9fff]", p.read_text()), p
-    print("Verified: 14 dated detectors, 11 linked references, 54 results, 20,000 HybridDet scores, 5,000 Flickr timestamps.")
+    print("Verified: 14 dated detectors, 11 linked references, 54 results, 13 homepage frozen rows, "
+          "20,000 HybridDet scores, 5,000 Flickr timestamps.")
 
 
 if __name__ == "__main__":
