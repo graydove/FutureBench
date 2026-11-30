@@ -1,0 +1,37 @@
+{
+  "detector": "effort",
+  "split": "val_mscoco_sd14",
+  "dataset_manifest_sha256": "acb027aec360a51d36a1fec4f4d0f1fe129f815dbd0dda0e88013fd57261ebae",
+  "count": 10000,
+  "correct": 7319,
+  "accuracy": 0.7319,
+  "real_recall": 0.9298,
+  "fake_recall": 0.534,
+  "auroc": 0.8547137800000001,
+  "confusion_rows_true_cols_pred_real_fake": [
+    [
+      4649,
+      351
+    ],
+    [
+      2330,
+      2670
+    ]
+  ],
+  "threshold": 0.5,
+  "prediction_sha256": "8e2159869eecfa63a2d293b160ee2da27b734b721df3c7d4aeb82e03bf670d36",
+  "assets": {
+    "checkpoint": {
+      "filename": "effort_clip_L14_trainOn_sdv14.pth",
+      "sha256": "7c32ceb4e66d303050e8fc5dc7543fa347693fb4ee6b5df4d6eaf9f6a92fb813"
+    }
+  },
+  "torch_version": "2.12.0+cu132",
+  "batch_size": 32,
+  "test_calibration": false,
+  "display_name": "Effort",
+  "reference_url": "https://proceedings.mlr.press/v267/yan25b.html",
+  "protocol_note": "Official SD v1.4 checkpoint",
+  "weights_upload_date_utc": null,
+  "weights_date_evidence": null
+}

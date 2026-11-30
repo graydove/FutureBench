@@ -56,6 +56,15 @@ The two validation splits use the same VAE and PNG protocol but differ in photo 
 - [All 54 result records](results.csv) · [Protocol and licensing](PROTOCOL.md) · Paired manifests: [Flickr](val_post_2026-08-19_sd14/manifest.jsonl), [MSCOCO](val_mscoco_sd14/manifest.jsonl).
 - Run `python3 verify_release.py` to verify the manifests, timeline, metrics, and both sets of HybridDet predictions without downloading images or models.
 
+## Additional Task-Trained Detectors
+
+These are separate from the chronological VFM + Linear table. Both sets use the same paired inputs and fixed inference settings. See [full results, checkpoint evidence, and variant notes](RESULTS_ADDITIONAL_DETECTORS.md).
+
+| Detector | MSCOCO Accuracy | Flickr Accuracy | Flickr Real Recall | Flickr Fake Recall | Flickr AUROC |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| `Effort`[\[12\]](#ref-detector-effort) | [73.19%](runs/additional-detectors/effort/val_mscoco_sd14.json) | [66.64%](runs/additional-detectors/effort/val_post_2026-08-19_sd14.json) | 76.52% | 56.76% | 0.7254 |
+| `Community Forensics (384)`[\[13\]](#ref-detector-community-forensics) | [98.39%](runs/additional-detectors/community_forensics/val_mscoco_sd14.json) | [69.52%](runs/additional-detectors/community_forensics/val_post_2026-08-19_sd14.json) | 98.54% | 40.50% | 0.8606 |
+
 ## References
 
 These are the primary publications for the tested method families. For checkpoint release dates, see [Weight Release Evidence](VFM_RELEASE_DATES.md).
@@ -92,3 +101,11 @@ These are the primary publications for the tested method families. For checkpoin
 
 <a name="ref-hybriddet"></a>
 **[11] HybridDet.** Zhou et al., *[HybridDet: Redistribution-Robust Visual Content Provenance for Information Credibility](https://doi.org/10.1145/3799682.3840784)*. ACM CIKM 2026.
+
+<!-- Additional detector references begin -->
+
+<a name="ref-detector-effort"></a>
+**[12] Effort.** *[Orthogonal Subspace Decomposition for Generalizable AI-Generated Image Detection](https://proceedings.mlr.press/v267/yan25b.html)*.
+
+<a name="ref-detector-community-forensics"></a>
+**[13] Community Forensics.** *[Community Forensics: Using Thousands of Generators to Train Fake Image Detectors](https://openaccess.thecvf.com/content/CVPR2025/papers/Park_Community_Forensics_Using_Thousands_of_Generators_to_Train_Fake_Image_CVPR_2025_paper.pdf)*.
