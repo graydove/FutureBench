@@ -39,9 +39,11 @@ def main():
         day, source = (info["weights_upload_date_utc"], info["weights_date_evidence"])
         link_day, link_source = (info["download_link_commit_date_utc"], info["download_link_evidence"])
         announced, announcement = (info["announced_weights_month"], info["announcement_evidence"])
+        archived, archive = (info["download_links_archived_date_utc"], info["download_links_archive"])
         assert (day is None) == (source is None)
         assert (link_day is None) == (link_source is None)
         assert (announced is None) == (announcement is None)
+        assert (archived is None) == (archive is None)
         assert sum(x is not None for x in (day, link_day, announced)) <= 1
         if day is not None:
             assert date.fromisoformat(day).isoformat() == day and source.startswith("https://")
@@ -52,6 +54,9 @@ def main():
             date.fromisoformat(announced + "-01")
             assert announcement == "RESULTS_ADDITIONAL_DETECTORS.md#mirror-weight-release-evidence"
             assert "\n### MIRROR weight release evidence\n" in detail
+        if archived is not None:
+            assert day is None and date.fromisoformat(archived).isoformat() == archived
+            assert archive.startswith("https://web.archive.org/")
         anchor = info["reference_anchor"]
         assert f'<a name="{anchor}"></a>' in readme
         home_row, detail_row = (t[i] for t in tables)
@@ -60,11 +65,13 @@ def main():
             if day is not None:
                 assert f"[{day}]({source})" in row
             elif announced is not None:
-                assert f"[{announced} (author announcement)]({announcement}); day unverified" in row
+                assert f"[{announced} (author announcement)]({announcement}); upload day unverified" in row
             else:
                 assert "| Not verified" in row
             if link_day is not None:
                 assert f"[download link dated {link_day}]({link_source})" in row
+            if archived is not None:
+                assert f"[Download links archived {archived}]({archive})" in row
         provenance = []
         for split in SPLITS:
             r = dat[method, split]

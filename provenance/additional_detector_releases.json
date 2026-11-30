@@ -43,7 +43,9 @@
       "download_link_commit_date_utc": "2025-06-13",
       "download_link_evidence": "https://github.com/grip-unina/B-Free/blob/ecdebf5f25233481ec8c9baa1f552800aed105a0/code/README.md",
       "announced_weights_month": null,
-      "announcement_evidence": null
+      "announcement_evidence": null,
+      "download_links_archived_date_utc": null,
+      "download_links_archive": null
     },
     {
       "detector": "community_forensics",
@@ -54,7 +56,9 @@
       "download_link_commit_date_utc": null,
       "download_link_evidence": null,
       "announced_weights_month": null,
-      "announcement_evidence": null
+      "announcement_evidence": null,
+      "download_links_archived_date_utc": null,
+      "download_links_archive": null
     },
     {
       "detector": "effort",
@@ -65,7 +69,9 @@
       "download_link_commit_date_utc": "2025-05-20",
       "download_link_evidence": "https://github.com/YZY-stack/Effort-AIGI-Detection/blob/31d8f042dd1fc40ece2eab2766a6b3a19e33ee64/README.md",
       "announced_weights_month": null,
-      "announcement_evidence": null
+      "announcement_evidence": null,
+      "download_links_archived_date_utc": null,
+      "download_links_archive": null
     },
     {
       "detector": "dual_data_alignment",
@@ -76,7 +82,9 @@
       "download_link_commit_date_utc": null,
       "download_link_evidence": null,
       "announced_weights_month": null,
-      "announcement_evidence": null
+      "announcement_evidence": null,
+      "download_links_archived_date_utc": null,
+      "download_links_archive": null
     },
     {
       "detector": "realnet_nocrop",
@@ -87,7 +95,9 @@
       "download_link_commit_date_utc": null,
       "download_link_evidence": null,
       "announced_weights_month": null,
-      "announcement_evidence": null
+      "announcement_evidence": null,
+      "download_links_archived_date_utc": null,
+      "download_links_archive": null
     },
     {
       "detector": "cptformer",
@@ -98,7 +108,9 @@
       "download_link_commit_date_utc": "2026-05-16",
       "download_link_evidence": "https://github.com/gdmn-evone/CPTFormer/blob/89d55d39189bf5c5270341904f92d6599614b513/README.md",
       "announced_weights_month": null,
-      "announcement_evidence": null
+      "announcement_evidence": null,
+      "download_links_archived_date_utc": null,
+      "download_links_archive": null
     },
     {
       "detector": "dou",
@@ -109,7 +121,9 @@
       "download_link_commit_date_utc": "2026-06-03",
       "download_link_evidence": "https://github.com/Yanmou-Hui/DoU/blob/230856fabd137e00580d5457b3b1ce7b664bcf99/README.md",
       "announced_weights_month": null,
-      "announcement_evidence": null
+      "announcement_evidence": null,
+      "download_links_archived_date_utc": null,
+      "download_links_archive": null
     },
     {
       "detector": "gapl",
@@ -120,7 +134,9 @@
       "download_link_commit_date_utc": null,
       "download_link_evidence": null,
       "announced_weights_month": null,
-      "announcement_evidence": null
+      "announcement_evidence": null,
+      "download_links_archived_date_utc": null,
+      "download_links_archive": null
     },
     {
       "detector": "gensign",
@@ -131,7 +147,9 @@
       "download_link_commit_date_utc": "2026-06-12",
       "download_link_evidence": "https://github.com/jumpycat/GenSign/blob/6eaad4f8c7fef57fbff125d7e877dad8c694f42f/README.md",
       "announced_weights_month": null,
-      "announcement_evidence": null
+      "announcement_evidence": null,
+      "download_links_archived_date_utc": null,
+      "download_links_archive": null
     },
     {
       "detector": "forensicconcept_dino",
@@ -142,7 +160,9 @@
       "download_link_commit_date_utc": null,
       "download_link_evidence": null,
       "announced_weights_month": null,
-      "announcement_evidence": null
+      "announcement_evidence": null,
+      "download_links_archived_date_utc": null,
+      "download_links_archive": null
     },
     {
       "detector": "forensicconcept_clip",
@@ -153,7 +173,9 @@
       "download_link_commit_date_utc": null,
       "download_link_evidence": null,
       "announced_weights_month": null,
-      "announcement_evidence": null
+      "announcement_evidence": null,
+      "download_links_archived_date_utc": null,
+      "download_links_archive": null
     },
     {
       "detector": "omniaid",
@@ -164,7 +186,9 @@
       "download_link_commit_date_utc": null,
       "download_link_evidence": null,
       "announced_weights_month": null,
-      "announcement_evidence": null
+      "announcement_evidence": null,
+      "download_links_archived_date_utc": null,
+      "download_links_archive": null
     },
     {
       "detector": "pgc",
@@ -175,7 +199,9 @@
       "download_link_commit_date_utc": null,
       "download_link_evidence": null,
       "announced_weights_month": null,
-      "announcement_evidence": null
+      "announcement_evidence": null,
+      "download_links_archived_date_utc": null,
+      "download_links_archive": null
     },
     {
       "detector": "probe",
@@ -186,7 +212,9 @@
       "download_link_commit_date_utc": null,
       "download_link_evidence": null,
       "announced_weights_month": null,
-      "announcement_evidence": null
+      "announcement_evidence": null,
+      "download_links_archived_date_utc": null,
+      "download_links_archive": null
     },
     {
       "detector": "sica_train",
@@ -197,7 +225,9 @@
       "download_link_commit_date_utc": "2026-09-21",
       "download_link_evidence": "https://github.com/venus-guangjian/SICA_OpenMMSec/blob/def6e344ca3f18a2313adb6be3bd1f8fb8d27e7d/README.md",
       "announced_weights_month": null,
-      "announcement_evidence": null
+      "announcement_evidence": null,
+      "download_links_archived_date_utc": null,
+      "download_links_archive": null
     },
     {
       "detector": "bcnet",
@@ -208,7 +238,9 @@
       "download_link_commit_date_utc": "2026-06-18",
       "download_link_evidence": "https://github.com/rstao-bjtu/BCNet/blob/61fff5ec041dfa195cfe8f8d187cc30a4fac4f2e/README.md",
       "announced_weights_month": null,
-      "announcement_evidence": null
+      "announcement_evidence": null,
+      "download_links_archived_date_utc": null,
+      "download_links_archive": null
     },
     {
       "detector": "mirror",
@@ -219,7 +251,9 @@
       "download_link_commit_date_utc": null,
       "download_link_evidence": null,
       "announced_weights_month": "2026-04",
-      "announcement_evidence": "RESULTS_ADDITIONAL_DETECTORS.md#mirror-weight-release-evidence"
+      "announcement_evidence": "RESULTS_ADDITIONAL_DETECTORS.md#mirror-weight-release-evidence",
+      "download_links_archived_date_utc": "2026-02-03",
+      "download_links_archive": "https://web.archive.org/web/20260203050310/https://github.com/349793927/MIRROR"
     },
     {
       "detector": "mirror_nojpeg",
@@ -230,7 +264,9 @@
       "download_link_commit_date_utc": null,
       "download_link_evidence": null,
       "announced_weights_month": "2026-04",
-      "announcement_evidence": "RESULTS_ADDITIONAL_DETECTORS.md#mirror-weight-release-evidence"
+      "announcement_evidence": "RESULTS_ADDITIONAL_DETECTORS.md#mirror-weight-release-evidence",
+      "download_links_archived_date_utc": "2026-02-03",
+      "download_links_archive": "https://web.archive.org/web/20260203050310/https://github.com/349793927/MIRROR"
     }
   ]
 }
