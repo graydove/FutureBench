@@ -10,16 +10,16 @@ Checkpoint dates below are documented weight upload or commit dates for the meas
 | --- | --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | --- |
 | `Effort`[\[12\]](README.md#ref-detector-effort) | Not verified | [73.19%](runs/additional-detectors/effort/val_mscoco_sd14.json) | 92.98% | 53.40% | 0.8547 | [66.64%](runs/additional-detectors/effort/val_post_2026-08-19_sd14.json) | 76.52% | 56.76% | 0.7254 | Official SD v1.4 checkpoint |
 | `Community Forensics (384)`[\[13\]](README.md#ref-detector-community-forensics) | [2025-08-28](https://huggingface.co/OwensLab/commfor-model-384/commit/87b013b3d134dea22518e743bd7a1901e52fe9da) | [98.39%](runs/additional-detectors/community_forensics/val_mscoco_sd14.json) | 99.98% | 96.80% | 0.9999 | [69.52%](runs/additional-detectors/community_forensics/val_post_2026-08-19_sd14.json) | 98.54% | 40.50% | 0.8606 | Official 384-pixel checkpoint |
+| `BCNet`[\[14\]](README.md#ref-detector-bcnet) | Not verified | [65.77%](runs/additional-detectors/bcnet/val_mscoco_sd14.json) | 99.82% | 31.72% | 0.7960 | [52.32%](runs/additional-detectors/bcnet/val_post_2026-08-19_sd14.json) | 97.26% | 7.38% | 0.5672 | Released BCNet detector with DINOv3 ViT-H+/16 backbone |
+| `DDA`[\[15\]](README.md#ref-detector-dual-data-alignment) | Not verified | [99.12%](runs/additional-detectors/dual_data_alignment/val_mscoco_sd14.json) | 98.98% | 99.26% | 0.9995 | [95.87%](runs/additional-detectors/dual_data_alignment/val_post_2026-08-19_sd14.json) | 93.00% | 98.74% | 0.9958 | Official DINOv2-LoRA checkpoint |
 
 **MSCOCO interpretation.** The [DDA paper](https://arxiv.org/html/2505.14359v2#S4.SS1) uses MSCOCO-based training data and separately evaluates reconstructions of MSCOCO validation photographs. Its MSCOCO-SD14 result is a dataset-family control, not evidence of new-source transfer or proof of exact sample overlap.
 
-Published 2 configurations on both splits. The local audit recomputed confusion matrices and AUROC from the per-image scores before export. This release includes metrics and score checksums, not the input images or the full additional-detector score files.
+Published 4 configurations on both splits. The local audit recomputed confusion matrices and AUROC from the per-image scores before export. This release includes metrics and score checksums, not the input images or the full additional-detector score files.
 
 ## Runs Without a Verified Pair of Results
 
 - RealNet: pending.
-- BCNet: pending.
-- DDA: pending.
 - B-Free (DINOv2-reg4): pending.
 - MIRROR (no JPEG): pending.
 - GAPL: pending.

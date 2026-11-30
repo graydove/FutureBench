@@ -1,0 +1,45 @@
+{
+  "detector": "bcnet",
+  "split": "val_post_2026-08-19_sd14",
+  "dataset_manifest_sha256": "36b93fd4a4ba0358e6626c72460655ba1012847eccd1f2f45a877eedc31f2e3e",
+  "count": 10000,
+  "correct": 5232,
+  "accuracy": 0.5232,
+  "real_recall": 0.9726,
+  "fake_recall": 0.0738,
+  "auroc": 0.5671954399999999,
+  "confusion_rows_true_cols_pred_real_fake": [
+    [
+      4863,
+      137
+    ],
+    [
+      4631,
+      369
+    ]
+  ],
+  "threshold": 0.5,
+  "prediction_sha256": "3100456929832b491572cbd0f8432f328340c4458ffb29e73fefd90ab2d56180",
+  "assets": {
+    "checkpoint": {
+      "filename": "checkpoint.pth",
+      "sha256": "4da4b1cdef30c115a5a2777e0bdbee2cecc9f3ef6bdc1b43041cb88cae8219db"
+    },
+    "archive": {
+      "filename": "BCNet-master.zip",
+      "sha256": "4e391a5b20bff8d2da8dd6fc7d916f07dec4b024ee5baf6e10ab041766fb22d9"
+    },
+    "backbone": {
+      "filename": "model.safetensors",
+      "sha256": "3e1d4d18b9bfa9f28fad8e9de6a783f1313532d3460efa4cd0b12521d81d1a4d"
+    }
+  },
+  "torch_version": "2.12.0+cu132",
+  "batch_size": 32,
+  "test_calibration": false,
+  "display_name": "BCNet",
+  "reference_url": "https://rstao-bjtu.github.io/assets/pdf/ECCV2026_JianYang.pdf",
+  "protocol_note": "Released BCNet detector with DINOv3 ViT-H+/16 backbone",
+  "weights_upload_date_utc": null,
+  "weights_date_evidence": null
+}

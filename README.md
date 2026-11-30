@@ -64,6 +64,8 @@ These are separate from the chronological VFM + Linear table. Both sets use the 
 | --- | ---: | ---: | ---: | ---: | ---: |
 | `Effort`[\[12\]](#ref-detector-effort) | [73.19%](runs/additional-detectors/effort/val_mscoco_sd14.json) | [66.64%](runs/additional-detectors/effort/val_post_2026-08-19_sd14.json) | 76.52% | 56.76% | 0.7254 |
 | `Community Forensics (384)`[\[13\]](#ref-detector-community-forensics) | [98.39%](runs/additional-detectors/community_forensics/val_mscoco_sd14.json) | [69.52%](runs/additional-detectors/community_forensics/val_post_2026-08-19_sd14.json) | 98.54% | 40.50% | 0.8606 |
+| `BCNet`[\[14\]](#ref-detector-bcnet) | [65.77%](runs/additional-detectors/bcnet/val_mscoco_sd14.json) | [52.32%](runs/additional-detectors/bcnet/val_post_2026-08-19_sd14.json) | 97.26% | 7.38% | 0.5672 |
+| `DDA`[\[15\]](#ref-detector-dual-data-alignment) | [99.12%](runs/additional-detectors/dual_data_alignment/val_mscoco_sd14.json) | [95.87%](runs/additional-detectors/dual_data_alignment/val_post_2026-08-19_sd14.json) | 93.00% | 98.74% | 0.9958 |
 
 ## References
 
@@ -105,7 +107,13 @@ These are the primary publications for the tested method families. For checkpoin
 <!-- Additional detector references begin -->
 
 <a name="ref-detector-effort"></a>
-**[12] Effort.** *[Orthogonal Subspace Decomposition for Generalizable AI-Generated Image Detection](https://proceedings.mlr.press/v267/yan25b.html)*.
+**[12] Effort.** *[Orthogonal Subspace Decomposition for Generalizable AI-Generated Image Detection](https://proceedings.mlr.press/v267/yan25b.html)*. ICML 2025.
 
 <a name="ref-detector-community-forensics"></a>
-**[13] Community Forensics.** *[Community Forensics: Using Thousands of Generators to Train Fake Image Detectors](https://openaccess.thecvf.com/content/CVPR2025/papers/Park_Community_Forensics_Using_Thousands_of_Generators_to_Train_Fake_Image_CVPR_2025_paper.pdf)*.
+**[13] Community Forensics.** *[Community Forensics: Using Thousands of Generators to Train Fake Image Detectors](https://openaccess.thecvf.com/content/CVPR2025/papers/Park_Community_Forensics_Using_Thousands_of_Generators_to_Train_Fake_Image_CVPR_2025_paper.pdf)*. CVPR 2025.
+
+<a name="ref-detector-bcnet"></a>
+**[14] BCNet.** *[Revisiting Deepfake Detection: BCNet for Robust Generalization Beyond Semantic Dependence](https://rstao-bjtu.github.io/assets/pdf/ECCV2026_JianYang.pdf)*. ECCV 2026.
+
+<a name="ref-detector-dual-data-alignment"></a>
+**[15] DDA.** *[Dual Data Alignment Makes AI-Generated Image Detector Easier Generalizable](https://papers.nips.cc/paper_files/paper/2025/hash/991c9f1799cfeebb4217baaacc462d86-Abstract-Conference.html)*. NeurIPS 2025.

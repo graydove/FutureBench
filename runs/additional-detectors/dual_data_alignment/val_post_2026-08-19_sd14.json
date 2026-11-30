@@ -1,0 +1,37 @@
+{
+  "detector": "dual_data_alignment",
+  "split": "val_post_2026-08-19_sd14",
+  "dataset_manifest_sha256": "36b93fd4a4ba0358e6626c72460655ba1012847eccd1f2f45a877eedc31f2e3e",
+  "count": 10000,
+  "correct": 9587,
+  "accuracy": 0.9587,
+  "real_recall": 0.93,
+  "fake_recall": 0.9874,
+  "auroc": 0.9957722400000001,
+  "confusion_rows_true_cols_pred_real_fake": [
+    [
+      4650,
+      350
+    ],
+    [
+      63,
+      4937
+    ]
+  ],
+  "threshold": 0.5,
+  "prediction_sha256": "08cc40e3648a541469fa6f071b7ed99bf9e34e7a1ffd50e6d5f847c16faf5c4e",
+  "assets": {
+    "checkpoint": {
+      "filename": "DDA_ckpt.pth",
+      "sha256": "b27a31d39374803ddeff02bfabb2be76e190b04300490cddfafb24f683f37e3e"
+    }
+  },
+  "torch_version": "2.12.0+cu132",
+  "batch_size": 32,
+  "test_calibration": false,
+  "display_name": "DDA",
+  "reference_url": "https://papers.nips.cc/paper_files/paper/2025/hash/991c9f1799cfeebb4217baaacc462d86-Abstract-Conference.html",
+  "protocol_note": "Official DINOv2-LoRA checkpoint",
+  "weights_upload_date_utc": null,
+  "weights_date_evidence": null
+}
