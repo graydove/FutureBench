@@ -6,7 +6,7 @@ FutureBench evaluates AI-generated image detection on a post-release Flickr vali
 
 VFM + Linear rows are ordered by the upstream backbone weight release date, earliest first. HybridDet is listed last as a standalone detector. Its date is the initial official commit containing the two released experts and the routing code. The Linear dates do not refer to training or release of the local heads. All dates are in UTC; see the [release evidence](VFM_RELEASE_DATES.md).
 
-| Detector | Weight Release Date (UTC) | MSCOCO Accuracy | Flickr Accuracy | Flickr Real Recall | Flickr Fake Recall |
+| Detector | Weight Release Date (UTC) | MSCOCO Val Acc | Flickr Val Acc | Flickr Real Recall | Flickr Fake Recall |
 | --- | --- | ---: | ---: | ---: | ---: |
 | `clip-vit-large-patch14`[\[1\]](#ref-clip) + Linear | [2022-01-26](https://github.com/openai/CLIP/commit/67fc250eb6aa84ef9ad19a020e3f8eb4e698feb4) | [79.49%](runs/linear-val-mscoco/results/clip-vit-large-patch14.json) | [55.27%](runs/linear-val-flickr/results/clip-vit-large-patch14.json) | 49.72% | 60.82% |
 | `siglip2-giant-opt-patch16-384`[\[2\]](#ref-siglip2) + Linear | [2025-02-21](https://huggingface.co/blog/siglip2#tldr) | [71.21%](runs/linear-val-mscoco/results/siglip2-giant-opt-patch16-384.json) | [54.36%](runs/linear-val-flickr/results/siglip2-giant-opt-patch16-384.json) | 35.74% | 72.98% |
@@ -60,7 +60,7 @@ The two validation splits use the same VAE and PNG protocol but differ in photo 
 
 These are separate from the chronological VFM + Linear table. Both sets use the same paired inputs and fixed inference settings. See [full results, checkpoint evidence, and variant notes](RESULTS_ADDITIONAL_DETECTORS.md).
 
-| Detector | MSCOCO Accuracy | Flickr Accuracy | Flickr Real Recall | Flickr Fake Recall | Flickr AUROC |
+| Detector | MSCOCO Val Acc | Flickr Val Acc | Flickr Real Recall | Flickr Fake Recall | Flickr AUROC |
 | --- | ---: | ---: | ---: | ---: | ---: |
 | `Effort`[\[12\]](#ref-detector-effort) | [73.19%](runs/additional-detectors/effort/val_mscoco_sd14.json) | [66.64%](runs/additional-detectors/effort/val_post_2026-08-19_sd14.json) | 76.52% | 56.76% | 0.7254 |
 | `Community Forensics (384)`[\[13\]](#ref-detector-community-forensics) | [98.39%](runs/additional-detectors/community_forensics/val_mscoco_sd14.json) | [69.52%](runs/additional-detectors/community_forensics/val_post_2026-08-19_sd14.json) | 98.54% | 40.50% | 0.8606 |
