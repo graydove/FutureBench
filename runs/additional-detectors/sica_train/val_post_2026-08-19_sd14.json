@@ -1,0 +1,37 @@
+{
+  "detector": "sica_train",
+  "split": "val_post_2026-08-19_sd14",
+  "dataset_manifest_sha256": "36b93fd4a4ba0358e6626c72460655ba1012847eccd1f2f45a877eedc31f2e3e",
+  "count": 10000,
+  "correct": 6693,
+  "accuracy": 0.6693,
+  "real_recall": 0.8638,
+  "fake_recall": 0.4748,
+  "auroc": 0.7566633199999999,
+  "confusion_rows_true_cols_pred_real_fake": [
+    [
+      4319,
+      681
+    ],
+    [
+      2626,
+      2374
+    ]
+  ],
+  "threshold": 0.5,
+  "prediction_sha256": "858c0cf1d9b5b7b2477615641eec200ccfcbd906de9668b9b04bf1fdf6ec0955",
+  "assets": {
+    "checkpoint": {
+      "filename": "sica_weight_train.pth",
+      "sha256": "0c6ebd56280d437576a573a6fcfe2c34b115ab9a7e1338cadde6ab4f1efafc60"
+    }
+  },
+  "torch_version": "2.12.0+cu132",
+  "batch_size": 32,
+  "test_calibration": false,
+  "display_name": "SICA (train)",
+  "reference_url": "https://proceedings.mlr.press/v306/du26g.html",
+  "protocol_note": "Train checkpoint, not the full-data variant",
+  "weights_upload_date_utc": null,
+  "weights_date_evidence": null
+}
