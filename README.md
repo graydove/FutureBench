@@ -68,6 +68,7 @@ These are separate from the chronological VFM + Linear table. Both sets use the 
 | `DDA`[\[15\]](#ref-detector-dual-data-alignment) | [99.12%](runs/additional-detectors/dual_data_alignment/val_mscoco_sd14.json) | [95.87%](runs/additional-detectors/dual_data_alignment/val_post_2026-08-19_sd14.json) | 93.00% | 98.74% | 0.9958 |
 | `RealNet (no crop)`[\[16\]](#ref-detector-realnet-nocrop) | [49.98%](runs/additional-detectors/realnet_nocrop/val_mscoco_sd14.json) | [50.00%](runs/additional-detectors/realnet_nocrop/val_post_2026-08-19_sd14.json) | 100.00% | 0.00% | 0.5021 |
 | `MIRROR (no JPEG)`[\[17\]](#ref-detector-mirror-nojpeg) | [87.19%](runs/additional-detectors/mirror_nojpeg/val_mscoco_sd14.json) | [55.82%](runs/additional-detectors/mirror_nojpeg/val_post_2026-08-19_sd14.json) | 98.14% | 13.50% | 0.6859 |
+| `GAPL`[\[18\]](#ref-detector-gapl) | [97.40%](runs/additional-detectors/gapl/val_mscoco_sd14.json) | [89.01%](runs/additional-detectors/gapl/val_post_2026-08-19_sd14.json) | 80.88% | 97.14% | 0.9757 |
 
 ## References
 
@@ -125,3 +126,6 @@ These are the primary publications for the tested method families. For checkpoin
 
 <a name="ref-detector-mirror-nojpeg"></a>
 **[17] MIRROR.** *[MIRROR: Manifold Ideal Reference ReconstructOR for Generalizable AI-Generated Image Detection](https://arxiv.org/abs/2602.02222)*. NeurIPS 2026.
+
+<a name="ref-detector-gapl"></a>
+**[18] GAPL.** *[Scaling Up AI-Generated Image Detection with Generator-Aware Prototypes](https://openaccess.thecvf.com/content/CVPR2026/html/Qin_Scaling_Up_AI-Generated_Image_Detection_with_Generator-Aware_Prototypes_CVPR_2026_paper.html)*. CVPR 2026.

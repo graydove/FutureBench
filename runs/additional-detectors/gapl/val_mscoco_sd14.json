@@ -1,0 +1,41 @@
+{
+  "detector": "gapl",
+  "split": "val_mscoco_sd14",
+  "dataset_manifest_sha256": "acb027aec360a51d36a1fec4f4d0f1fe129f815dbd0dda0e88013fd57261ebae",
+  "count": 10000,
+  "correct": 9740,
+  "accuracy": 0.974,
+  "real_recall": 0.9896,
+  "fake_recall": 0.9584,
+  "auroc": 0.9977809200000001,
+  "confusion_rows_true_cols_pred_real_fake": [
+    [
+      4948,
+      52
+    ],
+    [
+      208,
+      4792
+    ]
+  ],
+  "threshold": 0.5,
+  "prediction_sha256": "46638780ef6d9e536aa00dd00de1c47145cb87bab5142e2b8e140190574585aa",
+  "assets": {
+    "checkpoint": {
+      "filename": "checkpoint.pt",
+      "sha256": "ffbcb5eb526f0df0fd197d7266bdd0325b66813e95010f1285685acf2d267235"
+    },
+    "clip_config_path": {
+      "filename": "clip-config.json",
+      "sha256": "8a09b467700c58138c29d53c605b34ebc69beaadd13274a8a2af8ad2c2f4032a"
+    }
+  },
+  "torch_version": "2.12.0+cu132",
+  "batch_size": 32,
+  "test_calibration": false,
+  "display_name": "GAPL",
+  "reference_url": "https://openaccess.thecvf.com/content/CVPR2026/html/Qin_Scaling_Up_AI-Generated_Image_Detection_with_Generator-Aware_Prototypes_CVPR_2026_paper.html",
+  "protocol_note": "Final detector and prototype checkpoint",
+  "weights_upload_date_utc": null,
+  "weights_date_evidence": null
+}
