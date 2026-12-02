@@ -14,6 +14,8 @@ Within each metric column, **bold** marks the highest value and <ins>underlining
 
 | Detector | Venue | FLUX.1 | FLUX.2 | KVAE-2D-3.0 | MiniMax-H3-Image | Qwen-Image-2.1 | SD3.5-Large | Mean Balanced Acc |
 | --- | --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| `BCNet`[\[26\]](#ref-detector-bcnet) | ECCV 2026 | 50.06% | 50.44% | 50.62% | 50.28% | 50.23% | 49.94% | 50.26% |
+| `MIRROR (official JPEG QF=96)`[\[27\]](#ref-detector-mirror-nojpeg) | NeurIPS 2026 (accepted) | 50.02% | 51.01% | 52.15% | 50.36% | 50.37% | 50.08% | 50.67% |
 | `ForensicConcept (CLIP)`[\[21\]](#ref-detector-forensicconcept-dino) | ICML 2026 | 52.77% | 55.81% | 53.86% | 54.20% | 52.76% | 52.67% | 53.68% |
 | `B-Free`[\[12\]](#ref-detector-bfree) | CVPR 2025 | 54.86% | 54.09% | 53.33% | 69.53% | 49.56% | 69.72% | 58.51% |
 | `PROBE (DINOv2)`[\[24\]](#ref-detector-probe) | ICML 2026 | 59.66% | 55.08% | 56.95% | 87.28% | 53.06% | 72.05% | 64.01% |
@@ -29,15 +31,17 @@ Within each metric column, **bold** marks the highest value and <ins>underlining
 
 ## FutureBench-Eval (Aligned Version)
 
-The Aligned version re-encodes the same reconstructions as JPEGs to match the quantization tables and chroma subsampling of their paired real JPEGs. Detectors are ranked by mean aligned JPEG balanced accuracy, lowest first. See the [120 per-generator result records](eval_results.csv), [inference audit records](runs/eval-detectors/), and the [evaluation protocol](PROTOCOL.md#futurebench-eval).
+The Aligned version re-encodes the same reconstructions as JPEGs to match the quantization tables and chroma subsampling of their paired real JPEGs. Detectors are ranked by mean aligned JPEG balanced accuracy, lowest first. MIRROR's official QF=96 preprocessing re-encodes Raw PNG inputs but not Aligned JPEG inputs. See the [144 per-generator result records](eval_results.csv), [inference audit records](runs/eval-detectors/), and the [evaluation protocol](PROTOCOL.md#futurebench-eval).
 
 Within each metric column, **bold** marks the highest value and <ins>underlining</ins> marks the second-highest distinct value. Ties share the same rank.
 
 | Detector | Venue | FLUX.1 | FLUX.2 | KVAE-2D-3.0 | MiniMax-H3-Image | Qwen-Image-2.1 | SD3.5-Large | Mean Balanced Acc |
 | --- | --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
 | `ForensicConcept (CLIP)`[\[21\]](#ref-detector-forensicconcept-dino) | ICML 2026 | 47.74% | 49.30% | 49.03% | 48.11% | 48.61% | 47.91% | 48.45% |
+| `BCNet`[\[26\]](#ref-detector-bcnet) | ECCV 2026 | 49.86% | 50.19% | 50.34% | 50.05% | 49.97% | 49.80% | 50.04% |
 | `DoU`[\[18\]](#ref-detector-dou) | CVPR 2026 | 49.94% | 49.95% | 50.03% | 50.08% | 50.22% | 50.06% | 50.05% |
 | `GenSign`[\[20\]](#ref-detector-gensign) | CVPR 2026 | 48.42% | 49.75% | 50.84% | 50.39% | 51.74% | 50.04% | 50.20% |
+| `MIRROR (official JPEG QF=96)`[\[27\]](#ref-detector-mirror-nojpeg) | NeurIPS 2026 (accepted) | 49.99% | 50.45% | 51.27% | 50.61% | 50.20% | 49.99% | 50.42% |
 | `PGC (joint)`[\[23\]](#ref-detector-pgc) | ICML 2026 | 50.43% | 50.73% | 51.86% | 58.27% | 52.75% | 52.39% | 52.74% |
 | `B-Free`[\[12\]](#ref-detector-bfree) | CVPR 2025 | 53.16% | 53.21% | 53.24% | 70.98% | 52.21% | 64.50% | 57.88% |
 | `GAPL`[\[19\]](#ref-detector-gapl) | CVPR 2026 | 57.89% | 55.02% | 58.99% | 69.06% | 62.54% | 61.20% | 60.78% |

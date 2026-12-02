@@ -1,0 +1,80 @@
+{
+  "detector": "BCNet",
+  "variant": "bcnet",
+  "manifest_sha256": "8328df75dc2935fb314169bc0622e6d1ac6f391de0eb4647f6bcdd7446a7cab6",
+  "threshold": 0.5,
+  "num_workers": 16,
+  "batch_size": 32,
+  "precision": "FP32",
+  "tf32": false,
+  "amp": false,
+  "torch_version": "2.12.0+cu132",
+  "torchvision_version": "0.27.0+cu132",
+  "source_revision": "61fff5ec041dfa195cfe8f8d187cc30a4fac4f2e",
+  "assets": {
+    "checkpoint": {
+      "filename": "checkpoint.pth",
+      "sha256": "4da4b1cdef30c115a5a2777e0bdbee2cecc9f3ef6bdc1b43041cb88cae8219db"
+    },
+    "archive": {
+      "filename": "BCNet-master.zip",
+      "sha256": "4e391a5b20bff8d2da8dd6fc7d916f07dec4b024ee5baf6e10ab041766fb22d9"
+    },
+    "backbone": {
+      "filename": "model.safetensors",
+      "sha256": "3e1d4d18b9bfa9f28fad8e9de6a783f1313532d3460efa4cd0b12521d81d1a4d"
+    },
+    "native_transform_source": {
+      "filename": "datasets.py",
+      "sha256": "3d2b54262722670e9fcccbdb88f91b02223033a4ef7be1a3f4dfce82807aab67"
+    }
+  },
+  "macro": {
+    "png": {
+      "balanced_accuracy": 0.5026166666666667,
+      "auroc": 0.5085464633333333,
+      "real_recall": 0.9704,
+      "fake_recall": 0.034833333333333334
+    },
+    "jpg": {
+      "balanced_accuracy": 0.5003500000000001,
+      "auroc": 0.5006112,
+      "real_recall": 0.9704,
+      "fake_recall": 0.0303
+    },
+    "delta_jpg_minus_png": {
+      "balanced_accuracy": -0.002266666666666639,
+      "auroc": -0.007935263333333276,
+      "real_recall": 0.0,
+      "fake_recall": -0.004533333333333334
+    }
+  },
+  "shards": [
+    {
+      "format": "png",
+      "cuda_index": 2,
+      "gpu_uuid": "9aa9e4ae-2394-19f3-cdfc-fbf41a1dd3d7",
+      "count": 35000,
+      "num_workers": 16,
+      "prediction_sha256": "d195db73956040db4f1d0717f3440c4efeef3f9503a289733866c8442235504c",
+      "receipt_sha256": "649586185bc9139bbb42921674d962d3ac5a6b12bc7c09073a0ecbb90148fe9b",
+      "native_adapter_parity": true,
+      "checkpoint_tensors": 68,
+      "parity_max_abs_difference": 0.0
+    },
+    {
+      "format": "jpg",
+      "cuda_index": 2,
+      "gpu_uuid": "9aa9e4ae-2394-19f3-cdfc-fbf41a1dd3d7",
+      "count": 35000,
+      "num_workers": 16,
+      "prediction_sha256": "dab0efdb372f526f3c28c01b85336d6d2a1273c70a31dcc3f240eb250b9a7ad0",
+      "receipt_sha256": "5c50eac725594d4fa6d67931ed527ecc790a40d7e3c437f647f959ea0c8294e5",
+      "native_adapter_parity": true,
+      "checkpoint_tensors": 68,
+      "parity_max_abs_difference": 0.0
+    }
+  ],
+  "resize_interpolation": "bilinear",
+  "preprocessing": "Released BCNet test transform: RGB, bilinear resize to 256x256, 224x224 center crop, ImageNet normalization; sigmoid of detector logit."
+}
