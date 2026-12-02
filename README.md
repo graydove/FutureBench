@@ -2,6 +2,7 @@
 
 FutureBench benchmarks AI-generated image detection in two settings: a PNG versus matched JPEG evaluation across six VAE generators, and validation on FutureBench-Val (post-release Flickr photos) and an MSCOCO control set. This repository publishes results, manifests, and timestamp evidence, **not images or model weights**.
 
+&nbsp;
 ## FutureBench-Eval (Raw Version)
 
 The Raw version evaluates the PNG inputs: 30,000 VAE reconstructions (5,000 per generator) and 5,000 shared real Flickr photos. Each generator column reports balanced accuracy. Mean balanced accuracy gives equal weight to each generator. Thresholds were not tuned on the evaluation set. Detectors are ranked by mean PNG balanced accuracy, lowest first.
@@ -76,6 +77,7 @@ VFM rows are grouped by backbone in upstream weight-release order, earliest firs
 | `MoEViE-H14-448`[\[10\]](#ref-moevie) + Text zero-shot | [2026-08-19](https://huggingface.co/facebook/MoEViE-H14-448/commit/9c5a613df3855620dd3ac9c1eeef3de65962d90a) | [94.64%](runs/val-flickr-13/results/MoEViE-H14-448__val_mscoco_sd14.json) | [60.97%](runs/val-flickr-13/results/MoEViE-H14-448__val_post_2026-08-19_sd14.json) | 80.20% | 41.74% |
 | `HybridDet`[\[11\]](#ref-hybriddet) | [2026-05-21](https://github.com/graydove/HybridDet/commit/c0d59487d56909d51e986011236f252a12f0a211) | [99.68%](runs/hybriddet-val-mscoco/metrics.json) | [97.29%](runs/hybriddet-val-flickr/metrics.json) | 94.60% | 99.98% |
 
+&nbsp;
 ### Possible MSCOCO validation overlap
 
 **PE-Core-G14-448**, **PE-Spatial-G14-448**, and **MoEViE-H14-448** show the three largest drops from MSCOCO to FutureBench-Val among the 13 frozen baselines: **31.75**, **19.24**, and **33.67 pp**, respectively. None of the other ten drops by more than 11.09 pp. The same three backbones also show large gaps with linear heads. For PE-Core and MoEViE, the gap is already visible in native text zero-shot inference, without fitting a local classifier. PE-Spatial's frozen result uses labeled 1-NN references.
@@ -106,6 +108,7 @@ This pattern motivates checking for possible **MSCOCO validation data contaminat
 
 The real photos span **2026-08-20** to **2026-10-16** and cover 935 photographers and 491 camera systems. See the [per-image dates](provenance/flickr_sample_dates.csv) and [timeline audit](provenance/timeline_audit.json).
 
+&nbsp;
 ## Evaluation Protocol
 
 The two validation splits use the same VAE and PNG protocol but differ in photo source, image size, and camera distribution. The cross-split gap therefore does not isolate the effect of time. Neither validation split was used to train the linear heads or tune decision thresholds. The frozen baselines use six native text zero-shot classifiers and seven frozen 1-NN classifiers.
