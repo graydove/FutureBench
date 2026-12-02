@@ -15,6 +15,7 @@ Within each metric column, **bold** marks the highest value and <ins>underlining
 | Detector | Venue | FLUX.1 | FLUX.2 | KVAE-2D-3.0 | MiniMax-H3-Image | Qwen-Image-2.1 | SD3.5-Large | Mean Balanced Acc |
 | --- | --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
 | `B-Free`[\[12\]](#ref-detector-bfree) | CVPR 2025 | 54.86% | 54.09% | 53.33% | 69.53% | 49.56% | 69.72% | 58.51% |
+| `PROBE (DINOv2)`[\[24\]](#ref-detector-probe) | ICML 2026 | 59.66% | 55.08% | 56.95% | 87.28% | 53.06% | 72.05% | 64.01% |
 | `ForensicConcept (DINOv3)`[\[21\]](#ref-detector-forensicconcept-dino) | ICML 2026 | 62.72% | 60.49% | 69.27% | 73.44% | 69.60% | 66.81% | 67.05% |
 | `DDA`[\[15\]](#ref-detector-dual-data-alignment) | NeurIPS 2025 | 65.00% | 65.87% | 73.41% | 81.29% | 68.44% | 77.41% | 71.90% |
 | `DoU`[\[18\]](#ref-detector-dou) | CVPR 2026 | 53.69% | 64.29% | 63.07% | 80.28% | <ins>94.37%</ins> | 78.45% | 72.36% |
@@ -23,9 +24,10 @@ Within each metric column, **bold** marks the highest value and <ins>underlining
 | `HybridDet`[\[11\]](#ref-hybriddet) | ACM CIKM 2026 | **96.76%** | **95.07%** | **94.87%** | **96.94%** | **97.02%** | **97.28%** | **96.32%** |
 
 &nbsp;
+
 ## FutureBench-Eval (Aligned Version)
 
-The Aligned version re-encodes the same reconstructions as JPEGs to match the quantization tables and chroma subsampling of their paired real JPEGs. Detectors are ranked by mean aligned JPEG balanced accuracy, lowest first. See the [84 per-generator result records](eval_results.csv), [inference audit records](runs/eval-detectors/), and the [evaluation protocol](PROTOCOL.md#futurebench-eval).
+The Aligned version re-encodes the same reconstructions as JPEGs to match the quantization tables and chroma subsampling of their paired real JPEGs. Detectors are ranked by mean aligned JPEG balanced accuracy, lowest first. See the [96 per-generator result records](eval_results.csv), [inference audit records](runs/eval-detectors/), and the [evaluation protocol](PROTOCOL.md#futurebench-eval).
 
 Within each metric column, **bold** marks the highest value and <ins>underlining</ins> marks the second-highest distinct value. Ties share the same rank.
 
@@ -35,13 +37,15 @@ Within each metric column, **bold** marks the highest value and <ins>underlining
 | `GenSign`[\[20\]](#ref-detector-gensign) | CVPR 2026 | 48.42% | 49.75% | 50.84% | 50.39% | 51.74% | 50.04% | 50.20% |
 | `B-Free`[\[12\]](#ref-detector-bfree) | CVPR 2025 | 53.16% | 53.21% | 53.24% | 70.98% | 52.21% | 64.50% | 57.88% |
 | `GAPL`[\[19\]](#ref-detector-gapl) | CVPR 2026 | 57.89% | 55.02% | 58.99% | 69.06% | 62.54% | 61.20% | 60.78% |
-| `HybridDet`[\[11\]](#ref-hybriddet) | ACM CIKM 2026 | 55.58% | 53.22% | 55.06% | **86.94%** | 55.71% | **67.31%** | 62.30% |
-| `DDA`[\[15\]](#ref-detector-dual-data-alignment) | NeurIPS 2025 | <ins>59.08%</ins> | <ins>56.99%</ins> | <ins>60.79%</ins> | <ins>73.01%</ins> | <ins>63.29%</ins> | <ins>65.26%</ins> | <ins>63.07%</ins> |
+| `HybridDet`[\[11\]](#ref-hybriddet) | ACM CIKM 2026 | 55.58% | 53.22% | 55.06% | <ins>86.94%</ins> | 55.71% | **67.31%** | 62.30% |
+| `PROBE (DINOv2)`[\[24\]](#ref-detector-probe) | ICML 2026 | 56.82% | 53.58% | 55.20% | **88.59%** | 54.56% | <ins>65.56%</ins> | 62.39% |
+| `DDA`[\[15\]](#ref-detector-dual-data-alignment) | NeurIPS 2025 | <ins>59.08%</ins> | <ins>56.99%</ins> | <ins>60.79%</ins> | 73.01% | <ins>63.29%</ins> | 65.26% | <ins>63.07%</ins> |
 | `ForensicConcept (DINOv3)`[\[21\]](#ref-detector-forensicconcept-dino) | ICML 2026 | **59.24%** | **57.67%** | **64.16%** | 69.51% | **66.20%** | 63.14% | **63.32%** |
 
 <a name="futurebench"></a>
 
 &nbsp;
+
 ## FutureBench-Val
 
 Each validation split uses the **Raw Version: 5,000 real photos and 5,000 same-size SD 1.4 VAE reconstructions,** all stored as `.png` files.
