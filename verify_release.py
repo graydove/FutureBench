@@ -88,12 +88,21 @@ def verify_eval(readme, references):
         "probe": ("PROBE (DINOv2)", "ref-detector-probe"),
         "forensicconcept_clip": ("ForensicConcept (CLIP)", "ref-detector-forensicconcept-dino"),
         "pgc": ("PGC (joint)", "ref-detector-pgc"),
+        "bcnet": ("BCNet", "ref-detector-bcnet"),
+        "mirror": ("MIRROR (official JPEG QF=96)", "ref-detector-mirror-nojpeg"),
+    }
+    single_gpu = {"bcnet": 2, "mirror": 3}
+    extra_asset_names = {
+        "probe": {"dino_config", "dino_weights"},
+        "pgc": {"dino_config", "dino_weights"},
+        "bcnet": {"native_transform_source"},
+        "mirror": {"backbone_config"},
     }
     sha256_pattern = r"[a-f0-9]{64}"
     audited_runs = {}
     for method, (detector, anchor) in extra.items():
         evidence = path(f"runs/eval-detectors/{method}.json")
-        if not evidence.exists():
+        if not evidence.exists() and method not in single_gpu:
             continue
         run = json.loads(evidence.read_text())
         assert run["detector"] == detector and run["variant"] == method
@@ -103,7 +112,7 @@ def verify_eval(readme, references):
         if method == "forensicconcept_clip":
             # The CLIP configuration inherits this DINOv3 option but never loads it.
             val_assets.pop("concept_matrix_path", None)
-        extra_assets = {"dino_config", "dino_weights"} if method in {"probe", "pgc"} else set()
+        extra_assets = extra_asset_names.get(method, set())
         assert set(run["assets"]) == set(val_assets) | extra_assets, method
         for key, value in val_assets.items():
             assert run["assets"][key]["sha256"] == value["sha256"], (method, key)
@@ -111,16 +120,28 @@ def verify_eval(readme, references):
             assert re.fullmatch(sha256_pattern, run["assets"][key]["sha256"]), (method, key)
         shards = run["shards"]
         keys = {(shard["format"], shard["cuda_index"]) for shard in shards}
-        assert len(shards) == 4 and keys == set(itertools.product(formats, (2, 3))), method
+        gpus = (single_gpu[method],) if method in single_gpu else (2, 3)
+        assert len(shards) == len(formats) * len(gpus) and keys == set(itertools.product(formats, gpus)), method
         for shard in shards:
-            assert shard["count"] == 17500 and shard["num_workers"] == run["num_workers"], method
+            assert shard["count"] == 35000 // len(gpus) and shard["num_workers"] == run["num_workers"], method
             assert re.fullmatch(sha256_pattern, shard["prediction_sha256"]), method
             assert re.fullmatch(sha256_pattern, shard["receipt_sha256"]), method
-        if method in {"probe", "forensicconcept_clip", "pgc"}:
+        if method in {"probe", "forensicconcept_clip", "pgc"} or method in single_gpu:
             assert all(shard["native_adapter_parity"] for shard in shards), method
             assert all(0 <= shard["parity_max_abs_difference"] <= 1.1e-5 for shard in shards), method
-        if method in {"forensicconcept_clip", "pgc"}:
+        if method in {"forensicconcept_clip", "pgc"} or method in single_gpu:
             assert run["precision"] == "FP32" and run["tf32"] is False, method
+        if method in single_gpu:
+            assert run["amp"] is False and re.fullmatch(r"[a-f0-9]{40}", run["source_revision"]), method
+        if method == "bcnet":
+            assert run["resize_interpolation"] == "bilinear"
+            assert all(shard["checkpoint_tensors"] == 68 for shard in shards)
+        if method == "mirror":
+            assert run["png_jpeg_quality"] == 96
+            assert re.fullmatch(sha256_pattern, run["inference_source_sha256"])
+            for shard in shards:
+                assert shard["checkpoint_tensors"] == 825 and shard["memory_tensors"] == 6
+                assert shard["qf96_count"] == (shard["count"] if shard["format"] == "png" else 0)
         if method == "forensicconcept_clip":
             assert all(shard["strict_tensor_coverage"] for shard in shards), method
         anchors[detector] = anchor
@@ -162,7 +183,7 @@ def verify_eval(readme, references):
             anchor = anchors[detector]
             ref_name = re.escape(detector.split(" (", 1)[0])
             reference = re.search(
-                rf'<a name="{anchor}"></a>\n\*\*\[(\d+)\] {ref_name}\.\*\* [^\n]+\*\. ([^.\n]+)\.\n',
+                rf'<a name="{anchor}"></a>\n\*\*\[(\d+)\] {ref_name}\.\*\* [^\n]+\*\. ([^\n]+)\.\n',
                 references,
             )
             assert reference, anchor
@@ -173,9 +194,10 @@ def verify_eval(readme, references):
                 macro = audited_runs[detector]["macro"][fmt]
                 assert math.isclose(mean_acc, macro["balanced_accuracy"], rel_tol=0, abs_tol=1e-12)
                 assert math.isclose(mean_auc, macro["auroc"], rel_tol=0, abs_tol=1e-12)
+            venue = re.sub(r"\[([^]]+)\]\([^)]+\)", r"\1", reference[2])
             expected_rows.append([
                 expected_detector,
-                reference[2],
+                venue,
                 *(f"{score:.2%}" for score in accuracy),
                 f"{mean_acc:.2%}",
             ])

@@ -1,0 +1,90 @@
+{
+  "detector": "MIRROR (official JPEG QF=96)",
+  "variant": "mirror",
+  "manifest_sha256": "8328df75dc2935fb314169bc0622e6d1ac6f391de0eb4647f6bcdd7446a7cab6",
+  "threshold": 0.5,
+  "num_workers": 16,
+  "batch_size": 32,
+  "precision": "FP32",
+  "tf32": false,
+  "amp": false,
+  "torch_version": "2.12.0+cu132",
+  "torchvision_version": "0.27.0+cu132",
+  "source_revision": "18c56efa303d96f038a6aac4e11ba1a512a2cbde",
+  "assets": {
+    "checkpoint": {
+      "filename": "checkpoint-h-cur.pth",
+      "sha256": "829ef07b52caa26c1cb3917e603a275cfd1c7f494f7b750f86fb218710ac66d5"
+    },
+    "memory": {
+      "filename": "mirror_phase1.pth",
+      "sha256": "b1ae70a6cd8ec3f3f792c64a58c4db469fd248194be07ed98a836b6430af144a"
+    },
+    "archive": {
+      "filename": "MIRROR-main.zip",
+      "sha256": "740cd814671a034d5296cf5195ab0fecd02ba920bda7a908f1bfd96bbb492977"
+    },
+    "backbone": {
+      "filename": "model.safetensors",
+      "sha256": "3e1d4d18b9bfa9f28fad8e9de6a783f1313532d3460efa4cd0b12521d81d1a4d"
+    },
+    "backbone_config": {
+      "filename": "config.json",
+      "sha256": "35770e98e425c9383534bcbfa7f3b7a3cb1d943f6d26a37d7d19fea0735eab57"
+    }
+  },
+  "macro": {
+    "png": {
+      "balanced_accuracy": 0.50665,
+      "auroc": 0.5275629533333334,
+      "real_recall": 0.9636,
+      "fake_recall": 0.0497
+    },
+    "jpg": {
+      "balanced_accuracy": 0.5041833333333333,
+      "auroc": 0.5249890233333333,
+      "real_recall": 0.9814,
+      "fake_recall": 0.026966666666666667
+    },
+    "delta_jpg_minus_png": {
+      "balanced_accuracy": -0.002466666666666728,
+      "auroc": -0.0025739300000000576,
+      "real_recall": 0.017800000000000038,
+      "fake_recall": -0.022733333333333335
+    }
+  },
+  "shards": [
+    {
+      "format": "png",
+      "cuda_index": 3,
+      "gpu_uuid": "d888db78-dc2e-731f-1a68-632c25c26b6b",
+      "count": 35000,
+      "num_workers": 16,
+      "prediction_sha256": "da319c50a67638b9ad909e4397e00ba1903aaa90c67197e5be7fa58b8b786e58",
+      "receipt_sha256": "21f8d225b574a4a41f939f0d30961d4b3acb3efc770763bb261679b913374c4d",
+      "native_adapter_parity": true,
+      "checkpoint_tensors": 825,
+      "parity_max_abs_difference": 0.0,
+      "memory_tensors": 6,
+      "qf96_count": 35000
+    },
+    {
+      "format": "jpg",
+      "cuda_index": 3,
+      "gpu_uuid": "d888db78-dc2e-731f-1a68-632c25c26b6b",
+      "count": 35000,
+      "num_workers": 16,
+      "prediction_sha256": "a17a52d3ac802c24d727fcae94b2ee4c29f7d93fc1182ad4f9006847746b7ce9",
+      "receipt_sha256": "14253aff5ff1d21f6392dac6388159e5031951569a25720151de0b1b34f5e4a5",
+      "native_adapter_parity": true,
+      "checkpoint_tensors": 825,
+      "parity_max_abs_difference": 0.0,
+      "memory_tensors": 6,
+      "qf96_count": 0
+    }
+  ],
+  "preprocessing": "RGB; bicubic downsize to short side 512 only if larger; 224x224 center crop; in-memory Pillow JPEG QF=96 (optimize=True) for Raw .png paths, not Aligned .jpg; ToTensor; softmax fake-class probability.",
+  "png_jpeg_quality": 96,
+  "pillow_version": "12.2.0",
+  "inference_source_sha256": "bf411adab36511ff420866caafe5df4b89c64a40fe871c8d62eec9d45e5a2efb"
+}
