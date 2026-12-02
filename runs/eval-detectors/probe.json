@@ -1,0 +1,93 @@
+{
+  "detector": "PROBE (DINOv2)",
+  "variant": "probe",
+  "manifest_sha256": "8328df75dc2935fb314169bc0622e6d1ac6f391de0eb4647f6bcdd7446a7cab6",
+  "threshold": 0.5,
+  "num_workers": 16,
+  "batch_size": 8,
+  "precision": "FP32",
+  "tf32": false,
+  "torch_version": "2.12.0+cu132",
+  "torchvision_version": "0.27.0+cu132",
+  "preprocessing": "Native-resolution 336x336 non-overlapping patches; repeat padding; ImageNet normalization; sigmoid of mean patch logits.",
+  "assets": {
+    "checkpoint": {
+      "filename": "probe_dino.pth",
+      "sha256": "c8caa9bad54c029e4d22e1909c4673e46a239d8419a986e0ab461d423a450156"
+    },
+    "dino_config": {
+      "filename": "config.json",
+      "sha256": "03eee42f646659a9480f8911a81fdd81efeedd7ff39083c8e36398068daf72f5"
+    },
+    "dino_weights": {
+      "filename": "model.safetensors",
+      "sha256": "cf5ca8fd6c11b41f23a3a2de18b8941dd4a823369bb4941e522708969536aefe"
+    }
+  },
+  "macro": {
+    "png": {
+      "balanced_accuracy": 0.6401333333333333,
+      "auroc": 0.8152327300000001,
+      "real_recall": 0.9702,
+      "fake_recall": 0.31006666666666666
+    },
+    "jpg": {
+      "balanced_accuracy": 0.62385,
+      "auroc": 0.8047730399999999,
+      "real_recall": 0.9704,
+      "fake_recall": 0.2773
+    },
+    "delta_jpg_minus_png": {
+      "balanced_accuracy": -0.016283333333333316,
+      "auroc": -0.010459690000000132,
+      "real_recall": 0.000200000000000089,
+      "fake_recall": -0.032766666666666666
+    }
+  },
+  "shards": [
+    {
+      "format": "png",
+      "cuda_index": 2,
+      "gpu_uuid": "9aa9e4ae-2394-19f3-cdfc-fbf41a1dd3d7",
+      "count": 17500,
+      "num_workers": 16,
+      "prediction_sha256": "4653ea0cf5942c1524ff061e3b057874cf21d90e348daca66ec4d9245af2bc62",
+      "receipt_sha256": "03ab4710017ffc59a49cdc1242087624f608fca19b0be6663f5c43b9be942f02",
+      "native_adapter_parity": true,
+      "parity_max_abs_difference": 1.6391277313232422e-07
+    },
+    {
+      "format": "png",
+      "cuda_index": 3,
+      "gpu_uuid": "d888db78-dc2e-731f-1a68-632c25c26b6b",
+      "count": 17500,
+      "num_workers": 16,
+      "prediction_sha256": "a079af839c940064f8d727b1132579493b86da55178e56f5ea68c47198094ba4",
+      "receipt_sha256": "3b1cc7a8198c25769f7a4430448b67c1e1ec98e322811fac469aeb4ef9f80dde",
+      "native_adapter_parity": true,
+      "parity_max_abs_difference": 1.6391277313232422e-07
+    },
+    {
+      "format": "jpg",
+      "cuda_index": 2,
+      "gpu_uuid": "9aa9e4ae-2394-19f3-cdfc-fbf41a1dd3d7",
+      "count": 17500,
+      "num_workers": 16,
+      "prediction_sha256": "9eac77e2d119ece37cf949972fd84cc7a8c764c53493e4bc9c0409d0df7509d2",
+      "receipt_sha256": "22f8e3e77209711879e8dc3206d910ffccc3b32b4d8a305564c34a9d244316eb",
+      "native_adapter_parity": true,
+      "parity_max_abs_difference": 1.6391277313232422e-07
+    },
+    {
+      "format": "jpg",
+      "cuda_index": 3,
+      "gpu_uuid": "d888db78-dc2e-731f-1a68-632c25c26b6b",
+      "count": 17500,
+      "num_workers": 16,
+      "prediction_sha256": "0e339085d03be68b3f5536b816e169ddbbb529e49b11ff3e94b03507cbfc9571",
+      "receipt_sha256": "8c02965ec14a91fb80c8d1a35e835cf2fd045419e11043a262263afb34786aca",
+      "native_adapter_parity": true,
+      "parity_max_abs_difference": 1.6391277313232422e-07
+    }
+  ]
+}
