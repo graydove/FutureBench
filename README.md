@@ -4,7 +4,7 @@ As Visual Foundation Models (VFMs) become more common in AI-generated image dete
 
 FutureBench has two challenging subsets: **FutureBench-Eval** for evaluation, with a Raw Version of PNG reconstructions and an Aligned Version with JPEG quantization tables and chroma subsampling matched to the paired real photos; and **FutureBench-Val**, a Raw PNG subset for detector development and training. The two subsets share real photos, and the runs reported here did not use FutureBench-Val for training. To assess temporal generalization, we look for consistent performance on test sets published before and after a detector's release: **a good detector stands the test of time.**
 
-**Note:** Please do not train detectors specifically to fit the test set. We will replace 20% of FutureBench-Eval each month, prioritizing the oldest samples, to keep the benchmark challenging.
+**Note:** Please do not train detectors specifically to fit the test set. **We will replace 20% of FutureBench-Eval each month, prioritizing the oldest samples, to keep the benchmark challenging.**
 
 ## FutureBench-Eval (Raw Version)
 
