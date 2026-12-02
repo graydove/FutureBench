@@ -141,7 +141,7 @@ def verify_eval(readme, references):
             [cell.strip() for cell in line.split("|")[1:-1]]
             for line in section.splitlines() if line.startswith("| ")
         ]
-        assert header == ["Detector", "Venue", *generators, "Mean Balanced Acc", "Mean AUROC"]
+        assert header == ["Detector", "Venue", *generators, "Mean Balanced Acc"]
         assert len(alignment) == len(header) and len(rows) == len(detector_order)
         expected_rows = []
         for detector in detector_order:
@@ -164,7 +164,6 @@ def verify_eval(readme, references):
                 reference[2],
                 *(f"{score:.2%}" for score in accuracy),
                 f"{mean_acc:.2%}",
-                f"{mean_auc:.4f}",
             ])
         for actual, expected in zip(rows, highlight_eval_rows(expected_rows), strict=True):
             assert actual == expected, (fmt, actual)
