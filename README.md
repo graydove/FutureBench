@@ -1,65 +1,92 @@
 # FutureBench: Benchmarking and Improving Temporal Generalization in AI-Generated Image Detection
 
-FutureBench evaluates AI-generated image detection on a post-release Flickr validation set and an MSCOCO control set. Each split contains 5,000 real photos and 5,000 same-size SD 1.4 VAE reconstructions. This repository publishes results, manifests, and timestamp evidence, **not images or model weights**.
+FutureBench benchmarks AI-generated image detection in two settings: a PNG versus matched JPEG evaluation across six VAE generators, and validation on FutureBench-Val (post-release Flickr photos) and an MSCOCO control set. This repository publishes results, manifests, and timestamp evidence, **not images or model weights**.
 
-## FutureBench
+## FutureBench-Eval (Raw Version)
 
-VFM + Linear rows are ordered by the upstream backbone weight release date, earliest first. HybridDet is listed last as a standalone detector. Its date is the initial official commit containing the two released experts and the routing code. The Linear dates do not refer to training or release of the local heads. All dates are in UTC; see the [release evidence](VFM_RELEASE_DATES.md).
+The Raw version evaluates the PNG inputs: 30,000 VAE reconstructions (5,000 per generator) and 5,000 shared real Flickr photos. Each generator column reports balanced accuracy. Mean balanced accuracy and mean AUROC give equal weight to each generator. Thresholds were not tuned on the evaluation set. Detectors are ranked by mean PNG balanced accuracy, lowest first.
 
-| Detector | Weight Release Date (UTC) | MSCOCO Val Acc | Flickr Val Acc | Flickr Real Recall | Flickr Fake Recall |
+| Detector | Venue | FLUX.1 | FLUX.2 | KVAE-2D-3.0 | MiniMax-H3-Image | Qwen-Image-2.1 | SD3.5-Large | Mean Balanced Acc | Mean AUROC |
+| --- | --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| `B-Free`[\[12\]](#ref-detector-bfree) | CVPR 2025 | 54.86% | 54.09% | 53.33% | 69.53% | 49.56% | 69.72% | 58.51% | 0.7069 |
+| `ForensicConcept (DINOv3)`[\[21\]](#ref-detector-forensicconcept-dino) | ICML 2026 | 62.72% | 60.49% | 69.27% | 73.44% | 69.60% | 66.81% | 67.05% | 0.7322 |
+| `DDA`[\[15\]](#ref-detector-dual-data-alignment) | NeurIPS 2025 | 65.00% | 65.87% | 73.41% | 81.29% | 68.44% | 77.41% | 71.90% | 0.8475 |
+| `DoU`[\[18\]](#ref-detector-dou) | CVPR 2026 | 53.69% | 64.29% | 63.07% | 80.28% | 94.37% | 78.45% | 72.36% | 0.9427 |
+| `GAPL`[\[19\]](#ref-detector-gapl) | CVPR 2026 | 66.42% | 69.29% | 68.57% | 82.68% | 73.16% | 78.74% | 73.14% | 0.8122 |
+| `GenSign`[\[20\]](#ref-detector-gensign) | CVPR 2026 | 92.41% | 91.90% | 93.17% | 92.47% | 93.22% | 93.21% | 92.73% | 0.9859 |
+| `HybridDet`[\[11\]](#ref-hybriddet) | ACM CIKM 2026 | 96.76% | 95.07% | 94.87% | 96.94% | 97.02% | 97.28% | 96.32% | 0.9862 |
+
+## FutureBench-Eval (Aligned Version)
+
+The Aligned version re-encodes the same reconstructions as JPEGs to match the quantization tables and chroma subsampling of their paired real JPEGs. Detectors are ranked by mean aligned JPEG balanced accuracy, lowest first. See the [84 per-generator result records](eval_results.csv), [inference audit records](runs/eval-detectors/), and the [evaluation protocol](PROTOCOL.md#futurebench-eval).
+
+| Detector | Venue | FLUX.1 | FLUX.2 | KVAE-2D-3.0 | MiniMax-H3-Image | Qwen-Image-2.1 | SD3.5-Large | Mean Balanced Acc | Mean AUROC |
+| --- | --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| `DoU`[\[18\]](#ref-detector-dou) | CVPR 2026 | 49.94% | 49.95% | 50.03% | 50.08% | 50.22% | 50.06% | 50.05% | 0.5532 |
+| `GenSign`[\[20\]](#ref-detector-gensign) | CVPR 2026 | 48.42% | 49.75% | 50.84% | 50.39% | 51.74% | 50.04% | 50.20% | 0.5080 |
+| `B-Free`[\[12\]](#ref-detector-bfree) | CVPR 2025 | 53.16% | 53.21% | 53.24% | 70.98% | 52.21% | 64.50% | 57.88% | 0.7123 |
+| `GAPL`[\[19\]](#ref-detector-gapl) | CVPR 2026 | 57.89% | 55.02% | 58.99% | 69.06% | 62.54% | 61.20% | 60.78% | 0.6724 |
+| `HybridDet`[\[11\]](#ref-hybriddet) | ACM CIKM 2026 | 55.58% | 53.22% | 55.06% | 86.94% | 55.71% | 67.31% | 62.30% | 0.7676 |
+| `DDA`[\[15\]](#ref-detector-dual-data-alignment) | NeurIPS 2025 | 59.08% | 56.99% | 60.79% | 73.01% | 63.29% | 65.26% | 63.07% | 0.7667 |
+| `ForensicConcept (DINOv3)`[\[21\]](#ref-detector-forensicconcept-dino) | ICML 2026 | 59.24% | 57.67% | 64.16% | 69.51% | 66.20% | 63.14% | 63.32% | 0.6779 |
+
+<a name="futurebench"></a>
+
+## FutureBench-Val
+
+Each validation split uses the **Raw Version: 5,000 real photos and 5,000 same-size SD 1.4 VAE reconstructions,** all stored as `.png` files.
+
+All 5,000 real images in FutureBench-Val are photographs first publicly uploaded to Flickr on or after **2026-08-20**, after the latest weight release of any VFM in the table (**2026-08-19**). The documented capture and upload dates rule out direct training-set contamination from these exact photos for the listed VFM checkpoints. See the [timeline audit](provenance/timeline_audit.json).
+
+VFM rows are grouped by backbone in upstream weight-release order, earliest first, with the linear head and frozen baseline shown separately. **Text zero-shot** uses two fixed prompts; **Frozen 1-NN** uses the same labeled training reference pool on both splits. All dates are in UTC and do not refer to training or release of the local linear heads. See the [release evidence](VFM_RELEASE_DATES.md) and [full frozen results, including MSCOCO recalls and accuracy gaps](RESULTS_VAL_FLICKR.md).
+
+| Detector | Weight Release Date (UTC) | MSCOCO Val Acc | FutureBench Val Acc | FutureBench Val Real Recall | FutureBench Val Fake Recall |
 | --- | --- | ---: | ---: | ---: | ---: |
 | `clip-vit-large-patch14`[\[1\]](#ref-clip) + Linear | [2022-01-26](https://github.com/openai/CLIP/commit/67fc250eb6aa84ef9ad19a020e3f8eb4e698feb4) | [79.49%](runs/linear-val-mscoco/results/clip-vit-large-patch14.json) | [55.27%](runs/linear-val-flickr/results/clip-vit-large-patch14.json) | 49.72% | 60.82% |
+| `clip-vit-large-patch14`[\[1\]](#ref-clip) + Text zero-shot | [2022-01-26](https://github.com/openai/CLIP/commit/67fc250eb6aa84ef9ad19a020e3f8eb4e698feb4) | [53.88%](runs/val-flickr-13/results/clip-vit-large-patch14__val_mscoco_sd14.json) | [50.61%](runs/val-flickr-13/results/clip-vit-large-patch14__val_post_2026-08-19_sd14.json) | 20.72% | 80.50% |
 | `siglip2-giant-opt-patch16-384`[\[2\]](#ref-siglip2) + Linear | [2025-02-21](https://huggingface.co/blog/siglip2#tldr) | [71.21%](runs/linear-val-mscoco/results/siglip2-giant-opt-patch16-384.json) | [54.36%](runs/linear-val-flickr/results/siglip2-giant-opt-patch16-384.json) | 35.74% | 72.98% |
+| `siglip2-giant-opt-patch16-384`[\[2\]](#ref-siglip2) + Text zero-shot | [2025-02-21](https://huggingface.co/blog/siglip2#tldr) | [50.59%](runs/val-flickr-13/results/siglip2-giant-opt-patch16-384__val_mscoco_sd14.json) | [49.83%](runs/val-flickr-13/results/siglip2-giant-opt-patch16-384__val_post_2026-08-19_sd14.json) | 20.14% | 79.52% |
 | `PE-Core-G14-448`[\[3\]](#ref-pe) + Linear | [2025-04-17](https://ai.meta.com/blog/meta-fair-updates-perception-localization-reasoning/) | [99.18%](runs/linear-val-mscoco/results/PE-Core-G14-448.json) | [60.91%](runs/linear-val-flickr/results/PE-Core-G14-448.json) | 33.82% | 88.00% |
+| `PE-Core-G14-448`[\[3\]](#ref-pe) + Text zero-shot | [2025-04-17](https://ai.meta.com/blog/meta-fair-updates-perception-localization-reasoning/) | [92.78%](runs/val-flickr-13/results/PE-Core-G14-448__val_mscoco_sd14.json) | [61.03%](runs/val-flickr-13/results/PE-Core-G14-448__val_post_2026-08-19_sd14.json) | 53.02% | 69.04% |
 | `PE-Spatial-G14-448`[\[3\]](#ref-pe) + Linear | [2025-04-17](https://ai.meta.com/blog/meta-fair-updates-perception-localization-reasoning/) | [97.79%](runs/linear-val-mscoco/results/PE-Spatial-G14-448.json) | [62.86%](runs/linear-val-flickr/results/PE-Spatial-G14-448.json) | 91.12% | 34.60% |
+| `PE-Spatial-G14-448`[\[3\]](#ref-pe) + Frozen 1-NN | [2025-04-17](https://ai.meta.com/blog/meta-fair-updates-perception-localization-reasoning/) | [80.01%](runs/val-flickr-13/results/PE-Spatial-G14-448__val_mscoco_sd14.json) | [60.77%](runs/val-flickr-13/results/PE-Spatial-G14-448__val_post_2026-08-19_sd14.json) | 50.62% | 70.92% |
 | `vjepa2-vitg-fpc64-384`[\[4\]](#ref-vjepa2) + Linear | [2025-06-11](https://ai.meta.com/blog/v-jepa-2-world-model-benchmarks/) | [79.32%](runs/linear-val-mscoco/results/vjepa2-vitg-fpc64-384.json) | [57.04%](runs/linear-val-flickr/results/vjepa2-vitg-fpc64-384.json) | 50.56% | 63.52% |
+| `vjepa2-vitg-fpc64-384`[\[4\]](#ref-vjepa2) + Frozen 1-NN | [2025-06-11](https://ai.meta.com/blog/v-jepa-2-world-model-benchmarks/) | [63.18%](runs/val-flickr-13/results/vjepa2-vitg-fpc64-384__val_mscoco_sd14.json) | [52.09%](runs/val-flickr-13/results/vjepa2-vitg-fpc64-384__val_post_2026-08-19_sd14.json) | 39.22% | 64.96% |
 | `dinov3-vit7b16-pretrain-lvd1689m`[\[5\]](#ref-dinov3) + Linear | [2025-08-14](https://ai.meta.com/blog/dinov3-self-supervised-vision-model/) | [76.34%](runs/linear-val-mscoco/results/dinov3-vit7b16-pretrain-lvd1689m.json) | [55.52%](runs/linear-val-flickr/results/dinov3-vit7b16-pretrain-lvd1689m.json) | 35.92% | 75.12% |
+| `dinov3-vit7b16-pretrain-lvd1689m`[\[5\]](#ref-dinov3) + Frozen 1-NN | [2025-08-14](https://ai.meta.com/blog/dinov3-self-supervised-vision-model/) | [56.60%](runs/val-flickr-13/results/dinov3-vit7b16-pretrain-lvd1689m__val_mscoco_sd14.json) | [50.84%](runs/val-flickr-13/results/dinov3-vit7b16-pretrain-lvd1689m__val_post_2026-08-19_sd14.json) | 41.94% | 59.74% |
 | `dinov3-vith16plus-pretrain-lvd1689m`[\[5\]](#ref-dinov3) + Linear | [2025-08-14](https://ai.meta.com/blog/dinov3-self-supervised-vision-model/) | [69.33%](runs/linear-val-mscoco/results/dinov3-vith16plus-pretrain-lvd1689m.json) | [53.39%](runs/linear-val-flickr/results/dinov3-vith16plus-pretrain-lvd1689m.json) | 37.14% | 69.64% |
+| `dinov3-vith16plus-pretrain-lvd1689m`[\[5\]](#ref-dinov3) + Frozen 1-NN | [2025-08-14](https://ai.meta.com/blog/dinov3-self-supervised-vision-model/) | [55.48%](runs/val-flickr-13/results/dinov3-vith16plus-pretrain-lvd1689m__val_mscoco_sd14.json) | [50.51%](runs/val-flickr-13/results/dinov3-vith16plus-pretrain-lvd1689m__val_post_2026-08-19_sd14.json) | 44.78% | 56.24% |
 | `dinov3-vitl16-pretrain-lvd1689m`[\[5\]](#ref-dinov3) + Linear | [2025-08-14](https://ai.meta.com/blog/dinov3-self-supervised-vision-model/) | [71.03%](runs/linear-val-mscoco/results/dinov3-vitl16-pretrain-lvd1689m.json) | [53.82%](runs/linear-val-flickr/results/dinov3-vitl16-pretrain-lvd1689m.json) | 29.32% | 78.32% |
+| `dinov3-vitl16-pretrain-lvd1689m`[\[5\]](#ref-dinov3) + Frozen 1-NN | [2025-08-14](https://ai.meta.com/blog/dinov3-self-supervised-vision-model/) | [56.40%](runs/val-flickr-13/results/dinov3-vitl16-pretrain-lvd1689m__val_mscoco_sd14.json) | [50.95%](runs/val-flickr-13/results/dinov3-vitl16-pretrain-lvd1689m__val_post_2026-08-19_sd14.json) | 42.06% | 59.84% |
 | `metaclip-2-worldwide-huge-378`[\[6\]](#ref-metaclip2) + Linear | [2025-08-25](https://github.com/facebookresearch/MetaCLIP#updates) | [86.88%](runs/linear-val-mscoco/results/metaclip-2-worldwide-huge-378.json) | [56.57%](runs/linear-val-flickr/results/metaclip-2-worldwide-huge-378.json) | 37.50% | 75.64% |
+| `metaclip-2-worldwide-huge-378`[\[6\]](#ref-metaclip2) + Text zero-shot | [2025-08-25](https://github.com/facebookresearch/MetaCLIP#updates) | [51.78%](runs/val-flickr-13/results/metaclip-2-worldwide-huge-378__val_mscoco_sd14.json) | [51.61%](runs/val-flickr-13/results/metaclip-2-worldwide-huge-378__val_post_2026-08-19_sd14.json) | 64.30% | 38.92% |
 | `C-RADIOv4-H`[\[7\]](#ref-radio) + Linear | [2026-01-27](https://huggingface.co/nvidia/C-RADIOv4-H#release-date) | [84.65%](runs/linear-val-mscoco/results/C-RADIOv4-H.json) | [53.85%](runs/linear-val-flickr/results/C-RADIOv4-H.json) | 38.00% | 69.70% |
+| `C-RADIOv4-H`[\[7\]](#ref-radio) + Frozen 1-NN | [2026-01-27](https://huggingface.co/nvidia/C-RADIOv4-H#release-date) | [59.30%](runs/val-flickr-13/results/C-RADIOv4-H__val_mscoco_sd14.json) | [51.12%](runs/val-flickr-13/results/C-RADIOv4-H__val_post_2026-08-19_sd14.json) | 34.60% | 67.64% |
 | `tipsv2-g14`[\[8\]](#ref-tipsv2) + Linear | [2026-04-09](https://huggingface.co/google/tipsv2-g14/commits/main) | [74.43%](runs/linear-val-mscoco/results/tipsv2-g14.json) | [55.14%](runs/linear-val-flickr/results/tipsv2-g14.json) | 63.14% | 47.14% |
+| `tipsv2-g14`[\[8\]](#ref-tipsv2) + Text zero-shot | [2026-04-09](https://huggingface.co/google/tipsv2-g14/commits/main) | [48.57%](runs/val-flickr-13/results/tipsv2-g14__val_mscoco_sd14.json) | [49.86%](runs/val-flickr-13/results/tipsv2-g14__val_post_2026-08-19_sd14.json) | 47.74% | 51.98% |
 | `lingbot-vision-vit-giant`[\[9\]](#ref-lingbot) + Linear | [2026-07-06](https://huggingface.co/robbyant/lingbot-vision-vit-giant/commit/7ca14190a041ddc2ce901aadd41afe6b7e831133) | [73.16%](runs/linear-val-mscoco/results/lingbot-vision-vit-giant.json) | [53.32%](runs/linear-val-flickr/results/lingbot-vision-vit-giant.json) | 68.18% | 38.46% |
+| `lingbot-vision-vit-giant`[\[9\]](#ref-lingbot) + Frozen 1-NN | [2026-07-06](https://huggingface.co/robbyant/lingbot-vision-vit-giant/commit/7ca14190a041ddc2ce901aadd41afe6b7e831133) | [55.68%](runs/val-flickr-13/results/lingbot-vision-vit-giant__val_mscoco_sd14.json) | [50.28%](runs/val-flickr-13/results/lingbot-vision-vit-giant__val_post_2026-08-19_sd14.json) | 56.34% | 44.22% |
 | `MoEViE-H14-448`[\[10\]](#ref-moevie) + Linear | [2026-08-19](https://huggingface.co/facebook/MoEViE-H14-448/commit/9c5a613df3855620dd3ac9c1eeef3de65962d90a) | [99.67%](runs/linear-val-mscoco/results/MoEViE-H14-448.json) | [63.78%](runs/linear-val-flickr/results/MoEViE-H14-448.json) | 33.36% | 94.20% |
+| `MoEViE-H14-448`[\[10\]](#ref-moevie) + Text zero-shot | [2026-08-19](https://huggingface.co/facebook/MoEViE-H14-448/commit/9c5a613df3855620dd3ac9c1eeef3de65962d90a) | [94.64%](runs/val-flickr-13/results/MoEViE-H14-448__val_mscoco_sd14.json) | [60.97%](runs/val-flickr-13/results/MoEViE-H14-448__val_post_2026-08-19_sd14.json) | 80.20% | 41.74% |
 | `HybridDet`[\[11\]](#ref-hybriddet) | [2026-05-21](https://github.com/graydove/HybridDet/commit/c0d59487d56909d51e986011236f252a12f0a211) | [99.68%](runs/hybriddet-val-mscoco/metrics.json) | [97.29%](runs/hybriddet-val-flickr/metrics.json) | 94.60% | 99.98% |
-
-### Frozen VFM baselines
-
-The same 13 backbones are shown in the same weight-release order, without fitting a linear head. **Text zero-shot** uses two fixed prompts. **Frozen 1-NN** uses the same labeled training reference pool on both splits; it is not text zero-shot. Δ Acc is Flickr minus MSCOCO, in percentage points. See the [full frozen protocol and results](RESULTS_VAL_FLICKR.md).
-
-| Backbone | Inference method | MSCOCO Val Acc | MSCOCO Real Recall | MSCOCO Fake Recall | Flickr Val Acc | Flickr Real Recall | Flickr Fake Recall | Δ Acc (pp) |
-| --- | --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
-| `clip-vit-large-patch14` | Text zero-shot | [53.88%](runs/val-flickr-13/results/clip-vit-large-patch14__val_mscoco_sd14.json) | 40.16% | 67.60% | [50.61%](runs/val-flickr-13/results/clip-vit-large-patch14__val_post_2026-08-19_sd14.json) | 20.72% | 80.50% | -3.27 |
-| `siglip2-giant-opt-patch16-384` | Text zero-shot | [50.59%](runs/val-flickr-13/results/siglip2-giant-opt-patch16-384__val_mscoco_sd14.json) | 33.08% | 68.10% | [49.83%](runs/val-flickr-13/results/siglip2-giant-opt-patch16-384__val_post_2026-08-19_sd14.json) | 20.14% | 79.52% | -0.76 |
-| `PE-Core-G14-448` | Text zero-shot | [92.78%](runs/val-flickr-13/results/PE-Core-G14-448__val_mscoco_sd14.json) | 92.50% | 93.06% | [61.03%](runs/val-flickr-13/results/PE-Core-G14-448__val_post_2026-08-19_sd14.json) | 53.02% | 69.04% | -31.75 |
-| `PE-Spatial-G14-448` | Frozen 1-NN | [80.01%](runs/val-flickr-13/results/PE-Spatial-G14-448__val_mscoco_sd14.json) | 64.64% | 95.38% | [60.77%](runs/val-flickr-13/results/PE-Spatial-G14-448__val_post_2026-08-19_sd14.json) | 50.62% | 70.92% | -19.24 |
-| `vjepa2-vitg-fpc64-384` | Frozen 1-NN | [63.18%](runs/val-flickr-13/results/vjepa2-vitg-fpc64-384__val_mscoco_sd14.json) | 54.90% | 71.46% | [52.09%](runs/val-flickr-13/results/vjepa2-vitg-fpc64-384__val_post_2026-08-19_sd14.json) | 39.22% | 64.96% | -11.09 |
-| `dinov3-vit7b16-pretrain-lvd1689m` | Frozen 1-NN | [56.60%](runs/val-flickr-13/results/dinov3-vit7b16-pretrain-lvd1689m__val_mscoco_sd14.json) | 54.16% | 59.04% | [50.84%](runs/val-flickr-13/results/dinov3-vit7b16-pretrain-lvd1689m__val_post_2026-08-19_sd14.json) | 41.94% | 59.74% | -5.76 |
-| `dinov3-vith16plus-pretrain-lvd1689m` | Frozen 1-NN | [55.48%](runs/val-flickr-13/results/dinov3-vith16plus-pretrain-lvd1689m__val_mscoco_sd14.json) | 51.76% | 59.20% | [50.51%](runs/val-flickr-13/results/dinov3-vith16plus-pretrain-lvd1689m__val_post_2026-08-19_sd14.json) | 44.78% | 56.24% | -4.97 |
-| `dinov3-vitl16-pretrain-lvd1689m` | Frozen 1-NN | [56.40%](runs/val-flickr-13/results/dinov3-vitl16-pretrain-lvd1689m__val_mscoco_sd14.json) | 52.70% | 60.10% | [50.95%](runs/val-flickr-13/results/dinov3-vitl16-pretrain-lvd1689m__val_post_2026-08-19_sd14.json) | 42.06% | 59.84% | -5.45 |
-| `metaclip-2-worldwide-huge-378` | Text zero-shot | [51.78%](runs/val-flickr-13/results/metaclip-2-worldwide-huge-378__val_mscoco_sd14.json) | 99.10% | 4.46% | [51.61%](runs/val-flickr-13/results/metaclip-2-worldwide-huge-378__val_post_2026-08-19_sd14.json) | 64.30% | 38.92% | -0.17 |
-| `C-RADIOv4-H` | Frozen 1-NN | [59.30%](runs/val-flickr-13/results/C-RADIOv4-H__val_mscoco_sd14.json) | 45.68% | 72.92% | [51.12%](runs/val-flickr-13/results/C-RADIOv4-H__val_post_2026-08-19_sd14.json) | 34.60% | 67.64% | -8.18 |
-| `tipsv2-g14` | Text zero-shot | [48.57%](runs/val-flickr-13/results/tipsv2-g14__val_mscoco_sd14.json) | 59.00% | 38.14% | [49.86%](runs/val-flickr-13/results/tipsv2-g14__val_post_2026-08-19_sd14.json) | 47.74% | 51.98% | +1.29 |
-| `lingbot-vision-vit-giant` | Frozen 1-NN | [55.68%](runs/val-flickr-13/results/lingbot-vision-vit-giant__val_mscoco_sd14.json) | 59.24% | 52.12% | [50.28%](runs/val-flickr-13/results/lingbot-vision-vit-giant__val_post_2026-08-19_sd14.json) | 56.34% | 44.22% | -5.40 |
-| `MoEViE-H14-448` | Text zero-shot | [94.64%](runs/val-flickr-13/results/MoEViE-H14-448__val_mscoco_sd14.json) | 99.34% | 89.94% | [60.97%](runs/val-flickr-13/results/MoEViE-H14-448__val_post_2026-08-19_sd14.json) | 80.20% | 41.74% | -33.67 |
 
 ### Possible MSCOCO validation overlap
 
-**PE-Core-G14-448**, **PE-Spatial-G14-448**, and **MoEViE-H14-448** show the three largest drops from MSCOCO to Flickr among the 13 frozen baselines: **31.75**, **19.24**, and **33.67 pp**, respectively. None of the other ten drops by more than 11.09 pp. The same three backbones also show large gaps with linear heads. For PE-Core and MoEViE, the gap is already visible in native text zero-shot inference, without fitting a local classifier. PE-Spatial's frozen result uses labeled 1-NN references.
+**PE-Core-G14-448**, **PE-Spatial-G14-448**, and **MoEViE-H14-448** show the three largest drops from MSCOCO to FutureBench-Val among the 13 frozen baselines: **31.75**, **19.24**, and **33.67 pp**, respectively. None of the other ten drops by more than 11.09 pp. The same three backbones also show large gaps with linear heads. For PE-Core and MoEViE, the gap is already visible in native text zero-shot inference, without fitting a local classifier. PE-Spatial's frozen result uses labeled 1-NN references.
 
 This pattern motivates checking for possible **MSCOCO validation data contamination**: upstream training or alignment may have seen the original photos or near-duplicates. **The accuracy gap does not establish that exposure or prove evaluation leakage.** The two splits also differ in photo source, resolution, and camera distribution; PE-Spatial's 1-NN result may also reflect how closely the labeled reference pool matches each split. The exact MSCOCO VAE reconstructions used here were newly generated. Confirming overlap would require an audit of upstream training data against the MSCOCO validation photos and their near-duplicates.
 
 <!--
 ## Results at a glance
 
-| Setting | MSCOCO-SD14 | Post-release Flickr-SD14 |
+| Setting | MSCOCO-SD14 | FutureBench Val |
 |---|---:|---:|
 | Frozen VFM baselines, mean over 13 backbones | 62.99% | 53.11% |
 | VFM + Linear, mean over 13 backbones | **81.73%** | **56.60%** |
 | Full HybridDet, released experts and fixed routing | **99.68%** | **97.29%** |
 -->
 
-## Temporal Separation of Flickr-Validation
+## Temporal Separation of FutureBench-Val
 
 | Evidence | Date (YYYY-MM-DD) | Basis |
 | --- | --- | --- |
@@ -70,23 +97,23 @@ This pattern motivates checking for possible **MSCOCO validation data contaminat
 
 **All 5,000 real photos were captured and uploaded after the latest tested VFM release, and all 5,000 fake images were reconstructed afterward.** The documented time ordering rules out direct training exposure to these exact samples for the 13 fixed upstream VFM weights. It does not establish that the models never saw similar content, and it is not an audit of HybridDet's training data.
 
-The real photos span 2026-08-20 to 2026-10-16 and cover 935 photographers and 491 camera systems. See the [per-image dates](provenance/flickr_sample_dates.csv) and [timeline audit](provenance/timeline_audit.json).
+The real photos span **2026-08-20** to **2026-10-16** and cover 935 photographers and 491 camera systems. See the [per-image dates](provenance/flickr_sample_dates.csv) and [timeline audit](provenance/timeline_audit.json).
 
 ## Evaluation Protocol
 
 The two validation splits use the same VAE and PNG protocol but differ in photo source, image size, and camera distribution. The cross-split gap therefore does not isolate the effect of time. Neither validation split was used to train the linear heads or tune decision thresholds. The frozen baselines use six native text zero-shot classifiers and seven frozen 1-NN classifiers.
 
 - [Frozen VFM results on both splits](RESULTS_VAL_FLICKR.md).
-- [Flickr Linear results and baseline deltas](RESULTS_VAL_FLICKR_LINEAR.md) and [MSCOCO-SD14 Linear results](RESULTS_VAL_MSCOCO_SD14_LINEAR.md).
+- [FutureBench Val Linear results and baseline deltas](RESULTS_VAL_FLICKR_LINEAR.md) and [MSCOCO-SD14 Linear results](RESULTS_VAL_MSCOCO_SD14_LINEAR.md).
 - [Full HybridDet results, AUROC, and per-image scores](RESULTS_VAL_FLICKR_HYBRIDDET.md).
-- [All 54 result records](results.csv) · [Protocol and licensing](PROTOCOL.md) · Paired manifests: [Flickr](val_post_2026-08-19_sd14/manifest.jsonl), [MSCOCO](val_mscoco_sd14/manifest.jsonl).
-- Run `python3 verify_release.py` to verify the manifests, timeline, metrics, and both sets of HybridDet predictions without downloading images or models.
+- [All 54 FutureBench-Val result records](results.csv) · [Protocol and licensing](PROTOCOL.md) · Paired manifests: [FutureBench Val](val_post_2026-08-19_sd14/manifest.jsonl), [MSCOCO](val_mscoco_sd14/manifest.jsonl).
+- Run `python3 verify_release.py` to verify both Eval tables against the published records, plus the Val manifests, timeline, metrics, and both sets of Val HybridDet predictions, without downloading images or models.
 
 ## Additional Task-Trained Detectors
 
-These detectors use the same paired inputs and fixed thresholds as described in the [evaluation details](RESULTS_ADDITIONAL_DETECTORS.md). Rows are ordered by the month of the formal conference, from earliest to latest, then by method name within a venue. Variants of the same paper stay together. This is not the order of preprints, proceedings deposits, or weight uploads. Weight dates are shown separately from publication. The VFM + Linear table above retains its weight-release ordering.
+These detectors use the same paired inputs and fixed thresholds as described in the [evaluation details](RESULTS_ADDITIONAL_DETECTORS.md). Rows are ordered by the month of the formal conference, from earliest to latest, then by method name within a venue. Variants of the same paper stay together. This is not the order of preprints, proceedings deposits, or weight uploads. Weight dates are shown separately from publication. The VFM rows in [FutureBench-Val](#futurebench-val) retain their weight-release ordering.
 
-| Detector | Publication | Weight Release Date (UTC) | MSCOCO Val Acc | Flickr Val Acc | Flickr Real Recall | Flickr Fake Recall | Flickr AUROC |
+| Detector | Publication | Weight Release Date (UTC) | MSCOCO Val Acc | FutureBench Val Acc | FutureBench Val Real Recall | FutureBench Val Fake Recall | FutureBench Val AUROC |
 | --- | --- | --- | ---: | ---: | ---: | ---: | ---: |
 | `B-Free (DINOv2-reg4)`[\[12\]](#ref-detector-bfree) | [CVPR 2025](https://cvpr.thecvf.com/Conferences/2025) · 2025-06 | Not verified · [download link dated 2025-06-13](https://github.com/grip-unina/B-Free/blob/ecdebf5f25233481ec8c9baa1f552800aed105a0/code/README.md) | [99.29%](runs/additional-detectors/bfree/val_mscoco_sd14.json) | [96.37%](runs/additional-detectors/bfree/val_post_2026-08-19_sd14.json) | 93.48% | 99.26% | 0.9965 |
 | `Community Forensics (384)`[\[13\]](#ref-detector-community-forensics) | [CVPR 2025](https://cvpr.thecvf.com/Conferences/2025) · 2025-06 | [2025-08-28](https://huggingface.co/OwensLab/commfor-model-384/commit/87b013b3d134dea22518e743bd7a1901e52fe9da) | [98.39%](runs/additional-detectors/community_forensics/val_mscoco_sd14.json) | [69.52%](runs/additional-detectors/community_forensics/val_post_2026-08-19_sd14.json) | 98.54% | 40.50% | 0.8606 |
