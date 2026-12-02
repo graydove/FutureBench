@@ -86,6 +86,8 @@ def verify_eval(readme, references):
     extra = {
         "gapl": ("GAPL", "ref-detector-gapl"),
         "probe": ("PROBE (DINOv2)", "ref-detector-probe"),
+        "forensicconcept_clip": ("ForensicConcept (CLIP)", "ref-detector-forensicconcept-dino"),
+        "pgc": ("PGC (joint)", "ref-detector-pgc"),
     }
     sha256_pattern = r"[a-f0-9]{64}"
     audited_runs = {}
@@ -98,8 +100,15 @@ def verify_eval(readme, references):
         assert run["manifest_sha256"] == "8328df75dc2935fb314169bc0622e6d1ac6f391de0eb4647f6bcdd7446a7cab6"
         assert run["num_workers"] >= 16 and run["threshold"] == 0.5
         val_assets = load(f"runs/additional-detectors/{method}/{FLICKR}.json")["assets"]
+        if method == "forensicconcept_clip":
+            # The CLIP configuration inherits this DINOv3 option but never loads it.
+            val_assets.pop("concept_matrix_path", None)
+        extra_assets = {"dino_config", "dino_weights"} if method in {"probe", "pgc"} else set()
+        assert set(run["assets"]) == set(val_assets) | extra_assets, method
         for key, value in val_assets.items():
             assert run["assets"][key]["sha256"] == value["sha256"], (method, key)
+        for key in extra_assets:
+            assert re.fullmatch(sha256_pattern, run["assets"][key]["sha256"]), (method, key)
         shards = run["shards"]
         keys = {(shard["format"], shard["cuda_index"]) for shard in shards}
         assert len(shards) == 4 and keys == set(itertools.product(formats, (2, 3))), method
@@ -107,8 +116,13 @@ def verify_eval(readme, references):
             assert shard["count"] == 17500 and shard["num_workers"] == run["num_workers"], method
             assert re.fullmatch(sha256_pattern, shard["prediction_sha256"]), method
             assert re.fullmatch(sha256_pattern, shard["receipt_sha256"]), method
-        if method == "probe":
+        if method in {"probe", "forensicconcept_clip", "pgc"}:
             assert all(shard["native_adapter_parity"] for shard in shards), method
+            assert all(0 <= shard["parity_max_abs_difference"] <= 1.1e-5 for shard in shards), method
+        if method in {"forensicconcept_clip", "pgc"}:
+            assert run["precision"] == "FP32" and run["tf32"] is False, method
+        if method == "forensicconcept_clip":
+            assert all(shard["strict_tensor_coverage"] for shard in shards), method
         anchors[detector] = anchor
         audited_runs[detector] = run
     metrics = {}
