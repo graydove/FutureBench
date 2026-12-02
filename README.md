@@ -4,19 +4,19 @@ FutureBench benchmarks AI-generated image detection in two settings: a PNG versu
 
 ## FutureBench-Eval (Raw Version)
 
-The Raw version evaluates the PNG inputs: 30,000 VAE reconstructions (5,000 per generator) and 5,000 shared real Flickr photos. Each generator column reports balanced accuracy. Mean balanced accuracy and mean AUROC give equal weight to each generator. Thresholds were not tuned on the evaluation set. Detectors are ranked by mean PNG balanced accuracy, lowest first.
+The Raw version evaluates the PNG inputs: 30,000 VAE reconstructions (5,000 per generator) and 5,000 shared real Flickr photos. Each generator column reports balanced accuracy. Mean balanced accuracy gives equal weight to each generator. Thresholds were not tuned on the evaluation set. Detectors are ranked by mean PNG balanced accuracy, lowest first.
 
 Within each metric column, **bold** marks the highest value and <ins>underlining</ins> marks the second-highest distinct value. Ties share the same rank.
 
-| Detector | Venue | FLUX.1 | FLUX.2 | KVAE-2D-3.0 | MiniMax-H3-Image | Qwen-Image-2.1 | SD3.5-Large | Mean Balanced Acc | Mean AUROC |
-| --- | --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
-| `B-Free`[\[12\]](#ref-detector-bfree) | CVPR 2025 | 54.86% | 54.09% | 53.33% | 69.53% | 49.56% | 69.72% | 58.51% | 0.7069 |
-| `ForensicConcept (DINOv3)`[\[21\]](#ref-detector-forensicconcept-dino) | ICML 2026 | 62.72% | 60.49% | 69.27% | 73.44% | 69.60% | 66.81% | 67.05% | 0.7322 |
-| `DDA`[\[15\]](#ref-detector-dual-data-alignment) | NeurIPS 2025 | 65.00% | 65.87% | 73.41% | 81.29% | 68.44% | 77.41% | 71.90% | 0.8475 |
-| `DoU`[\[18\]](#ref-detector-dou) | CVPR 2026 | 53.69% | 64.29% | 63.07% | 80.28% | <ins>94.37%</ins> | 78.45% | 72.36% | 0.9427 |
-| `GAPL`[\[19\]](#ref-detector-gapl) | CVPR 2026 | 66.42% | 69.29% | 68.57% | 82.68% | 73.16% | 78.74% | 73.14% | 0.8122 |
-| `GenSign`[\[20\]](#ref-detector-gensign) | CVPR 2026 | <ins>92.41%</ins> | <ins>91.90%</ins> | <ins>93.17%</ins> | <ins>92.47%</ins> | 93.22% | <ins>93.21%</ins> | <ins>92.73%</ins> | <ins>0.9859</ins> |
-| `HybridDet`[\[11\]](#ref-hybriddet) | ACM CIKM 2026 | **96.76%** | **95.07%** | **94.87%** | **96.94%** | **97.02%** | **97.28%** | **96.32%** | **0.9862** |
+| Detector | Venue | FLUX.1 | FLUX.2 | KVAE-2D-3.0 | MiniMax-H3-Image | Qwen-Image-2.1 | SD3.5-Large | Mean Balanced Acc |
+| --- | --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| `B-Free`[\[12\]](#ref-detector-bfree) | CVPR 2025 | 54.86% | 54.09% | 53.33% | 69.53% | 49.56% | 69.72% | 58.51% |
+| `ForensicConcept (DINOv3)`[\[21\]](#ref-detector-forensicconcept-dino) | ICML 2026 | 62.72% | 60.49% | 69.27% | 73.44% | 69.60% | 66.81% | 67.05% |
+| `DDA`[\[15\]](#ref-detector-dual-data-alignment) | NeurIPS 2025 | 65.00% | 65.87% | 73.41% | 81.29% | 68.44% | 77.41% | 71.90% |
+| `DoU`[\[18\]](#ref-detector-dou) | CVPR 2026 | 53.69% | 64.29% | 63.07% | 80.28% | <ins>94.37%</ins> | 78.45% | 72.36% |
+| `GAPL`[\[19\]](#ref-detector-gapl) | CVPR 2026 | 66.42% | 69.29% | 68.57% | 82.68% | 73.16% | 78.74% | 73.14% |
+| `GenSign`[\[20\]](#ref-detector-gensign) | CVPR 2026 | <ins>92.41%</ins> | <ins>91.90%</ins> | <ins>93.17%</ins> | <ins>92.47%</ins> | 93.22% | <ins>93.21%</ins> | <ins>92.73%</ins> |
+| `HybridDet`[\[11\]](#ref-hybriddet) | ACM CIKM 2026 | **96.76%** | **95.07%** | **94.87%** | **96.94%** | **97.02%** | **97.28%** | **96.32%** |
 
 ## FutureBench-Eval (Aligned Version)
 
@@ -24,15 +24,15 @@ The Aligned version re-encodes the same reconstructions as JPEGs to match the qu
 
 Within each metric column, **bold** marks the highest value and <ins>underlining</ins> marks the second-highest distinct value. Ties share the same rank.
 
-| Detector | Venue | FLUX.1 | FLUX.2 | KVAE-2D-3.0 | MiniMax-H3-Image | Qwen-Image-2.1 | SD3.5-Large | Mean Balanced Acc | Mean AUROC |
-| --- | --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
-| `DoU`[\[18\]](#ref-detector-dou) | CVPR 2026 | 49.94% | 49.95% | 50.03% | 50.08% | 50.22% | 50.06% | 50.05% | 0.5532 |
-| `GenSign`[\[20\]](#ref-detector-gensign) | CVPR 2026 | 48.42% | 49.75% | 50.84% | 50.39% | 51.74% | 50.04% | 50.20% | 0.5080 |
-| `B-Free`[\[12\]](#ref-detector-bfree) | CVPR 2025 | 53.16% | 53.21% | 53.24% | 70.98% | 52.21% | 64.50% | 57.88% | 0.7123 |
-| `GAPL`[\[19\]](#ref-detector-gapl) | CVPR 2026 | 57.89% | 55.02% | 58.99% | 69.06% | 62.54% | 61.20% | 60.78% | 0.6724 |
-| `HybridDet`[\[11\]](#ref-hybriddet) | ACM CIKM 2026 | 55.58% | 53.22% | 55.06% | **86.94%** | 55.71% | **67.31%** | 62.30% | **0.7676** |
-| `DDA`[\[15\]](#ref-detector-dual-data-alignment) | NeurIPS 2025 | <ins>59.08%</ins> | <ins>56.99%</ins> | <ins>60.79%</ins> | <ins>73.01%</ins> | <ins>63.29%</ins> | <ins>65.26%</ins> | <ins>63.07%</ins> | <ins>0.7667</ins> |
-| `ForensicConcept (DINOv3)`[\[21\]](#ref-detector-forensicconcept-dino) | ICML 2026 | **59.24%** | **57.67%** | **64.16%** | 69.51% | **66.20%** | 63.14% | **63.32%** | 0.6779 |
+| Detector | Venue | FLUX.1 | FLUX.2 | KVAE-2D-3.0 | MiniMax-H3-Image | Qwen-Image-2.1 | SD3.5-Large | Mean Balanced Acc |
+| --- | --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| `DoU`[\[18\]](#ref-detector-dou) | CVPR 2026 | 49.94% | 49.95% | 50.03% | 50.08% | 50.22% | 50.06% | 50.05% |
+| `GenSign`[\[20\]](#ref-detector-gensign) | CVPR 2026 | 48.42% | 49.75% | 50.84% | 50.39% | 51.74% | 50.04% | 50.20% |
+| `B-Free`[\[12\]](#ref-detector-bfree) | CVPR 2025 | 53.16% | 53.21% | 53.24% | 70.98% | 52.21% | 64.50% | 57.88% |
+| `GAPL`[\[19\]](#ref-detector-gapl) | CVPR 2026 | 57.89% | 55.02% | 58.99% | 69.06% | 62.54% | 61.20% | 60.78% |
+| `HybridDet`[\[11\]](#ref-hybriddet) | ACM CIKM 2026 | 55.58% | 53.22% | 55.06% | **86.94%** | 55.71% | **67.31%** | 62.30% |
+| `DDA`[\[15\]](#ref-detector-dual-data-alignment) | NeurIPS 2025 | <ins>59.08%</ins> | <ins>56.99%</ins> | <ins>60.79%</ins> | <ins>73.01%</ins> | <ins>63.29%</ins> | <ins>65.26%</ins> | <ins>63.07%</ins> |
+| `ForensicConcept (DINOv3)`[\[21\]](#ref-detector-forensicconcept-dino) | ICML 2026 | **59.24%** | **57.67%** | **64.16%** | 69.51% | **66.20%** | 63.14% | **63.32%** |
 
 <a name="futurebench"></a>
 
