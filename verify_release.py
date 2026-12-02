@@ -72,6 +72,33 @@ def highlight_eval_rows(rows):
     ]
 
 
+def verify_moevie_eval(run, sha256_pattern):
+    assets = run["assets"]
+    assert set(assets) == {
+        "checkpoint", "backbone", "model_config", "training_contract",
+        "backbone_adapter", "linear_forward", "historical_loader",
+    }
+    assert all(re.fullmatch(sha256_pattern, asset["sha256"]) for asset in assets.values())
+    assert assets["backbone"]["sha256"] == "43ed30ed9e53c981a5a67157e0b34a1449ed70912a143fec3f8ac28d0e1d328c"
+    assert run["backbone_revision"] == "9c5a613df3855620dd3ac9c1eeef3de65962d90a"
+    assert re.fullmatch(r"[a-f0-9]{40}", run["source_revision"])
+    assert run["precision"] == "BF16 backbone / FP32 head"
+    assert run["autocast_dtype"] == "bf16" and run["tf32"] is False
+    assert run["score_transform"] == "sigmoid_fp64" and run["test_calibration"] is False
+    for shard in run["shards"]:
+        assert shard["native_adapter_parity"] is True and 0 <= shard["parity_max_abs_difference"] <= 1e-3
+        assert 0 <= shard["repeat_forward_max_abs_difference"] <= 1e-3
+        assert shard["strict_tensor_coverage"] is True and shard["checkpoint_tensors"] == 2
+    for split in ("mscoco", "flickr"):
+        val = load(f"runs/linear-val-{split}/results/MoEViE-H14-448.json")
+        assert assets["checkpoint"]["sha256"] == val["checkpoint_sha256"]
+        assert run["logit_threshold"] == val["logit_threshold"] == 0.0
+        assert run["backbone_dtype"] == val["model_dtype"] == "bf16"
+        assert run["head_dtype"] == val["head_dtype"] == "fp32"
+        assert run["train_images"] == val["original_train_images"] == 236574
+        assert run["head_parameters"] == val["original_head_trainable_parameters"] == 1025
+
+
 def verify_eval(readme, references):
     generators = ("FLUX.1", "FLUX.2", "KVAE-2D-3.0", "MiniMax-H3-Image", "Qwen-Image-2.1", "SD3.5-Large")
     formats = ("png", "jpg")
@@ -90,6 +117,7 @@ def verify_eval(readme, references):
         "pgc": ("PGC (joint)", "ref-detector-pgc"),
         "bcnet": ("BCNet", "ref-detector-bcnet"),
         "mirror": ("MIRROR (official JPEG QF=96)", "ref-detector-mirror-nojpeg"),
+        "moevie_linear": ("MoEViE-H14-448 + Linear", "ref-moevie"),
     }
     single_gpu = {"bcnet": 2, "mirror": 3}
     extra_asset_names = {
@@ -98,26 +126,30 @@ def verify_eval(readme, references):
         "bcnet": {"native_transform_source"},
         "mirror": {"backbone_config"},
     }
+    required_audits = {*single_gpu, "moevie_linear"}
     sha256_pattern = r"[a-f0-9]{64}"
     audited_runs = {}
     for method, (detector, anchor) in extra.items():
         evidence = path(f"runs/eval-detectors/{method}.json")
-        if not evidence.exists() and method not in single_gpu:
+        if not evidence.exists() and method not in required_audits:
             continue
         run = json.loads(evidence.read_text())
         assert run["detector"] == detector and run["variant"] == method
         assert run["manifest_sha256"] == "8328df75dc2935fb314169bc0622e6d1ac6f391de0eb4647f6bcdd7446a7cab6"
         assert run["num_workers"] >= 16 and run["threshold"] == 0.5
-        val_assets = load(f"runs/additional-detectors/{method}/{FLICKR}.json")["assets"]
-        if method == "forensicconcept_clip":
-            # The CLIP configuration inherits this DINOv3 option but never loads it.
-            val_assets.pop("concept_matrix_path", None)
-        extra_assets = extra_asset_names.get(method, set())
-        assert set(run["assets"]) == set(val_assets) | extra_assets, method
-        for key, value in val_assets.items():
-            assert run["assets"][key]["sha256"] == value["sha256"], (method, key)
-        for key in extra_assets:
-            assert re.fullmatch(sha256_pattern, run["assets"][key]["sha256"]), (method, key)
+        if method == "moevie_linear":
+            verify_moevie_eval(run, sha256_pattern)
+        else:
+            val_assets = load(f"runs/additional-detectors/{method}/{FLICKR}.json")["assets"]
+            if method == "forensicconcept_clip":
+                # The CLIP configuration inherits this DINOv3 option but never loads it.
+                val_assets.pop("concept_matrix_path", None)
+            extra_assets = extra_asset_names.get(method, set())
+            assert set(run["assets"]) == set(val_assets) | extra_assets, method
+            for key, value in val_assets.items():
+                assert run["assets"][key]["sha256"] == value["sha256"], (method, key)
+            for key in extra_assets:
+                assert re.fullmatch(sha256_pattern, run["assets"][key]["sha256"]), (method, key)
         shards = run["shards"]
         keys = {(shard["format"], shard["cuda_index"]) for shard in shards}
         gpus = (single_gpu[method],) if method in single_gpu else (2, 3)
@@ -181,7 +213,7 @@ def verify_eval(readme, references):
         expected_rows = []
         for detector in detector_order:
             anchor = anchors[detector]
-            ref_name = re.escape(detector.split(" (", 1)[0])
+            ref_name = re.escape(detector.split(" (", 1)[0].removesuffix(" + Linear"))
             reference = re.search(
                 rf'<a name="{anchor}"></a>\n\*\*\[(\d+)\] {ref_name}\.\*\* [^\n]+\*\. ([^\n]+)\.\n',
                 references,
@@ -194,7 +226,7 @@ def verify_eval(readme, references):
                 macro = audited_runs[detector]["macro"][fmt]
                 assert math.isclose(mean_acc, macro["balanced_accuracy"], rel_tol=0, abs_tol=1e-12)
                 assert math.isclose(mean_auc, macro["auroc"], rel_tol=0, abs_tol=1e-12)
-            venue = re.sub(r"\[([^]]+)\]\([^)]+\)", r"\1", reference[2])
+            venue = re.sub(r"\[([^]]+)\]\([^)]+\)", r"\1", reference[2]).removesuffix(" (accepted)")
             expected_rows.append([
                 expected_detector,
                 venue,

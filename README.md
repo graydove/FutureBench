@@ -17,6 +17,7 @@ Within each metric column, **bold** marks the highest value and <ins>underlining
 | `BCNet`[\[26\]](#ref-detector-bcnet) | ECCV 2026 | 50.06% | 50.44% | 50.62% | 50.28% | 50.23% | 49.94% | 50.26% |
 | `MIRROR (official JPEG QF=96)`[\[27\]](#ref-detector-mirror-nojpeg) | NeurIPS 2026 | 50.02% | 51.01% | 52.15% | 50.36% | 50.37% | 50.08% | 50.67% |
 | `ForensicConcept (CLIP)`[\[21\]](#ref-detector-forensicconcept-dino) | ICML 2026 | 52.77% | 55.81% | 53.86% | 54.20% | 52.76% | 52.67% | 53.68% |
+| `MoEViE-H14-448 + Linear`[\[10\]](#ref-moevie) | ECCV 2026 | 50.87% | 53.84% | 55.72% | 58.01% | 55.96% | 55.16% | 54.93% |
 | `B-Free`[\[12\]](#ref-detector-bfree) | CVPR 2025 | 54.86% | 54.09% | 53.33% | 69.53% | 49.56% | 69.72% | 58.51% |
 | `PROBE (DINOv2)`[\[24\]](#ref-detector-probe) | ICML 2026 | 59.66% | 55.08% | 56.95% | 87.28% | 53.06% | 72.05% | 64.01% |
 | `ForensicConcept (DINOv3)`[\[21\]](#ref-detector-forensicconcept-dino) | ICML 2026 | 62.72% | 60.49% | 69.27% | 73.44% | 69.60% | 66.81% | 67.05% |
@@ -31,13 +32,14 @@ Within each metric column, **bold** marks the highest value and <ins>underlining
 
 ## FutureBench-Eval (Aligned Version)
 
-The Aligned version re-encodes the same reconstructions as JPEGs to match the quantization tables and chroma subsampling of their paired real JPEGs. Detectors are ranked by mean aligned JPEG balanced accuracy, lowest first. MIRROR's official QF=96 preprocessing re-encodes Raw PNG inputs but not Aligned JPEG inputs. See the [144 per-generator result records](eval_results.csv), [inference audit records](runs/eval-detectors/), and the [evaluation protocol](PROTOCOL.md#futurebench-eval).
+The Aligned version re-encodes the same reconstructions as JPEGs to match the quantization tables and chroma subsampling of their paired real JPEGs. Detectors are ranked by mean aligned JPEG balanced accuracy, lowest first. MIRROR's official QF=96 preprocessing re-encodes Raw PNG inputs but not Aligned JPEG inputs. See the [156 per-generator result records](eval_results.csv), [inference audit records](runs/eval-detectors/), and the [evaluation protocol](PROTOCOL.md#futurebench-eval).
 
 Within each metric column, **bold** marks the highest value and <ins>underlining</ins> marks the second-highest distinct value. Ties share the same rank.
 
 | Detector | Venue | FLUX.1 | FLUX.2 | KVAE-2D-3.0 | MiniMax-H3-Image | Qwen-Image-2.1 | SD3.5-Large | Mean Balanced Acc |
 | --- | --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
 | `ForensicConcept (CLIP)`[\[21\]](#ref-detector-forensicconcept-dino) | ICML 2026 | 47.74% | 49.30% | 49.03% | 48.11% | 48.61% | 47.91% | 48.45% |
+| `MoEViE-H14-448 + Linear`[\[10\]](#ref-moevie) | ECCV 2026 | 46.70% | 48.10% | 49.96% | 52.08% | 49.86% | 47.96% | 49.11% |
 | `BCNet`[\[26\]](#ref-detector-bcnet) | ECCV 2026 | 49.86% | 50.19% | 50.34% | 50.05% | 49.97% | 49.80% | 50.04% |
 | `DoU`[\[18\]](#ref-detector-dou) | CVPR 2026 | 49.94% | 49.95% | 50.03% | 50.08% | 50.22% | 50.06% | 50.05% |
 | `GenSign`[\[20\]](#ref-detector-gensign) | CVPR 2026 | 48.42% | 49.75% | 50.84% | 50.39% | 51.74% | 50.04% | 50.20% |
