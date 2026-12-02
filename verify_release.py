@@ -51,6 +51,27 @@ def rank_auc(rows):
     return wins / (positives * negatives)
 
 
+EVAL_RANK_CAPTION = (
+    "Within each metric column, **bold** marks the highest value and <ins>underlining</ins> "
+    "marks the second-highest distinct value. Ties share the same rank."
+)
+
+
+def highlight_eval_rows(rows):
+    values = [[float(score.removesuffix("%")) for score in row[2:]] for row in rows]
+    styles = [
+        dict(zip(sorted(set(column), reverse=True), ("**{}**", "<ins>{}</ins>")))
+        for column in zip(*values, strict=True)
+    ]
+    return [
+        row[:2] + [
+            style.get(value, "{}").format(score)
+            for score, value, style in zip(row[2:], scores, styles, strict=True)
+        ]
+        for row, scores in zip(rows, values, strict=True)
+    ]
+
+
 def verify_eval(readme, references):
     generators = ("FLUX.1", "FLUX.2", "KVAE-2D-3.0", "MiniMax-H3-Image", "Qwen-Image-2.1", "SD3.5-Large")
     formats = ("png", "jpg")
@@ -115,13 +136,15 @@ def verify_eval(readme, references):
     for fmt, heading in zip(formats, headings, strict=True):
         detector_order = sorted(anchors, key=lambda d: mean(acc for acc, _ in generator_scores(d, fmt)))
         section = readme.split(heading, 1)[1].split("\n## ", 1)[0]
+        assert EVAL_RANK_CAPTION in section
         header, alignment, *rows = [
             [cell.strip() for cell in line.split("|")[1:-1]]
             for line in section.splitlines() if line.startswith("| ")
         ]
         assert header == ["Detector", "Venue", *generators, "Mean Balanced Acc", "Mean AUROC"]
         assert len(alignment) == len(header) and len(rows) == len(detector_order)
-        for detector, row in zip(detector_order, rows, strict=True):
+        expected_rows = []
+        for detector in detector_order:
             anchor = anchors[detector]
             ref_name = re.escape(detector.split(" (", 1)[0])
             reference = re.search(
@@ -136,13 +159,15 @@ def verify_eval(readme, references):
                 macro = audited_runs[detector]["macro"][fmt]
                 assert math.isclose(mean_acc, macro["balanced_accuracy"], rel_tol=0, abs_tol=1e-12)
                 assert math.isclose(mean_auc, macro["auroc"], rel_tol=0, abs_tol=1e-12)
-            assert row == [
+            expected_rows.append([
                 expected_detector,
                 reference[2],
                 *(f"{score:.2%}" for score in accuracy),
                 f"{mean_acc:.2%}",
                 f"{mean_auc:.4f}",
-            ], (fmt, detector, row)
+            ])
+        for actual, expected in zip(rows, highlight_eval_rows(expected_rows), strict=True):
+            assert actual == expected, (fmt, actual)
     return len(metrics)
 
 
