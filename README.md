@@ -1,8 +1,10 @@
 # FutureBench: Benchmarking and Improving Temporal Generalization in AI-Generated Image Detection
 
-As Visual Foundation Models (VFMs) become more common in AI-generated image detection, benchmarks need to refresh their real photographs as well as their generated images. For FutureBench, we used the Flickr API to collect a source archive and selected 5,000 photographs by 935 photographers, all publicly uploaded after the release of the VFMs studied here. The photos are licensed under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/), and 98.7% have a long edge of 1,080–2,048 pixels. FutureBench has two challenging subsets: **FutureBench-Eval** for evaluation, with a Raw Version of PNG reconstructions and an Aligned Version with JPEG quantization tables and chroma subsampling matched to the paired real photos; and **FutureBench-Val**, a Raw PNG subset for detector development and training. The two subsets share real photos, and the runs reported here did not use FutureBench-Val for training. To assess temporal generalization, we look for consistent performance on test sets published before and after a detector's release: **a good detector stands the test of time.**
+As Visual Foundation Models (VFMs) become more common in AI-generated image detection, benchmarks need to refresh their real photographs as well as their generated images. For FutureBench, we used the Flickr API to collect a source archive and selected 5,000 photographs by 935 photographers, all publicly uploaded after the release of the VFMs studied here. The photos are licensed under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/), and 98.7% have a long edge of 1,080–2,048 pixels. 
 
-This repository publishes results, manifests, and timestamp evidence.
+FutureBench has two challenging subsets: **FutureBench-Eval** for evaluation, with a Raw Version of PNG reconstructions and an Aligned Version with JPEG quantization tables and chroma subsampling matched to the paired real photos; and **FutureBench-Val**, a Raw PNG subset for detector development and training. The two subsets share real photos, and the runs reported here did not use FutureBench-Val for training. To assess temporal generalization, we look for consistent performance on test sets published before and after a detector's release: **a good detector stands the test of time.**
+
+**Note:** Please do not train detectors specifically to fit the test set. We will replace 20% of FutureBench-Eval each month, prioritizing the oldest samples, to keep the benchmark challenging.
 
 ## FutureBench-Eval (Raw Version)
 
@@ -233,5 +235,3 @@ These are the primary publications for the tested method families. See [VFM weig
 
 <a name="ref-detector-mirror-nojpeg"></a>
 **[27] MIRROR.** *[MIRROR: Manifold Ideal Reference ReconstructOR for Generalizable AI-Generated Image Detection](https://arxiv.org/abs/2602.02222)*. [NeurIPS 2026 (accepted)](https://neurips.cc/virtual/2026/poster/149292).
-
-**Note:** Please do not train detectors specifically to fit the test set. We will replace 20% of FutureBench-Eval each month, prioritizing the oldest samples, to keep the benchmark challenging.
