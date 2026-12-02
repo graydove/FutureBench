@@ -2,7 +2,6 @@
 
 FutureBench benchmarks AI-generated image detection in two settings: a PNG versus matched JPEG evaluation across six VAE generators, and validation on FutureBench-Val (post-release Flickr photos) and an MSCOCO control set. This repository publishes results, manifests, and timestamp evidence, **not images or model weights**.
 
-&nbsp;
 ## FutureBench-Eval (Raw Version)
 
 The Raw version evaluates the PNG inputs: 30,000 VAE reconstructions (5,000 per generator) and 5,000 shared real Flickr photos. Each generator column reports balanced accuracy. Mean balanced accuracy gives equal weight to each generator. Thresholds were not tuned on the evaluation set. Detectors are ranked by mean PNG balanced accuracy, lowest first.
