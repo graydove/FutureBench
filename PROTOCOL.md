@@ -1,5 +1,11 @@
 # Experimental Protocol
 
+## FutureBench-Eval
+
+Each input format contains 30,000 VAE reconstructions: 5,000 per generator, paired with a shared set of 5,000 real Flickr photos. The same fake images are evaluated as PNG and as JPEG re-encodings matched to the paired real JPEGs' quantization tables and sampling factors. Encoding preserves image dimensions and does not copy EXIF or ICC metadata. Each detector uses the same checkpoint, preprocessing, numerical settings, and fixed fake-score threshold of 0.5 across both formats, with no evaluation-set calibration.
+
+The [Eval records](eval_results.csv) contain one row per detector, input format, and generator. TN and FP refer to real photos; FN and TP refer to reconstructions. Each generator group is class-balanced, so its balanced accuracy equals its ordinary accuracy. Mean balanced accuracy and mean AUROC average the six groups equally; the real images are shared across groups and are not six independent sets. The verifier checks the published aggregate records and README tables; it does not rerun model inference or recompute Eval AUROC from per-image scores.
+
 ## Dataset construction
 
 Each split consists of 5,000 photo/reconstruction pairs. In MSCOCO-SD14 the photos are the same photographs as the previous local MSCOCO validation split. For Flickr-SD14, Flickr CC BY 4.0 photos were eligible if the reported EXIF capture date and Flickr taken date agree at day granularity, the capture dates are 2026-08-20 or later, and the recorded upload is no earlier than the capture day. The source metadata date is not a claim about the first-ever appearance of a near-duplicate. The sampler used seed 42, covered all 935 eligible photographers, selected at most seven photographs per photographer, and spread the selection across camera systems and capture days.

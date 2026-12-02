@@ -8,6 +8,7 @@ import re
 import struct
 from datetime import datetime
 from pathlib import Path
+from statistics import mean
 
 ROOT = Path(__file__).resolve().parent
 FLICKR = "val_post_2026-08-19_sd14"
@@ -48,6 +49,101 @@ def rank_auc(rows):
         positives += p
         negatives += n
     return wins / (positives * negatives)
+
+
+def verify_eval(readme, references):
+    generators = ("FLUX.1", "FLUX.2", "KVAE-2D-3.0", "MiniMax-H3-Image", "Qwen-Image-2.1", "SD3.5-Large")
+    formats = ("png", "jpg")
+    anchors = {
+        "HybridDet": "ref-hybriddet",
+        "GenSign": "ref-detector-gensign",
+        "DoU": "ref-detector-dou",
+        "DDA": "ref-detector-dual-data-alignment",
+        "ForensicConcept (DINOv3)": "ref-detector-forensicconcept-dino",
+        "B-Free": "ref-detector-bfree",
+    }
+    extra = {
+        "gapl": ("GAPL", "ref-detector-gapl"),
+        "probe": ("PROBE (DINOv2)", "ref-detector-probe"),
+    }
+    sha256_pattern = r"[a-f0-9]{64}"
+    audited_runs = {}
+    for method, (detector, anchor) in extra.items():
+        evidence = path(f"runs/eval-detectors/{method}.json")
+        if not evidence.exists():
+            continue
+        run = json.loads(evidence.read_text())
+        assert run["detector"] == detector and run["variant"] == method
+        assert run["manifest_sha256"] == "8328df75dc2935fb314169bc0622e6d1ac6f391de0eb4647f6bcdd7446a7cab6"
+        assert run["num_workers"] >= 16 and run["threshold"] == 0.5
+        val_assets = load(f"runs/additional-detectors/{method}/{FLICKR}.json")["assets"]
+        for key, value in val_assets.items():
+            assert run["assets"][key]["sha256"] == value["sha256"], (method, key)
+        shards = run["shards"]
+        keys = {(shard["format"], shard["cuda_index"]) for shard in shards}
+        assert len(shards) == 4 and keys == set(itertools.product(formats, (2, 3))), method
+        for shard in shards:
+            assert shard["count"] == 17500 and shard["num_workers"] == run["num_workers"], method
+            assert re.fullmatch(sha256_pattern, shard["prediction_sha256"]), method
+            assert re.fullmatch(sha256_pattern, shard["receipt_sha256"]), method
+        if method == "probe":
+            assert all(shard["native_adapter_parity"] for shard in shards), method
+        anchors[detector] = anchor
+        audited_runs[detector] = run
+    metrics = {}
+    real_counts = {}
+    with path("eval_results.csv").open(newline="") as f:
+        for row in csv.DictReader(f):
+            detector, fmt, gen = (row[k] for k in ("detector", "format", "generator"))
+            key = (detector, fmt, gen)
+            assert key not in metrics, key
+            tn, fp, fn, tp = (int(row[k]) for k in ("tn", "fp", "fn", "tp"))
+            assert min(tn, fp, fn, tp) >= 0 and tn + fp == fn + tp == 5000, key
+            assert real_counts.setdefault((detector, fmt), tn) == tn, key
+            accuracy, auc = (float(row[k]) for k in ("balanced_accuracy", "auroc"))
+            assert math.isclose(accuracy, (tn + tp) / 10000, rel_tol=0, abs_tol=1e-12), key
+            assert 0 <= auc <= 1 and float(row["threshold"]) == 0.5, key
+            metrics[key] = (accuracy, auc)
+    assert set(metrics) == set(itertools.product(anchors, formats, generators))
+
+    def generator_scores(detector, fmt):
+        return [metrics[detector, fmt, gen] for gen in generators]
+
+    headings = [f"## FutureBench-Eval ({name} Version)\n" for name in ("Raw", "Aligned")]
+    assert all(readme.count(h) == 1 for h in headings)
+    assert readme.index(headings[0]) < readme.index(headings[1]) < readme.index("## FutureBench-Val\n")
+    for fmt, heading in zip(formats, headings, strict=True):
+        detector_order = sorted(anchors, key=lambda d: mean(acc for acc, _ in generator_scores(d, fmt)))
+        section = readme.split(heading, 1)[1].split("\n## ", 1)[0]
+        header, alignment, *rows = [
+            [cell.strip() for cell in line.split("|")[1:-1]]
+            for line in section.splitlines() if line.startswith("| ")
+        ]
+        assert header == ["Detector", "Venue", *generators, "Mean Balanced Acc", "Mean AUROC"]
+        assert len(alignment) == len(header) and len(rows) == len(detector_order)
+        for detector, row in zip(detector_order, rows, strict=True):
+            anchor = anchors[detector]
+            ref_name = re.escape(detector.split(" (", 1)[0])
+            reference = re.search(
+                rf'<a name="{anchor}"></a>\n\*\*\[(\d+)\] {ref_name}\.\*\* [^\n]+\*\. ([^.\n]+)\.\n',
+                references,
+            )
+            assert reference, anchor
+            expected_detector = rf"`{detector}`[\[{reference[1]}\]](#{anchor})"
+            accuracy, auc = zip(*generator_scores(detector, fmt), strict=True)
+            mean_acc, mean_auc = mean(accuracy), mean(auc)
+            if detector in audited_runs:
+                macro = audited_runs[detector]["macro"][fmt]
+                assert math.isclose(mean_acc, macro["balanced_accuracy"], rel_tol=0, abs_tol=1e-12)
+                assert math.isclose(mean_auc, macro["auroc"], rel_tol=0, abs_tol=1e-12)
+            assert row == [
+                expected_detector,
+                reference[2],
+                *(f"{score:.2%}" for score in accuracy),
+                f"{mean_acc:.2%}",
+                f"{mean_auc:.4f}",
+            ], (fmt, detector, row)
+    return len(metrics)
 
 
 def main():
@@ -146,56 +242,61 @@ def main():
     visible = re.sub(r"<!--.*?-->", "", readme, flags=re.DOTALL)
     assert "## Results at a glance" not in visible
     assert re.search(r"<!--\s*## Results at a glance\b.*?-->", readme, re.DOTALL)
-    section, frozen_section = visible.split("## FutureBench\n", 1)[1].split("### Frozen VFM baselines\n", 1)
-    frozen_section = frozen_section.split("### Possible MSCOCO validation overlap\n", 1)[0]
+    section = visible.split("## FutureBench-Val\n", 1)[1].split("### Possible MSCOCO validation overlap\n", 1)[0]
     refs = visible.split("## References\n", 1)[1]
+    eval_count = verify_eval(visible, refs)
     anchors = set(re.findall(r'<a name="(ref-[a-z0-9-]+)"></a>', refs))
     assert len(anchors) >= 11
     assert "Flickr Correct" not in section and "| Reference |" not in section
-    names = re.findall(r"^\| `([^`]+)`", section, re.MULTILINE)
-    assert len(names) == len(set(names)) == 14 and names[-1] == "HybridDet"
-    assert set(names) == set(dates_release)
-    ordered_dates = [dates_release[n]["date_utc"] for n in names[:-1]]
-    assert ordered_dates == sorted(ordered_dates)
-    referenced = set()
-    for model, release in dates_release.items():
-        method = "HybridDet" if model == "HybridDet" else "Linear"
-        rows = [r for r in section.splitlines() if r.startswith(f"| `{model}`")]
-        assert len(rows) == 1 and release["date_utc"] in rows[0]
-        assert " + Linear |" in rows[0] if model != "HybridDet" else " + Linear |" not in rows[0]
-        links = re.findall(r"\(#(ref-[a-z0-9-]+)\)", rows[0])
-        assert len(links) == 1 and links[0] in anchors
-        assert rows[0].split("|")[1].strip().startswith(f"`{model}`[\\[")
-        referenced.add(links[0])
-        for split in (COCO, FLICKR):
-            assert f"{found[model, method, split]['accuracy']:.2%}" in rows[0]
-    assert len(referenced) == 11 and referenced <= anchors
-
-    frozen_rows = [
+    rows = [
         [cell.strip() for cell in line.split("|")[1:-1]]
-        for line in frozen_section.splitlines()
+        for line in section.splitlines()
         if line.startswith("| `")
     ]
-    assert [row[0] for row in frozen_rows] == [f"`{model}`" for model in names[:-1]]
-    for model, row in zip(names[:-1], frozen_rows, strict=True):
-        method, = (m for m in ("prompt", "1nn") if (model, m, COCO) in found)
-        label = "Text zero-shot" if method == "prompt" else "Frozen 1-NN"
-        cells = [f"`{model}`", label]
-        for split in (COCO, FLICKR):
-            result = found[model, method, split]
-            link = f"runs/val-flickr-13/results/{model}__{split}.json"
-            cells.extend([
-                f"[{result['accuracy']:.2%}]({link})",
-                f"{result['real_recall']:.2%}",
-                f"{result['fake_recall']:.2%}",
-            ])
-        gap = (found[model, method, FLICKR]["correct"] - found[model, method, COCO]["correct"]) / 100
-        assert row == cells + [f"{gap:+.2f}"], row
+    names = re.findall(r"^\| `([^`]+)`", section, re.MULTILINE)
+    assert len(rows) == len(names) == 27 and names[-1] == "HybridDet"
+    backbones = names[:-1:2]
+    assert backbones == names[1:-1:2] and len(set(backbones)) == 13
+    assert set(backbones) == set(dates_release) - {"HybridDet"}
+    ordered_dates = [dates_release[n]["date_utc"] for n in backbones]
+    assert ordered_dates == sorted(ordered_dates)
+    referenced = set()
+    for i, (model, row) in enumerate(zip(names, rows, strict=True)):
+        detector, date, *scores = row
+        citation = re.fullmatch(
+            rf"`{re.escape(model)}`(\[\\\[\d+\\\]\]\(#(ref-[a-z0-9-]+)\))(.*)", detector
+        )
+        assert citation, detector
+        reference, anchor, suffix = citation.groups()
+        referenced.add(anchor)
+        release = dates_release[model]
+        assert date == f"[{release['date_utc']}]({release['source']})"
+        if model == "HybridDet":
+            method, label = "HybridDet", ""
+            links = [f"runs/hybriddet-val-{name}/metrics.json" for name in ("mscoco", "flickr")]
+        elif i % 2 == 0:
+            method, label = "Linear", " + Linear"
+            links = [f"runs/linear-val-{name}/results/{model}.json" for name in ("mscoco", "flickr")]
+        else:
+            method, = (m for m in ("prompt", "1nn") if (model, m, COCO) in found)
+            label = " + Text zero-shot" if method == "prompt" else " + Frozen 1-NN"
+            links = [f"runs/val-flickr-13/results/{model}__{split}.json" for split in (COCO, FLICKR)]
+            assert rows[i - 1][0] == f"`{model}`{reference} + Linear"
+        assert suffix == label, detector
+        coco, flickr = (found[model, method, split] for split in (COCO, FLICKR))
+        assert scores == [
+            f"[{coco['accuracy']:.2%}]({links[0]})",
+            f"[{flickr['accuracy']:.2%}]({links[1]})",
+            f"{flickr['real_recall']:.2%}",
+            f"{flickr['fake_recall']:.2%}",
+        ], row
+    assert len(referenced) == 11 and referenced <= anchors
 
     for p in (*ROOT.glob("*.md"), path("provenance/detector_release_dates.json")):
         assert not re.search(r"[\u3400-\u9fff]", p.read_text()), p
-    print("Verified: 14 dated detectors, 11 linked references, 54 results, 13 homepage frozen rows, "
-          "20,000 HybridDet scores, 5,000 Flickr timestamps.")
+    print(f"Verified: {eval_count} Eval records and both Eval tables, 27 FutureBench-Val rows, "
+          "54 Val results, 14 dated detectors, 11 linked Val references, "
+          "20,000 Val HybridDet scores, 5,000 Flickr timestamps.")
 
 
 if __name__ == "__main__":
