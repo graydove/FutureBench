@@ -18,6 +18,7 @@ Within each metric column, **bold** marks the highest value and <ins>underlining
 | `GenSign`[\[20\]](#ref-detector-gensign) | CVPR 2026 | <ins>92.41%</ins> | <ins>91.90%</ins> | <ins>93.17%</ins> | <ins>92.47%</ins> | 93.22% | <ins>93.21%</ins> | <ins>92.73%</ins> |
 | `HybridDet`[\[11\]](#ref-hybriddet) | ACM CIKM 2026 | **96.76%** | **95.07%** | **94.87%** | **96.94%** | **97.02%** | **97.28%** | **96.32%** |
 
+&nbsp;
 ## FutureBench-Eval (Aligned Version)
 
 The Aligned version re-encodes the same reconstructions as JPEGs to match the quantization tables and chroma subsampling of their paired real JPEGs. Detectors are ranked by mean aligned JPEG balanced accuracy, lowest first. See the [84 per-generator result records](eval_results.csv), [inference audit records](runs/eval-detectors/), and the [evaluation protocol](PROTOCOL.md#futurebench-eval).
@@ -36,6 +37,7 @@ Within each metric column, **bold** marks the highest value and <ins>underlining
 
 <a name="futurebench"></a>
 
+&nbsp;
 ## FutureBench-Val
 
 Each validation split uses the **Raw Version: 5,000 real photos and 5,000 same-size SD 1.4 VAE reconstructions,** all stored as `.png` files.
@@ -90,6 +92,7 @@ This pattern motivates checking for possible **MSCOCO validation data contaminat
 | Full HybridDet, released experts and fixed routing | **99.68%** | **97.29%** |
 -->
 
+&nbsp;
 ## Temporal Separation of FutureBench-Val
 
 | Evidence | Date (YYYY-MM-DD) | Basis |
@@ -113,6 +116,7 @@ The two validation splits use the same VAE and PNG protocol but differ in photo 
 - [All 54 FutureBench-Val result records](results.csv) · [Protocol and licensing](PROTOCOL.md) · Paired manifests: [FutureBench Val](val_post_2026-08-19_sd14/manifest.jsonl), [MSCOCO](val_mscoco_sd14/manifest.jsonl).
 - Run `python3 verify_release.py` to verify both Eval tables against the published records, plus the Val manifests, timeline, metrics, and both sets of Val HybridDet predictions, without downloading images or models.
 
+&nbsp;
 ## Additional Task-Trained Detectors
 
 These detectors use the same paired inputs and fixed thresholds as described in the [evaluation details](RESULTS_ADDITIONAL_DETECTORS.md). Rows are ordered by the month of the formal conference, from earliest to latest, then by method name within a venue. Variants of the same paper stay together. This is not the order of preprints, proceedings deposits, or weight uploads. Weight dates are shown separately from publication. The VFM rows in [FutureBench-Val](#futurebench-val) retain their weight-release ordering.
@@ -138,6 +142,7 @@ These detectors use the same paired inputs and fixed thresholds as described in 
 | `MIRROR (official JPEG QF=96)`[\[27\]](#ref-detector-mirror-nojpeg) | [NeurIPS 2026 (accepted)](https://neurips.cc/virtual/2026/poster/149292) · 2026-12 | [Download links archived 2026-02-03](https://web.archive.org/web/20260203050310/https://github.com/349793927/MIRROR) · [2026-04 (author announcement)](RESULTS_ADDITIONAL_DETECTORS.md#mirror-weight-release-evidence); upload day unverified | [90.06%](runs/additional-detectors/mirror/val_mscoco_sd14.json) | [56.79%](runs/additional-detectors/mirror/val_post_2026-08-19_sd14.json) | 96.36% | 17.22% | 0.6956 |
 | `MIRROR (no JPEG)`[\[27\]](#ref-detector-mirror-nojpeg) | [NeurIPS 2026 (accepted)](https://neurips.cc/virtual/2026/poster/149292) · 2026-12 | [Download links archived 2026-02-03](https://web.archive.org/web/20260203050310/https://github.com/349793927/MIRROR) · [2026-04 (author announcement)](RESULTS_ADDITIONAL_DETECTORS.md#mirror-weight-release-evidence); upload day unverified | [87.19%](runs/additional-detectors/mirror_nojpeg/val_mscoco_sd14.json) | [55.82%](runs/additional-detectors/mirror_nojpeg/val_post_2026-08-19_sd14.json) | 98.14% | 13.50% | 0.6859 |
 
+&nbsp;
 ## References
 
 These are the primary publications for the tested method families. See [VFM weight release evidence](VFM_RELEASE_DATES.md) and [additional-detector dates](RESULTS_ADDITIONAL_DETECTORS.md).
