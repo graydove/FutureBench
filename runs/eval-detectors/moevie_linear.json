@@ -1,0 +1,63 @@
+{
+  "detector": "MoEViE-H14-448 + Linear",
+  "variant": "moevie_linear",
+  "protocol": "native-bf16-repeat-v1",
+  "threshold": 0.5,
+  "num_workers": 16,
+  "batch_size": 128,
+  "precision": "BF16 backbone / FP32 head",
+  "tf32": false,
+  "auroc_score": "fp32-logit",
+  "assets": {
+    "checkpoint": {
+      "sha256": "77e1c61acafb9be4e36ce8eb89dd3554ace8895e30fd67f46d7c70e6f5dcf86d"
+    },
+    "backbone": {
+      "sha256": "43ed30ed9e53c981a5a67157e0b34a1449ed70912a143fec3f8ac28d0e1d328c"
+    },
+    "model_config": {
+      "sha256": "a53a7ac0f1b8070b261ecac0072c5fd94665d02a6547dca17d82bcf0fee7548c"
+    },
+    "training_contract": {
+      "sha256": "107841babdef0d6a866d4007af4d8605e4923590895c1bfabd6adc7c1f58a96e"
+    },
+    "backbone_adapter": {
+      "sha256": "245915ae3a4f10ce8f1e342afccd78dface4d35b77aad81c55d61dd649853391"
+    },
+    "linear_forward": {
+      "sha256": "e2a4874ba63567b434d061aed0b91af54b884188b171cfba4f26b92c3807b8d3"
+    },
+    "historical_loader": {
+      "sha256": "faf30a7df2ee4fc5c5a36fc4fda59df0005c3b0b107fb8464b43a70ce515a8f9"
+    }
+  },
+  "manifest_sha256_by_format": {
+    "png": "cb0403b58004578db1d2b00f17d016b5bffc3913d0bec3b95d46b95c482126ee",
+    "jpg": "cb0403b58004578db1d2b00f17d016b5bffc3913d0bec3b95d46b95c482126ee"
+  },
+  "macro": {
+    "png": {
+      "balanced_accuracy": 0.5557283333333333,
+      "auroc": 0.5923548966666666,
+      "real_recall": 0.32876,
+      "fake_recall": 0.7826966666666666
+    },
+    "jpg": {
+      "balanced_accuracy": 0.49279666666666666,
+      "auroc": 0.48593289566666664,
+      "real_recall": 0.32876,
+      "fake_recall": 0.6568333333333334
+    },
+    "delta_jpg_minus_png": {
+      "balanced_accuracy": -0.06293166666666661,
+      "auroc": -0.10642200099999999,
+      "real_recall": 0.0,
+      "fake_recall": -0.12586333333333322
+    }
+  },
+  "shards": [],
+  "passes": {
+    "png": 10,
+    "jpg": 10
+  }
+}

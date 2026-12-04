@@ -1,25 +1,25 @@
 {
   "detector": "dual_data_alignment",
   "split": "val_post_2026-08-19_sd14",
-  "dataset_manifest_sha256": "36b93fd4a4ba0358e6626c72460655ba1012847eccd1f2f45a877eedc31f2e3e",
+  "dataset_manifest_sha256": "46faff7a9f5defc7e5238bb55db721f6b95c44f81b6b79603e0745968b008a38",
   "count": 10000,
-  "correct": 9587,
-  "accuracy": 0.9587,
-  "real_recall": 0.93,
-  "fake_recall": 0.9874,
-  "auroc": 0.9957722400000001,
+  "correct": 9570,
+  "accuracy": 0.957,
+  "real_recall": 0.925,
+  "fake_recall": 0.989,
+  "auroc": 0.9957989399999999,
   "confusion_rows_true_cols_pred_real_fake": [
     [
-      4650,
-      350
+      4625,
+      375
     ],
     [
-      63,
-      4937
+      55,
+      4945
     ]
   ],
   "threshold": 0.5,
-  "prediction_sha256": "08cc40e3648a541469fa6f071b7ed99bf9e34e7a1ffd50e6d5f847c16faf5c4e",
+  "prediction_sha256": "26657569310c1229176a8b09a8c65438c89da93064296d532325f57e1fc4b0ae",
   "assets": {
     "checkpoint": {
       "filename": "DDA_ckpt.pth",

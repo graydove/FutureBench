@@ -1,16 +1,13 @@
 {
   "detector": "MIRROR (official JPEG QF=96)",
   "variant": "mirror",
-  "manifest_sha256": "8328df75dc2935fb314169bc0622e6d1ac6f391de0eb4647f6bcdd7446a7cab6",
   "threshold": 0.5,
   "num_workers": 16,
   "batch_size": 32,
   "precision": "FP32",
   "tf32": false,
-  "amp": false,
   "torch_version": "2.12.0+cu132",
   "torchvision_version": "0.27.0+cu132",
-  "source_revision": "18c56efa303d96f038a6aac4e11ba1a512a2cbde",
   "assets": {
     "checkpoint": {
       "filename": "checkpoint-h-cur.pth",
@@ -35,22 +32,22 @@
   },
   "macro": {
     "png": {
-      "balanced_accuracy": 0.50665,
-      "auroc": 0.5275629533333334,
-      "real_recall": 0.9636,
-      "fake_recall": 0.0497
+      "balanced_accuracy": 0.5050833333333333,
+      "auroc": 0.52427994,
+      "real_recall": 0.9588,
+      "fake_recall": 0.051366666666666665
     },
     "jpg": {
-      "balanced_accuracy": 0.5041833333333333,
-      "auroc": 0.5249890233333333,
-      "real_recall": 0.9814,
-      "fake_recall": 0.026966666666666667
+      "balanced_accuracy": 0.5037833333333334,
+      "auroc": 0.52339342,
+      "real_recall": 0.9826,
+      "fake_recall": 0.024966666666666665
     },
     "delta_jpg_minus_png": {
-      "balanced_accuracy": -0.002466666666666728,
-      "auroc": -0.0025739300000000576,
-      "real_recall": 0.017800000000000038,
-      "fake_recall": -0.022733333333333335
+      "balanced_accuracy": -0.0012999999999999678,
+      "auroc": -0.0008865200000000018,
+      "real_recall": 0.023800000000000043,
+      "fake_recall": -0.0264
     }
   },
   "shards": [
@@ -60,31 +57,39 @@
       "gpu_uuid": "d888db78-dc2e-731f-1a68-632c25c26b6b",
       "count": 35000,
       "num_workers": 16,
-      "prediction_sha256": "da319c50a67638b9ad909e4397e00ba1903aaa90c67197e5be7fa58b8b786e58",
-      "receipt_sha256": "21f8d225b574a4a41f939f0d30961d4b3acb3efc770763bb261679b913374c4d",
+      "prediction_sha256": "199e2de53c22760131b0db6b0024c8826aa7249bf9092edcc987d6202995ffda",
+      "receipt_sha256": "907c5b78a57b9aac3af1cdfd9780957ae5c9a21e363e5baf05beb2154e1a026f",
       "native_adapter_parity": true,
-      "checkpoint_tensors": 825,
       "parity_max_abs_difference": 0.0,
+      "checkpoint_tensors": 825,
       "memory_tensors": 6,
-      "qf96_count": 35000
+      "qf96_count": 35000,
+      "manifest_sha256": "ab03ab2fb4f0c478faf142b8e4318c6659915d94f73cc1c085549282cce88aa6"
     },
     {
       "format": "jpg",
-      "cuda_index": 3,
-      "gpu_uuid": "d888db78-dc2e-731f-1a68-632c25c26b6b",
+      "cuda_index": 0,
+      "gpu_uuid": "4180b75d-bf04-af4a-5b27-18de482b17a3",
       "count": 35000,
       "num_workers": 16,
-      "prediction_sha256": "a17a52d3ac802c24d727fcae94b2ee4c29f7d93fc1182ad4f9006847746b7ce9",
-      "receipt_sha256": "14253aff5ff1d21f6392dac6388159e5031951569a25720151de0b1b34f5e4a5",
+      "prediction_sha256": "00b4b653b36925fa5bcd01cf37da9b6275b45fe64d75ac85a69efac5e088e902",
+      "receipt_sha256": "00bf51e4cc767d52c2e314b9a4e73e35d96e284330f1522594ab43f59c31d639",
       "native_adapter_parity": true,
-      "checkpoint_tensors": 825,
       "parity_max_abs_difference": 0.0,
+      "checkpoint_tensors": 825,
       "memory_tensors": 6,
-      "qf96_count": 0
+      "qf96_count": 0,
+      "manifest_sha256": "cb0403b58004578db1d2b00f17d016b5bffc3913d0bec3b95d46b95c482126ee"
     }
   ],
   "preprocessing": "RGB; bicubic downsize to short side 512 only if larger; 224x224 center crop; in-memory Pillow JPEG QF=96 (optimize=True) for Raw .png paths, not Aligned .jpg; ToTensor; softmax fake-class probability.",
+  "amp": false,
+  "source_revision": "18c56efa303d96f038a6aac4e11ba1a512a2cbde",
   "png_jpeg_quality": 96,
   "pillow_version": "12.2.0",
-  "inference_source_sha256": "bf411adab36511ff420866caafe5df4b89c64a40fe871c8d62eec9d45e5a2efb"
+  "inference_source_sha256": "bf411adab36511ff420866caafe5df4b89c64a40fe871c8d62eec9d45e5a2efb",
+  "manifest_sha256_by_format": {
+    "png": "ab03ab2fb4f0c478faf142b8e4318c6659915d94f73cc1c085549282cce88aa6",
+    "jpg": "cb0403b58004578db1d2b00f17d016b5bffc3913d0bec3b95d46b95c482126ee"
+  }
 }

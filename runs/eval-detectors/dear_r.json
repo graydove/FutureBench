@@ -1,0 +1,75 @@
+{
+  "detector": "DEAR-r (center crop)",
+  "variant": "dear_r",
+  "threshold": 0.5,
+  "num_workers": 16,
+  "batch_size": 32,
+  "precision": "FP32",
+  "tf32": false,
+  "torch_version": "2.12.0+cu132",
+  "torchvision_version": "0.27.0+cu132",
+  "assets": {
+    "checkpoint": {
+      "filename": "model_best.pth",
+      "sha256": "430fde11debe1850ab24af43945b4d68f2bb3ee52a837d84cf525eb603ccde97"
+    }
+  },
+  "macro": {
+    "png": {
+      "balanced_accuracy": 0.6569833333333334,
+      "auroc": 0.7616722533333333,
+      "real_recall": 0.9542,
+      "fake_recall": 0.3597666666666667
+    },
+    "jpg": {
+      "balanced_accuracy": 0.5987333333333333,
+      "auroc": 0.7282458866666666,
+      "real_recall": 0.9542,
+      "fake_recall": 0.24326666666666666
+    },
+    "delta_jpg_minus_png": {
+      "balanced_accuracy": -0.058250000000000024,
+      "auroc": -0.03342636666666676,
+      "real_recall": 0.0,
+      "fake_recall": -0.11650000000000002
+    }
+  },
+  "shards": [
+    {
+      "format": "png",
+      "cuda_index": 0,
+      "gpu_uuid": "4180b75d-bf04-af4a-5b27-18de482b17a3",
+      "count": 35000,
+      "num_workers": 16,
+      "prediction_sha256": "730fe27870db9a1999f3c081c905dae48c241d82e7fea591bc1581b9f2885d10",
+      "receipt_sha256": "d578a56e33ac340b8767e95d37e1f1fe148cca332d0ae70afb9c63a4a6c32b98",
+      "manifest_sha256": "ab03ab2fb4f0c478faf142b8e4318c6659915d94f73cc1c085549282cce88aa6",
+      "strict_tensor_coverage": true,
+      "checkpoint_tensors": 321
+    },
+    {
+      "format": "jpg",
+      "cuda_index": 2,
+      "gpu_uuid": "9aa9e4ae-2394-19f3-cdfc-fbf41a1dd3d7",
+      "count": 35000,
+      "num_workers": 16,
+      "prediction_sha256": "a828736d02b83232070f6b072fb96c2ec8d8de6bd40d1825b739c97a9b745f49",
+      "receipt_sha256": "05c1fad3022a0650a02465f704b899c2aad07a30ffb7759dae15974644c228b3",
+      "manifest_sha256": "cb0403b58004578db1d2b00f17d016b5bffc3913d0bec3b95d46b95c482126ee",
+      "strict_tensor_coverage": true,
+      "checkpoint_tensors": 321
+    }
+  ],
+  "preprocessing": "original-resolution center crop 224x224; no resize",
+  "manifest_sha256_by_format": {
+    "png": "ab03ab2fb4f0c478faf142b8e4318c6659915d94f73cc1c085549282cce88aa6",
+    "jpg": "cb0403b58004578db1d2b00f17d016b5bffc3913d0bec3b95d46b95c482126ee"
+  },
+  "source_revision": "5e0dc665eee24b632c03be09a27a05319abc9e7f",
+  "score_transform": "sigmoid",
+  "exif_transpose": true,
+  "parameter_dtype": "float32",
+  "amp": false,
+  "test_calibration": false,
+  "jpeg_reencoded": false
+}

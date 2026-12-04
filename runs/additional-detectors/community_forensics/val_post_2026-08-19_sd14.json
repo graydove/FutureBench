@@ -1,25 +1,25 @@
 {
   "detector": "community_forensics",
   "split": "val_post_2026-08-19_sd14",
-  "dataset_manifest_sha256": "36b93fd4a4ba0358e6626c72460655ba1012847eccd1f2f45a877eedc31f2e3e",
+  "dataset_manifest_sha256": "46faff7a9f5defc7e5238bb55db721f6b95c44f81b6b79603e0745968b008a38",
   "count": 10000,
-  "correct": 6952,
-  "accuracy": 0.6952,
-  "real_recall": 0.9854,
-  "fake_recall": 0.405,
-  "auroc": 0.8606273600000001,
+  "correct": 6812,
+  "accuracy": 0.6812,
+  "real_recall": 0.984,
+  "fake_recall": 0.3784,
+  "auroc": 0.85360172,
   "confusion_rows_true_cols_pred_real_fake": [
     [
-      4927,
-      73
+      4920,
+      80
     ],
     [
-      2975,
-      2025
+      3108,
+      1892
     ]
   ],
   "threshold": 0.5,
-  "prediction_sha256": "7f71e36c39d9f7414a89d7eef665474c7aef0f08e67217ae63dae1f75d58ae2a",
+  "prediction_sha256": "850cfdc01e97fb9cc33781750ff8a97b6b5b02461e258e14a6ab17ff326df9dd",
   "assets": {
     "checkpoint": {
       "filename": "model.safetensors",

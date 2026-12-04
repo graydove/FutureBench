@@ -1,21 +1,21 @@
 {
   "model": "C-RADIOv4-H",
   "split": "val_post_2026-08-19_sd14",
-  "dataset_manifest_sha256": "36b93fd4a4ba0358e6626c72460655ba1012847eccd1f2f45a877eedc31f2e3e",
-  "correct": 5385,
-  "accuracy": 0.5385,
-  "real_recall": 0.38,
-  "fake_recall": 0.697,
+  "dataset_manifest_sha256": "46faff7a9f5defc7e5238bb55db721f6b95c44f81b6b79603e0745968b008a38",
+  "correct": 5387,
+  "accuracy": 0.5387,
+  "real_recall": 0.3806,
+  "fake_recall": 0.6968,
   "method": "Linear",
   "count": 10000,
   "confusion_rows_true_cols_pred_real_fake": [
     [
-      1900,
-      3100
+      1903,
+      3097
     ],
     [
-      1515,
-      3485
+      1516,
+      3484
     ]
   ],
   "batch_size": 128,

@@ -1,0 +1,63 @@
+{
+  "detector": "DoU",
+  "variant": "dou",
+  "threshold": 0.5,
+  "num_workers": 16,
+  "batch_size": 64,
+  "precision": "FP16 AMP",
+  "tf32": false,
+  "torch_version": "2.12.0+cu132",
+  "torchvision_version": "0.27.0+cu132",
+  "assets": {
+    "checkpoint": {
+      "filename": "dou_best.pth",
+      "sha256": "8c72da178616ed0405d027fd6375ff88e78cb66047667cf17000a5b5b6a6f6c1"
+    }
+  },
+  "macro": {
+    "png": {
+      "balanced_accuracy": 0.7242500000000001,
+      "auroc": 0.9448279500000001,
+      "real_recall": 0.9966,
+      "fake_recall": 0.4519
+    },
+    "jpg": {
+      "balanced_accuracy": 0.5011666666666666,
+      "auroc": 0.5511252666666666,
+      "real_recall": 0.9966,
+      "fake_recall": 0.005733333333333333
+    },
+    "delta_jpg_minus_png": {
+      "balanced_accuracy": -0.2230833333333334,
+      "auroc": -0.39370268333333347,
+      "real_recall": 0.0,
+      "fake_recall": -0.4461666666666667
+    }
+  },
+  "shards": [
+    {
+      "format": "png",
+      "cuda_index": 0,
+      "gpu_uuid": "4180b75d-bf04-af4a-5b27-18de482b17a3",
+      "count": 35000,
+      "num_workers": 16,
+      "prediction_sha256": "28970c3191310388e14c2047a9d6e1c6881fa2eee4937a3deb1655f4fe3d5eff",
+      "receipt_sha256": "eb3a51dcfc4a321d9b2afc5e5ae9e6c478d8b1e6c5b659e840fcfbdb92241025",
+      "manifest_sha256": "ab03ab2fb4f0c478faf142b8e4318c6659915d94f73cc1c085549282cce88aa6"
+    },
+    {
+      "format": "jpg",
+      "cuda_index": 0,
+      "gpu_uuid": "4180b75d-bf04-af4a-5b27-18de482b17a3",
+      "count": 35000,
+      "num_workers": 16,
+      "prediction_sha256": "369817125b5bbb1e57cc4d87c6f5ad9ab5b1cd12979b69f38020322b565a3e8b",
+      "receipt_sha256": "e0d2e2a3dcfadcab69b96114a93f22ce7aef099230c9cd2f384c51ea26eb96e9",
+      "manifest_sha256": "cb0403b58004578db1d2b00f17d016b5bffc3913d0bec3b95d46b95c482126ee"
+    }
+  ],
+  "manifest_sha256_by_format": {
+    "png": "ab03ab2fb4f0c478faf142b8e4318c6659915d94f73cc1c085549282cce88aa6",
+    "jpg": "cb0403b58004578db1d2b00f17d016b5bffc3913d0bec3b95d46b95c482126ee"
+  }
+}

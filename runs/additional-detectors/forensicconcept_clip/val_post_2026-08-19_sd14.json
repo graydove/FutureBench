@@ -1,25 +1,25 @@
 {
   "detector": "forensicconcept_clip",
   "split": "val_post_2026-08-19_sd14",
-  "dataset_manifest_sha256": "36b93fd4a4ba0358e6626c72460655ba1012847eccd1f2f45a877eedc31f2e3e",
+  "dataset_manifest_sha256": "46faff7a9f5defc7e5238bb55db721f6b95c44f81b6b79603e0745968b008a38",
   "count": 10000,
-  "correct": 6386,
-  "accuracy": 0.6386,
-  "real_recall": 0.7666,
-  "fake_recall": 0.5106,
-  "auroc": 0.6801430799999999,
+  "correct": 6369,
+  "accuracy": 0.6369,
+  "real_recall": 0.7578,
+  "fake_recall": 0.516,
+  "auroc": 0.67812106,
   "confusion_rows_true_cols_pred_real_fake": [
     [
-      3833,
-      1167
+      3789,
+      1211
     ],
     [
-      2447,
-      2553
+      2420,
+      2580
     ]
   ],
   "threshold": 0.5,
-  "prediction_sha256": "374dc870a6845d86ef513d71ed29b77207b00ae2e61987ca2d3380b55e00f115",
+  "prediction_sha256": "461125f4080aa34255a324dca9f9fd5ed15216eacb80a466bb3d39d08259c322",
   "assets": {
     "checkpoint": {
       "filename": "clip_vitl14_codebook_stage2.pth",

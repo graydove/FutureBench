@@ -1,21 +1,21 @@
 {
   "model": "lingbot-vision-vit-giant",
   "split": "val_post_2026-08-19_sd14",
-  "dataset_manifest_sha256": "36b93fd4a4ba0358e6626c72460655ba1012847eccd1f2f45a877eedc31f2e3e",
-  "correct": 5028,
-  "accuracy": 0.5028,
-  "real_recall": 0.5634,
-  "fake_recall": 0.4422,
+  "dataset_manifest_sha256": "46faff7a9f5defc7e5238bb55db721f6b95c44f81b6b79603e0745968b008a38",
+  "correct": 5034,
+  "accuracy": 0.5034,
+  "real_recall": 0.5612,
+  "fake_recall": 0.4456,
   "method": "1nn",
   "count": 10000,
   "confusion_rows_true_cols_pred_real_fake": [
     [
-      2817,
-      2183
+      2806,
+      2194
     ],
     [
-      2789,
-      2211
+      2772,
+      2228
     ]
   ],
   "batch_size": 128,

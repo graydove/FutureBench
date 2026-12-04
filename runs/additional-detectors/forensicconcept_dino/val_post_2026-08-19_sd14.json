@@ -1,25 +1,25 @@
 {
   "detector": "forensicconcept_dino",
   "split": "val_post_2026-08-19_sd14",
-  "dataset_manifest_sha256": "36b93fd4a4ba0358e6626c72460655ba1012847eccd1f2f45a877eedc31f2e3e",
+  "dataset_manifest_sha256": "46faff7a9f5defc7e5238bb55db721f6b95c44f81b6b79603e0745968b008a38",
   "count": 10000,
-  "correct": 5318,
-  "accuracy": 0.5318,
-  "real_recall": 0.9602,
-  "fake_recall": 0.1034,
-  "auroc": 0.60072668,
+  "correct": 5365,
+  "accuracy": 0.5365,
+  "real_recall": 0.9606,
+  "fake_recall": 0.1124,
+  "auroc": 0.59838668,
   "confusion_rows_true_cols_pred_real_fake": [
     [
-      4801,
-      199
+      4803,
+      197
     ],
     [
-      4483,
-      517
+      4438,
+      562
     ]
   ],
   "threshold": 0.5,
-  "prediction_sha256": "22b1e47230d6757b50be30ee4986f2c759f693321361b01bb469d12a7356ea39",
+  "prediction_sha256": "f87db469da9984e3ae19797bc594f5b3c5344b383f4505af2552f7a2b5818cb7",
   "assets": {
     "checkpoint": {
       "filename": "dinov3_vitl16_concept_stage2.pth",

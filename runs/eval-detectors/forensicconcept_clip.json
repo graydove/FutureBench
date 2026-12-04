@@ -1,7 +1,6 @@
 {
   "detector": "ForensicConcept (CLIP)",
   "variant": "forensicconcept_clip",
-  "manifest_sha256": "8328df75dc2935fb314169bc0622e6d1ac6f391de0eb4647f6bcdd7446a7cab6",
   "threshold": 0.5,
   "num_workers": 16,
   "batch_size": 32,
@@ -9,7 +8,6 @@
   "tf32": false,
   "torch_version": "2.12.0+cu132",
   "torchvision_version": "0.27.0+cu132",
-  "preprocessing": "Same preprocessing as the CLIP Val run: resize to 224x224, 224x224 center crop, ImageNet normalization; sigmoid of cb_only logits.",
   "assets": {
     "checkpoint": {
       "filename": "clip_vitl14_codebook_stage2.pth",
@@ -26,72 +24,55 @@
   },
   "macro": {
     "png": {
-      "balanced_accuracy": 0.5367833333333333,
-      "auroc": 0.55024471,
-      "real_recall": 0.7666,
-      "fake_recall": 0.30696666666666667
+      "balanced_accuracy": 0.5334833333333333,
+      "auroc": 0.5535320366666667,
+      "real_recall": 0.7546,
+      "fake_recall": 0.3123666666666667
     },
     "jpg": {
-      "balanced_accuracy": 0.4845,
-      "auroc": 0.46744184666666666,
-      "real_recall": 0.7666,
-      "fake_recall": 0.2024
+      "balanced_accuracy": 0.4831166666666667,
+      "auroc": 0.47316883,
+      "real_recall": 0.7546,
+      "fake_recall": 0.21163333333333334
     },
     "delta_jpg_minus_png": {
-      "balanced_accuracy": -0.05228333333333329,
-      "auroc": -0.08280286333333331,
+      "balanced_accuracy": -0.050366666666666615,
+      "auroc": -0.08036320666666674,
       "real_recall": 0.0,
-      "fake_recall": -0.10456666666666667
+      "fake_recall": -0.10073333333333334
     }
   },
   "shards": [
     {
       "format": "png",
-      "cuda_index": 2,
-      "gpu_uuid": "9aa9e4ae-2394-19f3-cdfc-fbf41a1dd3d7",
-      "count": 17500,
-      "num_workers": 16,
-      "prediction_sha256": "8ccc689d8cb60e306d43d75ea799438e2364f9f99324c5fdb058094f00bbba2d",
-      "receipt_sha256": "e27fe902587f0144be7396ad499b318d2008ddb55e08d6759df74a936013dc25",
-      "native_adapter_parity": true,
-      "parity_max_abs_difference": 0.0,
-      "strict_tensor_coverage": true
-    },
-    {
-      "format": "png",
       "cuda_index": 3,
       "gpu_uuid": "d888db78-dc2e-731f-1a68-632c25c26b6b",
-      "count": 17500,
+      "count": 35000,
       "num_workers": 16,
-      "prediction_sha256": "e2d6956e2d389fe6b60cdd697e557f3cf9c2032c96843bbfd81ed9af89340e69",
-      "receipt_sha256": "9fde8cf370a77155980d83fa492d040a63b779d63563c92ab4a6468034a56a4e",
+      "prediction_sha256": "36118e4bbe1891df2dc060b7746f0c88d5f0acb4de6408805c15105e7ca8640d",
+      "receipt_sha256": "276dc5f0f42ac40afa0561321b668ce9f422aef9397968788d69c1cfd59f022d",
       "native_adapter_parity": true,
       "parity_max_abs_difference": 0.0,
-      "strict_tensor_coverage": true
+      "strict_tensor_coverage": true,
+      "manifest_sha256": "ab03ab2fb4f0c478faf142b8e4318c6659915d94f73cc1c085549282cce88aa6"
     },
     {
       "format": "jpg",
-      "cuda_index": 2,
-      "gpu_uuid": "9aa9e4ae-2394-19f3-cdfc-fbf41a1dd3d7",
-      "count": 17500,
+      "cuda_index": 0,
+      "gpu_uuid": "4180b75d-bf04-af4a-5b27-18de482b17a3",
+      "count": 35000,
       "num_workers": 16,
-      "prediction_sha256": "43af732329d19340d7257022770c0385eee39f59d1e9846039161f69e6f32026",
-      "receipt_sha256": "28ba1192698cc900d931618724548cabee418ab42ad4d1c953d9b77231cd9698",
+      "prediction_sha256": "e658a95afd0f58654acf77dc9a441352bff777c8c63d7dc7dea78cd333fadc23",
+      "receipt_sha256": "879a75b2260b7bdcb03854bad835e25b10eb54791920eb5bb8674959116c4a75",
       "native_adapter_parity": true,
       "parity_max_abs_difference": 0.0,
-      "strict_tensor_coverage": true
-    },
-    {
-      "format": "jpg",
-      "cuda_index": 3,
-      "gpu_uuid": "d888db78-dc2e-731f-1a68-632c25c26b6b",
-      "count": 17500,
-      "num_workers": 16,
-      "prediction_sha256": "818c647401d6119abb535c68ecef3368f7ccf563d193074200994589d2e30bae",
-      "receipt_sha256": "8dc63286a853d275c444deb970169bbb6cef7592bac441760bd967c75459db5a",
-      "native_adapter_parity": true,
-      "parity_max_abs_difference": 0.0,
-      "strict_tensor_coverage": true
+      "strict_tensor_coverage": true,
+      "manifest_sha256": "cb0403b58004578db1d2b00f17d016b5bffc3913d0bec3b95d46b95c482126ee"
     }
-  ]
+  ],
+  "preprocessing": "Resize to 224x224 and 224x224 center crop; ImageNet normalization; sigmoid of cb_only logits.",
+  "manifest_sha256_by_format": {
+    "png": "ab03ab2fb4f0c478faf142b8e4318c6659915d94f73cc1c085549282cce88aa6",
+    "jpg": "cb0403b58004578db1d2b00f17d016b5bffc3913d0bec3b95d46b95c482126ee"
+  }
 }

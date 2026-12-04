@@ -1,0 +1,72 @@
+{
+  "detector": "ForensicConcept (DINOv3)",
+  "variant": "forensicconcept_dino",
+  "threshold": 0.5,
+  "num_workers": 16,
+  "batch_size": 64,
+  "precision": "FP32",
+  "tf32": false,
+  "torch_version": "2.12.0+cu132",
+  "torchvision_version": "0.27.0+cu132",
+  "assets": {
+    "checkpoint": {
+      "filename": "dinov3_vitl16_concept_stage2.pth",
+      "sha256": "99162dbf6a56610be5a8bb9fa27e62311f723d0a4f34e384b084e76085491aad"
+    },
+    "concept_matrix_path": {
+      "filename": "dinov3_concept_matrix.npy",
+      "sha256": "9e6ce224d223dab804648bb46a9cc405bfef4cfcb13dc9cc21ad7fd94935959c"
+    },
+    "dinov3_weights": {
+      "filename": "model.safetensors",
+      "sha256": "dcb2e45127cccbf1601e5f42fef165eea275c8e5213197e8dcf3f48822718179"
+    }
+  },
+  "macro": {
+    "png": {
+      "balanced_accuracy": 0.6654333333333333,
+      "auroc": 0.7229411566666667,
+      "real_recall": 0.6408,
+      "fake_recall": 0.6900666666666666
+    },
+    "jpg": {
+      "balanced_accuracy": 0.6260666666666667,
+      "auroc": 0.66935108,
+      "real_recall": 0.641,
+      "fake_recall": 0.6111333333333333
+    },
+    "delta_jpg_minus_png": {
+      "balanced_accuracy": -0.03936666666666666,
+      "auroc": -0.05359007666666671,
+      "real_recall": 0.00019999999999997797,
+      "fake_recall": -0.0789333333333333
+    }
+  },
+  "shards": [
+    {
+      "format": "png",
+      "cuda_index": 0,
+      "gpu_uuid": "4180b75d-bf04-af4a-5b27-18de482b17a3",
+      "count": 35000,
+      "num_workers": 16,
+      "prediction_sha256": "9cee99dbce3516ba10ac6427b7c0f42195c95b281d8c958cdf78a2d6a7eb7f17",
+      "receipt_sha256": "de2deeb6cf508824f045642b7464a192fa5e2b7437518dff34a4932f1a6ccc12",
+      "manifest_sha256": "ab03ab2fb4f0c478faf142b8e4318c6659915d94f73cc1c085549282cce88aa6"
+    },
+    {
+      "format": "jpg",
+      "cuda_index": 0,
+      "gpu_uuid": "4180b75d-bf04-af4a-5b27-18de482b17a3",
+      "count": 35000,
+      "num_workers": 16,
+      "prediction_sha256": "ec3e93ee97ea1108f039b22716152dce47a8e013d9d5bb341bc08fb453c4729b",
+      "receipt_sha256": "2441eb3c59d4e25b5c3e841b545aed430efa1e05053f8ca12c521860987cd72e",
+      "manifest_sha256": "cb0403b58004578db1d2b00f17d016b5bffc3913d0bec3b95d46b95c482126ee"
+    }
+  ],
+  "preprocessing": "original-resolution center crop 224x224; no resize",
+  "manifest_sha256_by_format": {
+    "png": "ab03ab2fb4f0c478faf142b8e4318c6659915d94f73cc1c085549282cce88aa6",
+    "jpg": "cb0403b58004578db1d2b00f17d016b5bffc3913d0bec3b95d46b95c482126ee"
+  }
+}

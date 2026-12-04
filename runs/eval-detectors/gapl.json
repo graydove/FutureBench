@@ -1,7 +1,6 @@
 {
   "detector": "GAPL",
   "variant": "gapl",
-  "manifest_sha256": "8328df75dc2935fb314169bc0622e6d1ac6f391de0eb4647f6bcdd7446a7cab6",
   "threshold": 0.5,
   "num_workers": 16,
   "batch_size": 64,
@@ -9,7 +8,6 @@
   "tf32": false,
   "torch_version": "2.12.0+cu132",
   "torchvision_version": "0.27.0+cu132",
-  "preprocessing": "Native-resolution 224x224 center crop; ImageNet normalization.",
   "assets": {
     "checkpoint": {
       "filename": "checkpoint.pt",
@@ -22,60 +20,49 @@
   },
   "macro": {
     "png": {
-      "balanced_accuracy": 0.7314333333333333,
-      "auroc": 0.8122119800000001,
-      "real_recall": 0.8088,
-      "fake_recall": 0.6540666666666667
+      "balanced_accuracy": 0.7355833333333333,
+      "auroc": 0.8186271300000001,
+      "real_recall": 0.814,
+      "fake_recall": 0.6571666666666667
     },
     "jpg": {
-      "balanced_accuracy": 0.6078333333333333,
-      "auroc": 0.67244027,
-      "real_recall": 0.8088,
-      "fake_recall": 0.40686666666666665
+      "balanced_accuracy": 0.6070833333333333,
+      "auroc": 0.6744072166666666,
+      "real_recall": 0.814,
+      "fake_recall": 0.40016666666666667
     },
     "delta_jpg_minus_png": {
-      "balanced_accuracy": -0.12359999999999993,
-      "auroc": -0.1397717100000001,
+      "balanced_accuracy": -0.12849999999999995,
+      "auroc": -0.1442199133333335,
       "real_recall": 0.0,
-      "fake_recall": -0.24720000000000003
+      "fake_recall": -0.257
     }
   },
   "shards": [
     {
       "format": "png",
-      "cuda_index": 2,
-      "gpu_uuid": "9aa9e4ae-2394-19f3-cdfc-fbf41a1dd3d7",
-      "count": 17500,
+      "cuda_index": 0,
+      "gpu_uuid": "4180b75d-bf04-af4a-5b27-18de482b17a3",
+      "count": 35000,
       "num_workers": 16,
-      "prediction_sha256": "e7b373e50506fd87e0f618e4e5e61981d6baaeeca27ec0eecc3869f04763875d",
-      "receipt_sha256": "64583fd2cd40f80e261081d703c70a0c074e69ec4be197e929311f63a059163e"
-    },
-    {
-      "format": "png",
-      "cuda_index": 3,
-      "gpu_uuid": "d888db78-dc2e-731f-1a68-632c25c26b6b",
-      "count": 17500,
-      "num_workers": 16,
-      "prediction_sha256": "0450a1f3b2c1a39dfd433ef87e9cd19e97124531b79511ad88622148a508f9e7",
-      "receipt_sha256": "0a0e2bd7ce25589bf716a6378baffef5a4b98a37a0a8b77bf1c6e7fa9db6135f"
+      "prediction_sha256": "2db40e7653198e9842bfec7d9cbd6f3773ba231a1c64335005b02af96a091ce1",
+      "receipt_sha256": "377ca2fe0e5c91691b08f721053f27a952b1dddba278b5a7c6353d999467da54",
+      "manifest_sha256": "ab03ab2fb4f0c478faf142b8e4318c6659915d94f73cc1c085549282cce88aa6"
     },
     {
       "format": "jpg",
       "cuda_index": 2,
       "gpu_uuid": "9aa9e4ae-2394-19f3-cdfc-fbf41a1dd3d7",
-      "count": 17500,
+      "count": 35000,
       "num_workers": 16,
-      "prediction_sha256": "117d7f3e96beeb932c7143c315d86ed7ca0123b15d3e323a3b910708fed2485b",
-      "receipt_sha256": "b7e9cdc2c9fa446b7c54dbc6fc30c146b1bdf0b8b796eda60ded289c51051171"
-    },
-    {
-      "format": "jpg",
-      "cuda_index": 3,
-      "gpu_uuid": "d888db78-dc2e-731f-1a68-632c25c26b6b",
-      "count": 17500,
-      "num_workers": 16,
-      "prediction_sha256": "66e2531643a58bab4e782e4aa6394ed4b64c725dcc58d9b49cf1d552111c7b38",
-      "receipt_sha256": "036d74090a8fb14d0f07d40042de83c4fdf13d6e81f91e10f7fb7ab456e02cc1"
+      "prediction_sha256": "31c2bc893bf734cdde780498ec3fd0fddaca01cf0e8bdc2898f8d0e56456975d",
+      "receipt_sha256": "926fd6d479f88912e632a5cf4dc301f7ff855e563d367cde4caa16e9d740339c",
+      "manifest_sha256": "cb0403b58004578db1d2b00f17d016b5bffc3913d0bec3b95d46b95c482126ee"
     }
-  ]
+  ],
+  "preprocessing": "Native-resolution 224x224 center crop; ImageNet normalization.",
+  "manifest_sha256_by_format": {
+    "png": "ab03ab2fb4f0c478faf142b8e4318c6659915d94f73cc1c085549282cce88aa6",
+    "jpg": "cb0403b58004578db1d2b00f17d016b5bffc3913d0bec3b95d46b95c482126ee"
+  }
 }

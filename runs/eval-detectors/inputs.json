@@ -1,0 +1,75 @@
+{
+  "real_count": 5000,
+  "fake_count": 30000,
+  "manifest_sha256_by_format": {
+    "png": "ab03ab2fb4f0c478faf142b8e4318c6659915d94f73cc1c085549282cce88aa6",
+    "jpg": "cb0403b58004578db1d2b00f17d016b5bffc3913d0bec3b95d46b95c482126ee"
+  },
+  "encode_receipt_sha256": "7e53a5ced503b6b64583858c10bb7f43b20d9fa99f2ecf63a0f77a805bb1be50",
+  "status": {
+    "dda": {
+      "png": "passed",
+      "jpg": "passed"
+    },
+    "bfree": {
+      "png": "passed",
+      "jpg": "passed"
+    },
+    "dou": {
+      "png": "passed",
+      "jpg": "passed"
+    },
+    "forensicconcept_dinov3": {
+      "png": "passed",
+      "jpg": "passed"
+    },
+    "gensign": {
+      "png": "passed",
+      "jpg": "passed"
+    },
+    "hybriddet": {
+      "png": "passed",
+      "jpg": "passed"
+    },
+    "gapl": {
+      "png": "passed",
+      "jpg": "passed"
+    },
+    "probe": {
+      "png": "passed",
+      "jpg": "passed"
+    },
+    "forensicconcept_clip": {
+      "png": "passed",
+      "jpg": "passed"
+    },
+    "pgc": {
+      "png": "passed",
+      "jpg": "passed"
+    },
+    "bcnet": {
+      "png": "passed",
+      "jpg": "passed"
+    },
+    "mirror": {
+      "png": "passed",
+      "jpg": "passed"
+    },
+    "moevie_linear": {
+      "png": "passed",
+      "jpg": "passed"
+    },
+    "cptformer": {
+      "png": "passed",
+      "jpg": "passed"
+    },
+    "dear_c": {
+      "png": "passed",
+      "jpg": "passed"
+    },
+    "dear_r": {
+      "png": "passed",
+      "jpg": "passed"
+    }
+  }
+}

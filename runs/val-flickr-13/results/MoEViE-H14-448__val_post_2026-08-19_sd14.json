@@ -1,21 +1,21 @@
 {
   "model": "MoEViE-H14-448",
   "split": "val_post_2026-08-19_sd14",
-  "dataset_manifest_sha256": "36b93fd4a4ba0358e6626c72460655ba1012847eccd1f2f45a877eedc31f2e3e",
-  "correct": 6097,
-  "accuracy": 0.6097,
-  "real_recall": 0.802,
-  "fake_recall": 0.4174,
+  "dataset_manifest_sha256": "46faff7a9f5defc7e5238bb55db721f6b95c44f81b6b79603e0745968b008a38",
+  "correct": 6052,
+  "accuracy": 0.6052,
+  "real_recall": 0.8284,
+  "fake_recall": 0.382,
   "method": "prompt",
   "count": 10000,
   "confusion_rows_true_cols_pred_real_fake": [
     [
-      4010,
-      990
+      4142,
+      858
     ],
     [
-      2913,
-      2087
+      3090,
+      1910
     ]
   ],
   "prompts_real_fake": [

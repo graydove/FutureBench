@@ -1,0 +1,75 @@
+{
+  "detector": "DEAR-c (center crop)",
+  "variant": "dear_c",
+  "threshold": 0.5,
+  "num_workers": 16,
+  "batch_size": 32,
+  "precision": "FP32",
+  "tf32": false,
+  "torch_version": "2.12.0+cu132",
+  "torchvision_version": "0.27.0+cu132",
+  "assets": {
+    "checkpoint": {
+      "filename": "model_best.pth",
+      "sha256": "c8fa321d0cac86d36def6508f787f65bf22420d4648722956ad00375a347c7bc"
+    }
+  },
+  "macro": {
+    "png": {
+      "balanced_accuracy": 0.8390666666666666,
+      "auroc": 0.9101814866666667,
+      "real_recall": 0.9478,
+      "fake_recall": 0.7303333333333333
+    },
+    "jpg": {
+      "balanced_accuracy": 0.70195,
+      "auroc": 0.8268357133333333,
+      "real_recall": 0.9478,
+      "fake_recall": 0.4561
+    },
+    "delta_jpg_minus_png": {
+      "balanced_accuracy": -0.13711666666666666,
+      "auroc": -0.08334577333333337,
+      "real_recall": 0.0,
+      "fake_recall": -0.2742333333333333
+    }
+  },
+  "shards": [
+    {
+      "format": "png",
+      "cuda_index": 3,
+      "gpu_uuid": "d888db78-dc2e-731f-1a68-632c25c26b6b",
+      "count": 35000,
+      "num_workers": 16,
+      "prediction_sha256": "c59c7ef76251a926a8c5fee0d20f3a4130b650d0ff56fa51cc1b3219b4b8f2e4",
+      "receipt_sha256": "daec8c99094caad30050a28149df72d4eda77f5d37fd7ec1cab4b32376239312",
+      "manifest_sha256": "ab03ab2fb4f0c478faf142b8e4318c6659915d94f73cc1c085549282cce88aa6",
+      "strict_tensor_coverage": true,
+      "checkpoint_tensors": 321
+    },
+    {
+      "format": "jpg",
+      "cuda_index": 3,
+      "gpu_uuid": "d888db78-dc2e-731f-1a68-632c25c26b6b",
+      "count": 35000,
+      "num_workers": 16,
+      "prediction_sha256": "97182fb0e3f065310eba5a66709bd76e61db0376001dedfc6788a63921f4ed9c",
+      "receipt_sha256": "71177b41ef4aab816572cd39d5650689856c20bf423ce17f997e22da4750c5f1",
+      "manifest_sha256": "cb0403b58004578db1d2b00f17d016b5bffc3913d0bec3b95d46b95c482126ee",
+      "strict_tensor_coverage": true,
+      "checkpoint_tensors": 321
+    }
+  ],
+  "preprocessing": "original-resolution center crop 224x224; no resize",
+  "manifest_sha256_by_format": {
+    "png": "ab03ab2fb4f0c478faf142b8e4318c6659915d94f73cc1c085549282cce88aa6",
+    "jpg": "cb0403b58004578db1d2b00f17d016b5bffc3913d0bec3b95d46b95c482126ee"
+  },
+  "source_revision": "5e0dc665eee24b632c03be09a27a05319abc9e7f",
+  "score_transform": "sigmoid",
+  "exif_transpose": true,
+  "parameter_dtype": "float32",
+  "amp": false,
+  "test_calibration": false,
+  "jpeg_reencoded": false
+}

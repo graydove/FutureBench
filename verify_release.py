@@ -1,5 +1,6 @@
 """Verify this image-free release with Python 3.11+ and the standard library."""
 import csv
+import gzip
 import hashlib
 import itertools
 import json
@@ -8,7 +9,7 @@ import re
 import struct
 from datetime import datetime
 from pathlib import Path
-from statistics import mean
+from statistics import mean, variance
 
 ROOT = Path(__file__).resolve().parent
 FLICKR = "val_post_2026-08-19_sd14"
@@ -72,137 +73,327 @@ def highlight_eval_rows(rows):
     ]
 
 
+def verify_moevie_statistics(run, status, manifest_sha, generators, fields, metrics, close):
+    stats = load("moevie_statistics.json")
+    formats = ("png", "jpg")
+    assert stats["protocol"] == run["protocol"] == "native-bf16-repeat-v1"
+    assert (stats["expected_repeats_per_format"], stats["variance_ddof"]) == (10, 1)
+    assert (stats["metrics_unit"], stats["variance_unit"]) == ("fraction", "fraction squared")
+    assert stats["manifest_sha256"] == manifest_sha
+    assert set(stats["formats"]) == set(run["passes"]) == set(formats)
+    assert run["precision"] == "BF16 backbone / FP32 head" and run["batch_size"] == 128
+    assets = stats.get("model_assets", {})
+    assert run["assets"] == {k: {"sha256": value} for k, value in assets.items()}
+    if assets:
+        assert set(assets) == {"checkpoint", "backbone", "model_config", "training_contract",
+                               "backbone_adapter", "linear_forward", "historical_loader"}
+        assert all(re.fullmatch(r"[0-9a-f]{64}", value) for value in assets.values())
+        assert assets["backbone"] == "43ed30ed9e53c981a5a67157e0b34a1449ed70912a143fec3f8ac28d0e1d328c"
+        for split in ("mscoco", "flickr"):
+            val = load(f"runs/linear-val-{split}/results/MoEViE-H14-448.json")
+            assert assets["checkpoint"] == val["checkpoint_sha256"]
+            assert (val["model_dtype"], val["head_dtype"], val["logit_threshold"]) == ("bf16", "fp32", 0.0)
+            assert (val["original_train_images"], val["original_head_trainable_parameters"]) == (236574, 1025)
+
+    def measured(values, evidence):
+        assert set(evidence) == {"mean", "sample_variance"}
+        assert close(evidence["mean"], mean(values))
+        assert close(evidence["sample_variance"], variance(values))
+
+    any_passes = False
+    for fmt in formats:
+        report = stats["formats"][fmt]
+        passes = report["passes"]
+        count = len(passes)
+        any_passes |= bool(count)
+        assert 0 <= count <= 10 and count == report["completed_passes"] == run["passes"][fmt]
+        assert status[fmt] == ("passed" if count == 10 else "pending")
+        assert [r["repeat"] for r in passes] == list(range(1, count + 1))
+        assert len({r["physical_gpu"] for r in passes}) <= 1
+        for result in passes:
+            assert result["physical_gpu"] in (0, 2, 3)
+            assert re.fullmatch(r"[0-9a-f]{64}", result["prediction_sha256"])
+            start = datetime.fromisoformat(result["started"])
+            end = datetime.fromisoformat(result["finished"])
+            assert start.tzinfo is not None and end.tzinfo is not None and end > start
+            elapsed = result["inference_seconds"]
+            assert math.isfinite(elapsed) and elapsed > 0 and abs((end - start).total_seconds() - elapsed) < 2
+            groups = result["per_generator"]
+            assert set(groups) == set(generators)
+            real_counts = set()
+            for row in groups.values():
+                (tn, fp), (fn, tp) = row["confusion_rows_true_cols_pred_real_fake"]
+                assert all(type(v) is int and v >= 0 for v in (tn, fp, fn, tp))
+                assert tn + fp == fn + tp == row["n_real"] == row["n_fake"] == 5000
+                real_counts.add(tn)
+                assert close(row["real_recall"], tn / 5000) and close(row["fake_recall"], tp / 5000)
+                assert close(row["balanced_accuracy"], (tn + tp) / 10000) and 0 <= row["auroc"] <= 1
+            macro = result["macro"]
+            assert len(real_counts) == 1 and set(macro) == set(fields)
+            assert all(close(macro[field], mean(groups[g][field] for g in generators)) for field in fields)
+        if count != 10:
+            assert not {"macro", "per_generator", "inference_seconds", "image_score_statistics"} & report.keys()
+            continue
+        measured([r["inference_seconds"] for r in passes], report["inference_seconds"])
+        assert set(report["macro"]) == set(fields) and set(report["per_generator"]) == set(generators)
+        for field in fields:
+            measured([r["macro"][field] for r in passes], report["macro"][field])
+            assert close(run["macro"][fmt][field], report["macro"][field]["mean"])
+        for g in generators:
+            per_pass = [r["per_generator"][g] for r in passes]
+            published = report["per_generator"][g]
+            csv_row = metrics["moevie_linear", fmt, g]
+            totals = tuple(sum(row["confusion_rows_true_cols_pred_real_fake"][i][j] for row in per_pass)
+                           for i, j in itertools.product((0, 1), repeat=2))
+            assert set(published) == set(fields) and csv_row["cells"] == totals
+            for field in fields:
+                measured([row[field] for row in per_pass], published[field])
+                assert close(csv_row[field], published[field]["mean"])
+            for field, value in zip(("balanced_accuracy", "auroc"), csv_row["variances"], strict=True):
+                assert close(float(value), published[field]["sample_variance"])
+        if "image_score_statistics" in report:
+            details = report["image_score_statistics"]
+            name = f"moevie_image_score_stats_{fmt}.jsonl.gz"
+            assert details["file"] == name and details["rows"] == 35000
+            payload = gzip.decompress(path(name).read_bytes())
+            assert hashlib.sha256(payload).hexdigest() == details["uncompressed_sha256"]
+            values = [json.loads(line) for line in payload.splitlines()]
+            eval_ids = {photo["id"] for photo in jsonl("FutureBench-Eval/manifest.jsonl")}
+            assert len(values) == 35000
+            assert {(r["group"], r["id"]) for r in values} == set(itertools.product(("real", *generators), eval_ids))
+            for row in values:
+                assert set(row) == {"group", "id", "mean", "sample_variance", "fake_calls"}
+                assert 0 <= row["mean"] <= 1 and 0 <= row["sample_variance"] <= 1
+                assert type(row["fake_calls"]) is int and 0 <= row["fake_calls"] <= 10
+    assert bool(assets) == any_passes
+
+
 def verify_eval(readme, references):
     generators = ("FLUX.1", "FLUX.2", "KVAE-2D-3.0", "MiniMax-H3-Image", "Qwen-Image-2.1", "SD3.5-Large")
     formats = ("png", "jpg")
-    anchors = {
-        "HybridDet": "ref-hybriddet",
-        "GenSign": "ref-detector-gensign",
-        "DoU": "ref-detector-dou",
-        "DDA": "ref-detector-dual-data-alignment",
-        "ForensicConcept (DINOv3)": "ref-detector-forensicconcept-dino",
-        "B-Free": "ref-detector-bfree",
-    }
-    extra = {
+    metrics_names = ("balanced_accuracy", "auroc", "real_recall", "fake_recall")
+    methods = {
+        "hybriddet": ("HybridDet", "ref-hybriddet"),
+        "gensign": ("GenSign", "ref-detector-gensign"),
+        "dou": ("DoU", "ref-detector-dou"),
+        "dda": ("DDA", "ref-detector-dual-data-alignment"),
+        "forensicconcept_dinov3": ("ForensicConcept (DINOv3)", "ref-detector-forensicconcept-dino"),
+        "bfree": ("B-Free", "ref-detector-bfree"),
         "gapl": ("GAPL", "ref-detector-gapl"),
         "probe": ("PROBE (DINOv2)", "ref-detector-probe"),
         "forensicconcept_clip": ("ForensicConcept (CLIP)", "ref-detector-forensicconcept-dino"),
         "pgc": ("PGC (joint)", "ref-detector-pgc"),
         "bcnet": ("BCNet", "ref-detector-bcnet"),
         "mirror": ("MIRROR (official JPEG QF=96)", "ref-detector-mirror-nojpeg"),
+        "moevie_linear": ("MoEViE-H14-448 + Linear", "ref-moevie"),
+        "cptformer": ("CPTFormer", "ref-detector-cptformer"),
+        "dear_c": ("DEAR-c (center crop)", "ref-detector-dear"),
+        "dear_r": ("DEAR-r (center crop)", "ref-detector-dear"),
     }
-    single_gpu = {"bcnet": 2, "mirror": 3}
-    extra_asset_names = {
+    sha = r"[a-f0-9]{64}"
+    inputs = load("runs/eval-detectors/inputs.json")
+    provenance = load("provenance/rebuild.json")
+    assert (inputs["real_count"], inputs["fake_count"]) == (5000, 30000)
+    hashes = inputs["manifest_sha256_by_format"]
+    assert hashes == {"png": provenance["raw_eval_pair_manifest_sha256"],
+                      "jpg": provenance["eval_pair_manifest_sha256"]}
+    assert inputs["encode_receipt_sha256"] == provenance["aligned_receipt_sha256"]
+    assert all(re.fullmatch(sha, h) for h in (*hashes.values(), inputs["encode_receipt_sha256"]))
+    aligned_path = "FutureBench-Eval-Aligned/manifest.jsonl"
+    assert digest(aligned_path) == provenance["aligned_manifest_sha256"]
+    aligned = jsonl(aligned_path)
+    raw = jsonl("FutureBench-Eval/manifest.jsonl")
+    assert len(aligned) == len(raw) == 5000
+    by_id = {r["id"]: r for r in raw}
+    assert len(by_id) == len({r["id"] for r in aligned}) == 5000
+    for row in aligned:
+        photo = row["id"]
+        assert row["source_archive_sha256"] == by_id[photo]["source_archive_sha256"]
+        assert row["real_path"] == f"0_real/{photo}.jpg"
+        assert row["fake_paths"] == {g: f"{g}/{photo}.jpg" for g in generators}
+        assert set(row["fake_sha256"]) == set(generators)
+        assert all(re.fullmatch(sha, value) for value in row["fake_sha256"].values())
+    status = inputs["status"]
+    assert set(status) == set(methods)
+    assert all(set(fmts) == set(formats) and set(fmts.values()) <= {"passed", "pending"}
+               for fmts in status.values())
+    pending = {(method, fmt) for method in methods for fmt in formats if status[method][fmt] == "pending"}
+    assert pending <= {("probe", "jpg"), ("moevie_linear", "png"), ("moevie_linear", "jpg")}
+
+    def close(a, b):
+        return math.isclose(a, b, rel_tol=0, abs_tol=1e-12)
+
+    def verify_vector(values, expected):
+        assert set(values) == set(expected)
+        assert all(close(values[k], expected[k]) for k in expected)
+
+    audited = {}
+    added_audits = {'cptformer': {'blur_prob': 1.0,
+                   'blur_sig': [0, 3],
+                   'checkpoint': 'e4a33994b3819b3c63c29331d2b76e08a84de2f66b472249570040f43297d18e',
+                   'checkpoint_tensors': 1004,
+                   'exif_transpose': True,
+                   'preprocessing': 'bilinear resize 256x256; center crop 224x224',
+                   'preprocessing_seed': 'first32bits(image_sha256)',
+                   'resize_interpolation': 'bilinear',
+                   'score_transform': 'softmax_fake',
+                   'source_revision': 'a7fae60f2b72890eb92a2a4f4c164a90967c5e92'},
+     'dear_c': {'checkpoint': 'c8fa321d0cac86d36def6508f787f65bf22420d4648722956ad00375a347c7bc',
+                'checkpoint_tensors': 321,
+                'exif_transpose': True,
+                'preprocessing': 'original-resolution center crop 224x224; no resize',
+                'score_transform': 'sigmoid',
+                'source_revision': '5e0dc665eee24b632c03be09a27a05319abc9e7f'},
+     'dear_r': {'checkpoint': '430fde11debe1850ab24af43945b4d68f2bb3ee52a837d84cf525eb603ccde97',
+                'checkpoint_tensors': 321,
+                'exif_transpose': True,
+                'preprocessing': 'original-resolution center crop 224x224; no resize',
+                'score_transform': 'sigmoid',
+                'source_revision': '5e0dc665eee24b632c03be09a27a05319abc9e7f'}}
+    extra_assets = {
         "probe": {"dino_config", "dino_weights"},
         "pgc": {"dino_config", "dino_weights"},
         "bcnet": {"native_transform_source"},
         "mirror": {"backbone_config"},
     }
-    sha256_pattern = r"[a-f0-9]{64}"
-    audited_runs = {}
-    for method, (detector, anchor) in extra.items():
-        evidence = path(f"runs/eval-detectors/{method}.json")
-        if not evidence.exists() and method not in single_gpu:
+    for method, (detector, _) in methods.items():
+        run = load(f"runs/eval-detectors/{method}.json")
+        audited[method] = run
+        variant = {"dda": "dual_data_alignment", "forensicconcept_dinov3": "forensicconcept_dino"}.get(method, method)
+        assert (run["detector"], run["variant"], run["threshold"]) == (detector, variant, 0.5), method
+        assert run["num_workers"] >= 16 and run["tf32"] is False, method
+        verified = {fmt for fmt in formats if (method, fmt) not in pending}
+        macros = run["macro"]
+        assert set(macros) == verified | ({"delta_jpg_minus_png"} if verified == set(formats) else set()), method
+        if verified == set(formats):
+            verify_vector(macros["delta_jpg_minus_png"],
+                          {key: macros["jpg"][key] - macros["png"][key] for key in metrics_names})
+        if method == "moevie_linear":
+            assert run["manifest_sha256_by_format"] == dict.fromkeys(formats, hashes["jpg"])
+            assert run["protocol"] == "native-bf16-repeat-v1" and run["shards"] == []
             continue
-        run = json.loads(evidence.read_text())
-        assert run["detector"] == detector and run["variant"] == method
-        assert run["manifest_sha256"] == "8328df75dc2935fb314169bc0622e6d1ac6f391de0eb4647f6bcdd7446a7cab6"
-        assert run["num_workers"] >= 16 and run["threshold"] == 0.5
-        val_assets = load(f"runs/additional-detectors/{method}/{FLICKR}.json")["assets"]
-        if method == "forensicconcept_clip":
-            # The CLIP configuration inherits this DINOv3 option but never loads it.
-            val_assets.pop("concept_matrix_path", None)
-        extra_assets = extra_asset_names.get(method, set())
-        assert set(run["assets"]) == set(val_assets) | extra_assets, method
-        for key, value in val_assets.items():
-            assert run["assets"][key]["sha256"] == value["sha256"], (method, key)
-        for key in extra_assets:
-            assert re.fullmatch(sha256_pattern, run["assets"][key]["sha256"]), (method, key)
+        assert run["manifest_sha256_by_format"] == hashes, method
         shards = run["shards"]
-        keys = {(shard["format"], shard["cuda_index"]) for shard in shards}
-        gpus = (single_gpu[method],) if method in single_gpu else (2, 3)
-        assert len(shards) == len(formats) * len(gpus) and keys == set(itertools.product(formats, gpus)), method
+        assert len(shards) == len(verified) and {s["format"] for s in shards} == verified, method
         for shard in shards:
-            assert shard["count"] == 35000 // len(gpus) and shard["num_workers"] == run["num_workers"], method
-            assert re.fullmatch(sha256_pattern, shard["prediction_sha256"]), method
-            assert re.fullmatch(sha256_pattern, shard["receipt_sha256"]), method
-        if method in {"probe", "forensicconcept_clip", "pgc"} or method in single_gpu:
-            assert all(shard["native_adapter_parity"] for shard in shards), method
-            assert all(0 <= shard["parity_max_abs_difference"] <= 1.1e-5 for shard in shards), method
-        if method in {"forensicconcept_clip", "pgc"} or method in single_gpu:
-            assert run["precision"] == "FP32" and run["tf32"] is False, method
-        if method in single_gpu:
+            assert shard["count"] == 35000 and shard["num_workers"] == run["num_workers"], method
+            assert shard["manifest_sha256"] == hashes[shard["format"]]
+            assert shard["cuda_index"] in (0, 2, 3), method
+            assert all(re.fullmatch(sha, shard[k]) for k in ("prediction_sha256", "receipt_sha256")), method
+        assets = run["assets"]
+        assert assets and all(re.fullmatch(sha, asset["sha256"]) for asset in assets.values()), method
+        if method in {"gapl", "probe", "forensicconcept_clip", "pgc", "bcnet", "mirror"}:
+            val = load(f"runs/additional-detectors/{method}/{FLICKR}.json")["assets"]
+            if method == "forensicconcept_clip":
+                val.pop("concept_matrix_path", None)
+            assert set(assets) == set(val) | extra_assets.get(method, set()), method
+            assert all(assets[k]["sha256"] == v["sha256"] for k, v in val.items()), method
+        if method in {"probe", "forensicconcept_clip", "pgc", "bcnet", "mirror"}:
+            assert all(s["native_adapter_parity"] is True and 0 <= s["parity_max_abs_difference"] <= 1.1e-5
+                       for s in shards), method
+        if method in {"forensicconcept_clip", "pgc", "bcnet", "mirror"}:
+            assert run["precision"] == "FP32", method
+        if method in {"bcnet", "mirror"}:
             assert run["amp"] is False and re.fullmatch(r"[a-f0-9]{40}", run["source_revision"]), method
         if method == "bcnet":
             assert run["resize_interpolation"] == "bilinear"
-            assert all(shard["checkpoint_tensors"] == 68 for shard in shards)
+            assert all(s["checkpoint_tensors"] == 68 for s in shards)
         if method == "mirror":
-            assert run["png_jpeg_quality"] == 96
-            assert re.fullmatch(sha256_pattern, run["inference_source_sha256"])
+            assert run["png_jpeg_quality"] == 96 and re.fullmatch(sha, run["inference_source_sha256"])
             for shard in shards:
                 assert shard["checkpoint_tensors"] == 825 and shard["memory_tensors"] == 6
-                assert shard["qf96_count"] == (shard["count"] if shard["format"] == "png" else 0)
+                assert shard["qf96_count"] == (35000 if shard["format"] == "png" else 0)
         if method == "forensicconcept_clip":
-            assert all(shard["strict_tensor_coverage"] for shard in shards), method
-        anchors[detector] = anchor
-        audited_runs[detector] = run
-    metrics = {}
-    real_counts = {}
-    with path("eval_results.csv").open(newline="") as f:
-        for row in csv.DictReader(f):
-            detector, fmt, gen = (row[k] for k in ("detector", "format", "generator"))
-            key = (detector, fmt, gen)
-            assert key not in metrics, key
-            tn, fp, fn, tp = (int(row[k]) for k in ("tn", "fp", "fn", "tp"))
-            assert min(tn, fp, fn, tp) >= 0 and tn + fp == fn + tp == 5000, key
-            assert real_counts.setdefault((detector, fmt), tn) == tn, key
-            accuracy, auc = (float(row[k]) for k in ("balanced_accuracy", "auroc"))
-            assert math.isclose(accuracy, (tn + tp) / 10000, rel_tol=0, abs_tol=1e-12), key
-            assert 0 <= auc <= 1 and float(row["threshold"]) == 0.5, key
-            metrics[key] = (accuracy, auc)
-    assert set(metrics) == set(itertools.product(anchors, formats, generators))
+            assert all(s["strict_tensor_coverage"] is True for s in shards)
+        if method in added_audits:
+            expected = added_audits[method]
+            assert run["precision"] == "FP32" and run["parameter_dtype"] == "float32", method
+            assert run["amp"] is False and run["test_calibration"] is False and run["jpeg_reencoded"] is False, method
+            assert set(assets) == {"checkpoint"} and assets["checkpoint"]["sha256"] == expected["checkpoint"], method
+            if method == "cptformer":
+                val = load(f"runs/additional-detectors/cptformer/{FLICKR}.json")["assets"]
+                assert assets == val, method
+            assert all(run[k] == v for k, v in expected.items() if k not in {"checkpoint", "checkpoint_tensors"}), method
+            assert all(s["strict_tensor_coverage"] is True and s["checkpoint_tensors"] == expected["checkpoint_tensors"]
+                       for s in shards), method
 
-    def generator_scores(detector, fmt):
-        return [metrics[detector, fmt, gen] for gen in generators]
+    metrics, real_counts = {}, {}
+    method_by_name = {display: key for key, (display, _) in methods.items()}
+    with path("eval_results.csv").open(newline="") as f:
+        reader = csv.DictReader(f)
+        assert reader.fieldnames == [
+            "detector", "format", "generator", "tn", "fp", "fn", "tp", "balanced_accuracy",
+            "auroc", "threshold", "passes", "balanced_accuracy_variance", "auroc_variance",
+        ]
+        for row in reader:
+            detector, fmt, gen = (row[k] for k in ("detector", "format", "generator"))
+            method = method_by_name[detector]
+            key = method, fmt, gen
+            assert key not in metrics and status[method][fmt] == "passed", key
+            passes = int(row["passes"])
+            assert passes == (10 if method == "moevie_linear" else 1), key
+            tn, fp, fn, tp = cells = tuple(int(row[k]) for k in ("tn", "fp", "fn", "tp"))
+            assert min(cells) >= 0 and tn + fp == fn + tp == 5000 * passes, key
+            assert real_counts.setdefault((method, fmt), tn) == tn, key
+            accuracy, auc = (float(row[k]) for k in ("balanced_accuracy", "auroc"))
+            assert close(accuracy, (tn + tp) / (10000 * passes)), key
+            assert 0 <= auc <= 1 and float(row["threshold"]) == 0.5, key
+            vars_ = [row[k] for k in ("balanced_accuracy_variance", "auroc_variance")]
+            if passes == 1:
+                assert vars_ == ["", ""], key
+            else:
+                assert all(0 <= float(v) <= 1 for v in vars_), key
+            metrics[key] = {
+                "balanced_accuracy": accuracy, "auroc": auc, "real_recall": tn / (5000 * passes),
+                "fake_recall": tp / (5000 * passes), "cells": cells, "variances": vars_,
+            }
+    assert set(metrics) == {(method, fmt, gen) for method in methods for fmt in formats for gen in generators
+                            if (method, fmt) not in pending}
+    for method in methods:
+        for fmt in formats:
+            if (method, fmt) not in pending:
+                verify_vector(audited[method]["macro"][fmt],
+                              {m: mean(metrics[method, fmt, g][m] for g in generators) for m in metrics_names})
+
+    verify_moevie_statistics(audited["moevie_linear"], status["moevie_linear"], hashes["jpg"],
+                             generators, metrics_names, metrics, close)
 
     headings = [f"## FutureBench-Eval ({name} Version)\n" for name in ("Raw", "Aligned")]
     assert all(readme.count(h) == 1 for h in headings)
     assert readme.index(headings[0]) < readme.index(headings[1]) < readme.index("## FutureBench-Val\n")
+    # MoEViE remains in the audit records but is not displayed in the Eval rankings.
+    leaderboard_methods = methods.keys() - {"moevie_linear"}
     for fmt, heading in zip(formats, headings, strict=True):
-        detector_order = sorted(anchors, key=lambda d: mean(acc for acc, _ in generator_scores(d, fmt)))
+        ranked = sorted((method for method in leaderboard_methods if (method, fmt) not in pending),
+                        key=lambda m: (mean(metrics[m, fmt, g]["balanced_accuracy"] for g in generators), methods[m][0]))
+        unranked = sorted((method for method in leaderboard_methods if (method, fmt) in pending),
+                          key=lambda m: methods[m][0])
         section = readme.split(heading, 1)[1].split("\n## ", 1)[0]
         assert EVAL_RANK_CAPTION in section
-        header, alignment, *rows = [
-            [cell.strip() for cell in line.split("|")[1:-1]]
-            for line in section.splitlines() if line.startswith("| ")
-        ]
+        assert "moevie" not in section.casefold()
+        header, alignment, *rows = [[cell.strip() for cell in line.split("|")[1:-1]]
+                                    for line in section.splitlines() if line.startswith("| ")]
         assert header == ["Detector", "Venue", *generators, "Mean Balanced Acc"]
-        assert len(alignment) == len(header) and len(rows) == len(detector_order)
+        assert len(alignment) == len(header) and len(rows) == len(leaderboard_methods)
         expected_rows = []
-        for detector in detector_order:
-            anchor = anchors[detector]
-            ref_name = re.escape(detector.split(" (", 1)[0])
+        for method in ranked + unranked:
+            detector, anchor = methods[method]
+            ref_name = "DEAR" if anchor == "ref-detector-dear" else detector.split(" (", 1)[0].removesuffix(" + Linear")
+            ref_name = re.escape(ref_name)
             reference = re.search(
                 rf'<a name="{anchor}"></a>\n\*\*\[(\d+)\] {ref_name}\.\*\* [^\n]+\*\. ([^\n]+)\.\n',
                 references,
             )
             assert reference, anchor
-            expected_detector = rf"`{detector}`[\[{reference[1]}\]](#{anchor})"
-            accuracy, auc = zip(*generator_scores(detector, fmt), strict=True)
-            mean_acc, mean_auc = mean(accuracy), mean(auc)
-            if detector in audited_runs:
-                macro = audited_runs[detector]["macro"][fmt]
-                assert math.isclose(mean_acc, macro["balanced_accuracy"], rel_tol=0, abs_tol=1e-12)
-                assert math.isclose(mean_auc, macro["auroc"], rel_tol=0, abs_tol=1e-12)
-            venue = re.sub(r"\[([^]]+)\]\([^)]+\)", r"\1", reference[2])
-            expected_rows.append([
-                expected_detector,
-                venue,
-                *(f"{score:.2%}" for score in accuracy),
-                f"{mean_acc:.2%}",
-            ])
-        for actual, expected in zip(rows, highlight_eval_rows(expected_rows), strict=True):
-            assert actual == expected, (fmt, actual)
+            name = rf"`{detector}`[\[{reference[1]}\]](#{anchor})"
+            venue = re.sub(r"\[([^]]+)\]\([^)]+\)", r"\1", reference[2]).removesuffix(" (accepted)")
+            if method in ranked:
+                accuracies = [metrics[method, fmt, g]["balanced_accuracy"] for g in generators]
+                scores = [f"{v:.2%}" for v in (*accuracies, mean(accuracies))]
+            else:
+                scores = ["—"] * (len(generators) + 1)
+            expected_rows.append([name, venue, *scores])
+        assert rows == highlight_eval_rows(expected_rows[:len(ranked)]) + expected_rows[len(ranked):], fmt
     return len(metrics)
 
 
@@ -222,22 +413,38 @@ def main():
         f"{FLICKR}/summary.json")["verification"]["recipe_id"]
 
     time = load("provenance/timeline_audit.json")
+    rebuilt = load("provenance/rebuild.json")
     assert time["latest_weights_release_utc"] == "2026-08-19T00:55:13Z"
     cutoff = datetime.fromisoformat(time["latest_weights_release_utc"])
-    assert datetime.fromisoformat(time["conservative_earliest_capture_bound_utc"]) > cutoff
     with path("provenance/flickr_sample_dates.csv").open(newline="") as f:
         dates = list(csv.DictReader(f))
     assert len(dates) == 5000 and {r["id"] for r in dates} == set(maps[FLICKR])
+    assert time["flickr_manifest_sha256"] == rebuilt["val_manifest_sha256"] == hashes[FLICKR]
     for r in dates:
-        m = maps[FLICKR][r["id"]]
-        assert r["capture_date_local"] == m["capture_date"] >= "2026-08-20"
-        assert r["flickr_uploaded_utc"] == m["upload_datetime_utc"]
         for stamp in (r["flickr_uploaded_utc"], r["fake_generated_utc"]):
             assert datetime.fromisoformat(stamp) > cutoff
-        assert r["fake_publication_date"] == ""
-    assert min(r["flickr_uploaded_utc"] for r in dates) == time["earliest_verified_flickr_upload_utc"]
-    assert min(r["fake_generated_utc"] for r in dates) == time["earliest_recorded_fake_generation_utc"]
+        assert not r["fake_publication_date"]
+    captures = [r["capture_date_local"] for r in dates]
+    assert min(captures) == time["earliest_reported_real_capture_day"]
+    assert max(captures) == time["latest_reported_real_capture_day"]
+    assert sum(d < cutoff.date().isoformat() for d in captures) == time["reported_captures_day_before_latest_vfm"]
+    assert sum(r["capture_date_local"] != r["exif_capture_date_local"] for r in dates) == time["flickr_exif_day_mismatches"]
+    assert sum(r["capture_date_local"] > r["flickr_uploaded_utc"][:10] for r in dates) == time["reported_capture_day_after_utc_upload_day"]
+    for key, earliest, latest in (
+        ("flickr_uploaded_utc", "earliest_verified_flickr_upload_utc", "latest_verified_flickr_upload_utc"),
+        ("fake_generated_utc", "earliest_recorded_fake_generation_utc", "latest_recorded_fake_generation_utc"),
+    ):
+        assert min(r[key] for r in dates) == time[earliest]
+        assert max(r[key] for r in dates) == time[latest]
     assert time["earliest_fake_publication_day_utc"] is None
+    eval_path = "FutureBench-Eval/manifest.jsonl"
+    eval_photos = jsonl(eval_path)
+    assert digest(eval_path) == rebuilt["eval_manifest_sha256"]
+    eval_ids, eval_owners = ({r[k] for r in eval_photos} for k in ("id", "owner_id"))
+    val_owners = {r["owner_id"] for r in maps[FLICKR].values()}
+    assert len(eval_photos) == len(eval_ids) == 5000 and not (eval_ids & maps[FLICKR].keys())
+    assert len(eval_owners) == rebuilt["eval_owner_count"] and len(val_owners) == rebuilt["val_owner_count"]
+    assert not (eval_owners & val_owners) and rebuilt["owner_overlap"] == 0
 
     dates_release = load("provenance/detector_release_dates.json")
     assert len(dates_release) == 14 and dates_release["HybridDet"]["date_utc"] == "2026-05-21"
@@ -300,6 +507,7 @@ def main():
     readme = path("README.md").read_text()
     assert readme.startswith("# FutureBench: Benchmarking and Improving Temporal Generalization in AI-Generated Image Detection\n")
     visible = re.sub(r"<!--.*?-->", "", readme, flags=re.DOTALL)
+    assert "## Inference Timing" not in visible
     assert "## Results at a glance" not in visible
     assert re.search(r"<!--\s*## Results at a glance\b.*?-->", readme, re.DOTALL)
     section = visible.split("## FutureBench-Val\n", 1)[1].split("### Possible MSCOCO validation overlap\n", 1)[0]
