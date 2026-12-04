@@ -1,21 +1,21 @@
 {
   "model": "dinov3-vit7b16-pretrain-lvd1689m",
   "split": "val_post_2026-08-19_sd14",
-  "dataset_manifest_sha256": "36b93fd4a4ba0358e6626c72460655ba1012847eccd1f2f45a877eedc31f2e3e",
-  "correct": 5084,
-  "accuracy": 0.5084,
-  "real_recall": 0.4194,
-  "fake_recall": 0.5974,
+  "dataset_manifest_sha256": "46faff7a9f5defc7e5238bb55db721f6b95c44f81b6b79603e0745968b008a38",
+  "correct": 5079,
+  "accuracy": 0.5079,
+  "real_recall": 0.4146,
+  "fake_recall": 0.6012,
   "method": "1nn",
   "count": 10000,
   "confusion_rows_true_cols_pred_real_fake": [
     [
-      2097,
-      2903
+      2073,
+      2927
     ],
     [
-      2013,
-      2987
+      1994,
+      3006
     ]
   ],
   "batch_size": 128,

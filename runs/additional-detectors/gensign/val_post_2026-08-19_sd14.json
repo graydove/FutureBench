@@ -1,17 +1,17 @@
 {
   "detector": "gensign",
   "split": "val_post_2026-08-19_sd14",
-  "dataset_manifest_sha256": "36b93fd4a4ba0358e6626c72460655ba1012847eccd1f2f45a877eedc31f2e3e",
+  "dataset_manifest_sha256": "46faff7a9f5defc7e5238bb55db721f6b95c44f81b6b79603e0745968b008a38",
   "count": 10000,
-  "correct": 9322,
-  "accuracy": 0.9322,
-  "real_recall": 0.8644,
+  "correct": 9342,
+  "accuracy": 0.9342,
+  "real_recall": 0.8684,
   "fake_recall": 1.0,
-  "auroc": 0.99627726,
+  "auroc": 0.9966972800000002,
   "confusion_rows_true_cols_pred_real_fake": [
     [
-      4322,
-      678
+      4342,
+      658
     ],
     [
       0,
@@ -19,7 +19,7 @@
     ]
   ],
   "threshold": 0.5,
-  "prediction_sha256": "6ad62f035cfc49fa507807a7659cd44af65706bdf7845921b22388515a670dbc",
+  "prediction_sha256": "e97b683d9c4d634a2b91a72ae6ca339268592c38f6a4106eb448ccf91587b84e",
   "assets": {
     "checkpoint": {
       "filename": "gensign_detector.pth",

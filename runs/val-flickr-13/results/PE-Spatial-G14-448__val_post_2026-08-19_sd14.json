@@ -1,21 +1,21 @@
 {
   "model": "PE-Spatial-G14-448",
   "split": "val_post_2026-08-19_sd14",
-  "dataset_manifest_sha256": "36b93fd4a4ba0358e6626c72460655ba1012847eccd1f2f45a877eedc31f2e3e",
-  "correct": 6077,
-  "accuracy": 0.6077,
-  "real_recall": 0.5062,
-  "fake_recall": 0.7092,
+  "dataset_manifest_sha256": "46faff7a9f5defc7e5238bb55db721f6b95c44f81b6b79603e0745968b008a38",
+  "correct": 5994,
+  "accuracy": 0.5994,
+  "real_recall": 0.5018,
+  "fake_recall": 0.697,
   "method": "1nn",
   "count": 10000,
   "confusion_rows_true_cols_pred_real_fake": [
     [
-      2531,
-      2469
+      2509,
+      2491
     ],
     [
-      1454,
-      3546
+      1515,
+      3485
     ]
   ],
   "batch_size": 128,

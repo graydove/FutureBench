@@ -1,21 +1,21 @@
 {
   "model": "dinov3-vith16plus-pretrain-lvd1689m",
   "split": "val_post_2026-08-19_sd14",
-  "dataset_manifest_sha256": "36b93fd4a4ba0358e6626c72460655ba1012847eccd1f2f45a877eedc31f2e3e",
-  "correct": 5339,
-  "accuracy": 0.5339,
-  "real_recall": 0.3714,
-  "fake_recall": 0.6964,
+  "dataset_manifest_sha256": "46faff7a9f5defc7e5238bb55db721f6b95c44f81b6b79603e0745968b008a38",
+  "correct": 5327,
+  "accuracy": 0.5327,
+  "real_recall": 0.3154,
+  "fake_recall": 0.75,
   "method": "Linear",
   "count": 10000,
   "confusion_rows_true_cols_pred_real_fake": [
     [
-      1857,
-      3143
+      1577,
+      3423
     ],
     [
-      1518,
-      3482
+      1250,
+      3750
     ]
   ],
   "batch_size": 128,

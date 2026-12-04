@@ -1,0 +1,67 @@
+{
+  "detector": "GenSign",
+  "variant": "gensign",
+  "threshold": 0.5,
+  "num_workers": 16,
+  "batch_size": 32,
+  "precision": "FP32",
+  "tf32": false,
+  "torch_version": "2.12.0+cu132",
+  "torchvision_version": "0.27.0+cu132",
+  "assets": {
+    "checkpoint": {
+      "filename": "gensign_detector.pth",
+      "sha256": "3d12e34918ab1a5a6b23449f7c2a3255600d51247f67767e9d5960159c8a8b20"
+    },
+    "extractor_checkpoint": {
+      "filename": "gensign_extractor.pth",
+      "sha256": "a0329a509ac92bc767d64ccfb300e3e8f3614bcb1813ad2077d62f3ee0fe78c8"
+    }
+  },
+  "macro": {
+    "png": {
+      "balanced_accuracy": 0.9289666666666667,
+      "auroc": 0.9875333900000001,
+      "real_recall": 0.868,
+      "fake_recall": 0.9899333333333333
+    },
+    "jpg": {
+      "balanced_accuracy": 0.49865000000000004,
+      "auroc": 0.50417164,
+      "real_recall": 0.8676,
+      "fake_recall": 0.12969999999999998
+    },
+    "delta_jpg_minus_png": {
+      "balanced_accuracy": -0.4303166666666667,
+      "auroc": -0.48336175000000003,
+      "real_recall": -0.00039999999999995595,
+      "fake_recall": -0.8602333333333334
+    }
+  },
+  "shards": [
+    {
+      "format": "png",
+      "cuda_index": 3,
+      "gpu_uuid": "d888db78-dc2e-731f-1a68-632c25c26b6b",
+      "count": 35000,
+      "num_workers": 16,
+      "prediction_sha256": "9d6fdb2c466ced22af5ee105a980167e33a1c120538e707c2a9f4c3ddb81d5bb",
+      "receipt_sha256": "c57e133a438217c634f4491bb02860c87f359eacf6a1cfb93966c6c9508fb3f8",
+      "manifest_sha256": "ab03ab2fb4f0c478faf142b8e4318c6659915d94f73cc1c085549282cce88aa6"
+    },
+    {
+      "format": "jpg",
+      "cuda_index": 0,
+      "gpu_uuid": "4180b75d-bf04-af4a-5b27-18de482b17a3",
+      "count": 35000,
+      "num_workers": 16,
+      "prediction_sha256": "f2ab26e76548c1922b8cad919e3ccd5b9a07d4947785e7715a151a606eb5551d",
+      "receipt_sha256": "85fe3bb4333912678258678969b5374f44958b4a43bd8da2ca8d87e0b9b3d9ce",
+      "manifest_sha256": "cb0403b58004578db1d2b00f17d016b5bffc3913d0bec3b95d46b95c482126ee"
+    }
+  ],
+  "manifest_sha256_by_format": {
+    "png": "ab03ab2fb4f0c478faf142b8e4318c6659915d94f73cc1c085549282cce88aa6",
+    "jpg": "cb0403b58004578db1d2b00f17d016b5bffc3913d0bec3b95d46b95c482126ee"
+  }
+}

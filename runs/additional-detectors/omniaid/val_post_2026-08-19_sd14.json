@@ -1,25 +1,25 @@
 {
   "detector": "omniaid",
   "split": "val_post_2026-08-19_sd14",
-  "dataset_manifest_sha256": "36b93fd4a4ba0358e6626c72460655ba1012847eccd1f2f45a877eedc31f2e3e",
+  "dataset_manifest_sha256": "46faff7a9f5defc7e5238bb55db721f6b95c44f81b6b79603e0745968b008a38",
   "count": 10000,
-  "correct": 5265,
-  "accuracy": 0.5265,
-  "real_recall": 0.9872,
-  "fake_recall": 0.0658,
-  "auroc": 0.6898403,
+  "correct": 5297,
+  "accuracy": 0.5297,
+  "real_recall": 0.9856,
+  "fake_recall": 0.0738,
+  "auroc": 0.68829702,
   "confusion_rows_true_cols_pred_real_fake": [
     [
-      4936,
-      64
+      4928,
+      72
     ],
     [
-      4671,
-      329
+      4631,
+      369
     ]
   ],
   "threshold": 0.5,
-  "prediction_sha256": "5eb41f2bccaf9cd3511e2c28e064ba89a7d19c49f0795cb49ceec069acd1d278",
+  "prediction_sha256": "a29bab221ebce9c732400ddda6f5a89cc23bc833346f31e2882487b0990eef27",
   "assets": {
     "checkpoint": {
       "filename": "omniaid_dino_v2.pth",

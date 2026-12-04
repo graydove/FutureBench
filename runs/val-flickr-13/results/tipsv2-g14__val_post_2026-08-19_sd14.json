@@ -1,21 +1,21 @@
 {
   "model": "tipsv2-g14",
   "split": "val_post_2026-08-19_sd14",
-  "dataset_manifest_sha256": "36b93fd4a4ba0358e6626c72460655ba1012847eccd1f2f45a877eedc31f2e3e",
-  "correct": 4986,
-  "accuracy": 0.4986,
-  "real_recall": 0.4774,
-  "fake_recall": 0.5198,
+  "dataset_manifest_sha256": "46faff7a9f5defc7e5238bb55db721f6b95c44f81b6b79603e0745968b008a38",
+  "correct": 4970,
+  "accuracy": 0.497,
+  "real_recall": 0.488,
+  "fake_recall": 0.506,
   "method": "prompt",
   "count": 10000,
   "confusion_rows_true_cols_pred_real_fake": [
     [
-      2387,
-      2613
+      2440,
+      2560
     ],
     [
-      2401,
-      2599
+      2470,
+      2530
     ]
   ],
   "prompts": [

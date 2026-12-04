@@ -1,25 +1,25 @@
 {
   "detector": "sica_train",
   "split": "val_post_2026-08-19_sd14",
-  "dataset_manifest_sha256": "36b93fd4a4ba0358e6626c72460655ba1012847eccd1f2f45a877eedc31f2e3e",
+  "dataset_manifest_sha256": "46faff7a9f5defc7e5238bb55db721f6b95c44f81b6b79603e0745968b008a38",
   "count": 10000,
-  "correct": 6693,
-  "accuracy": 0.6693,
-  "real_recall": 0.8638,
-  "fake_recall": 0.4748,
-  "auroc": 0.7566633199999999,
+  "correct": 6621,
+  "accuracy": 0.6621,
+  "real_recall": 0.8538,
+  "fake_recall": 0.4704,
+  "auroc": 0.7440207400000001,
   "confusion_rows_true_cols_pred_real_fake": [
     [
-      4319,
-      681
+      4269,
+      731
     ],
     [
-      2626,
-      2374
+      2648,
+      2352
     ]
   ],
   "threshold": 0.5,
-  "prediction_sha256": "858c0cf1d9b5b7b2477615641eec200ccfcbd906de9668b9b04bf1fdf6ec0955",
+  "prediction_sha256": "b3f0975c0f177efb54c533a8e98cf061c8d63d17a7760780947ba633bf256cc2",
   "assets": {
     "checkpoint": {
       "filename": "sica_weight_train.pth",

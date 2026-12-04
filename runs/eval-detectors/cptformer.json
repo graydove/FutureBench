@@ -1,0 +1,82 @@
+{
+  "detector": "CPTFormer",
+  "variant": "cptformer",
+  "threshold": 0.5,
+  "num_workers": 16,
+  "batch_size": 32,
+  "precision": "FP32",
+  "tf32": false,
+  "torch_version": "2.12.0+cu132",
+  "torchvision_version": "0.27.0+cu132",
+  "assets": {
+    "checkpoint": {
+      "filename": "CPTFormer.pth",
+      "sha256": "e4a33994b3819b3c63c29331d2b76e08a84de2f66b472249570040f43297d18e"
+    }
+  },
+  "macro": {
+    "png": {
+      "balanced_accuracy": 0.5004333333333333,
+      "auroc": 0.4988743766666667,
+      "real_recall": 0.9806,
+      "fake_recall": 0.02026666666666667
+    },
+    "jpg": {
+      "balanced_accuracy": 0.5007666666666667,
+      "auroc": 0.49635134333333336,
+      "real_recall": 0.9808,
+      "fake_recall": 0.020733333333333333
+    },
+    "delta_jpg_minus_png": {
+      "balanced_accuracy": 0.00033333333333340764,
+      "auroc": -0.0025230333333333133,
+      "real_recall": 0.00019999999999997797,
+      "fake_recall": 0.00046666666666666384
+    }
+  },
+  "shards": [
+    {
+      "format": "png",
+      "cuda_index": 0,
+      "gpu_uuid": "4180b75d-bf04-af4a-5b27-18de482b17a3",
+      "count": 35000,
+      "num_workers": 16,
+      "prediction_sha256": "947563e9218cc26010bf91d81bb23fcd7f9464a9e2f0085e61aa925d15b1e41e",
+      "receipt_sha256": "815e8acae0cf1e280e8f59de22b00f589af5c2ebddced5553f2dd199c5a9e30b",
+      "manifest_sha256": "ab03ab2fb4f0c478faf142b8e4318c6659915d94f73cc1c085549282cce88aa6",
+      "strict_tensor_coverage": true,
+      "checkpoint_tensors": 1004
+    },
+    {
+      "format": "jpg",
+      "cuda_index": 2,
+      "gpu_uuid": "9aa9e4ae-2394-19f3-cdfc-fbf41a1dd3d7",
+      "count": 35000,
+      "num_workers": 16,
+      "prediction_sha256": "c06e4f6eb45e90db41660b9f3a9a5396215fed4b206c0ddb91559b82e1c882a4",
+      "receipt_sha256": "c6f6cbcac9153fbe9705d2d342dbcbbf48d91b30b2c7f302efafcee971cf5f7f",
+      "manifest_sha256": "cb0403b58004578db1d2b00f17d016b5bffc3913d0bec3b95d46b95c482126ee",
+      "strict_tensor_coverage": true,
+      "checkpoint_tensors": 1004
+    }
+  ],
+  "preprocessing": "bilinear resize 256x256; center crop 224x224",
+  "manifest_sha256_by_format": {
+    "png": "ab03ab2fb4f0c478faf142b8e4318c6659915d94f73cc1c085549282cce88aa6",
+    "jpg": "cb0403b58004578db1d2b00f17d016b5bffc3913d0bec3b95d46b95c482126ee"
+  },
+  "source_revision": "a7fae60f2b72890eb92a2a4f4c164a90967c5e92",
+  "preprocessing_seed": "first32bits(image_sha256)",
+  "resize_interpolation": "bilinear",
+  "blur_prob": 1.0,
+  "blur_sig": [
+    0,
+    3
+  ],
+  "score_transform": "softmax_fake",
+  "exif_transpose": true,
+  "parameter_dtype": "float32",
+  "amp": false,
+  "test_calibration": false,
+  "jpeg_reencoded": false
+}

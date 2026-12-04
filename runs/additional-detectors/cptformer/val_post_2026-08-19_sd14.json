@@ -1,25 +1,25 @@
 {
   "detector": "cptformer",
   "split": "val_post_2026-08-19_sd14",
-  "dataset_manifest_sha256": "36b93fd4a4ba0358e6626c72460655ba1012847eccd1f2f45a877eedc31f2e3e",
+  "dataset_manifest_sha256": "46faff7a9f5defc7e5238bb55db721f6b95c44f81b6b79603e0745968b008a38",
   "count": 10000,
-  "correct": 5062,
-  "accuracy": 0.5062,
-  "real_recall": 0.9648,
-  "fake_recall": 0.0476,
-  "auroc": 0.5248081,
+  "correct": 5050,
+  "accuracy": 0.505,
+  "real_recall": 0.9788,
+  "fake_recall": 0.0312,
+  "auroc": 0.51879902,
   "confusion_rows_true_cols_pred_real_fake": [
     [
-      4824,
-      176
+      4894,
+      106
     ],
     [
-      4762,
-      238
+      4844,
+      156
     ]
   ],
   "threshold": 0.5,
-  "prediction_sha256": "4214f663a29c235550d19600c62d0fda599df5f0c77ab2fa388099c00c2f10dc",
+  "prediction_sha256": "f7f3d0b21bc4af5db64626d363d4086e2e0ed18c46e975ff7e22efc703f20a25",
   "assets": {
     "checkpoint": {
       "filename": "CPTFormer.pth",

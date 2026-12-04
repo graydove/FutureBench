@@ -1,0 +1,15 @@
+{
+  "eval_manifest_sha256": "dfc225ed9d953a810441225ed2a3927d3c72128249a57465a35d88997890f9de",
+  "val_manifest_sha256": "46faff7a9f5defc7e5238bb55db721f6b95c44f81b6b79603e0745968b008a38",
+  "eval_pair_manifest_sha256": "cb0403b58004578db1d2b00f17d016b5bffc3913d0bec3b95d46b95c482126ee",
+  "eval_real_count": 5000,
+  "eval_fake_count": 30000,
+  "val_pair_count": 5000,
+  "eval_owner_count": 510,
+  "val_owner_count": 519,
+  "owner_overlap": 0,
+  "earliest_eval_flickr_upload_utc": "2026-08-20T00:07:06Z",
+  "aligned_receipt_sha256": "7e53a5ced503b6b64583858c10bb7f43b20d9fa99f2ecf63a0f77a805bb1be50",
+  "raw_eval_pair_manifest_sha256": "ab03ab2fb4f0c478faf142b8e4318c6659915d94f73cc1c085549282cce88aa6",
+  "aligned_manifest_sha256": "f02b1904cce2acbf5294755d215c2465dbda7b48683bc8cbdb662ea8f4c7910e"
+}

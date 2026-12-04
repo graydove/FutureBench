@@ -1,0 +1,63 @@
+{
+  "detector": "DDA",
+  "variant": "dual_data_alignment",
+  "threshold": 0.5,
+  "num_workers": 16,
+  "batch_size": 64,
+  "precision": "FP32",
+  "tf32": false,
+  "torch_version": "2.12.0+cu132",
+  "torchvision_version": "0.27.0+cu132",
+  "assets": {
+    "checkpoint": {
+      "filename": "DDA_ckpt.pth",
+      "sha256": "b27a31d39374803ddeff02bfabb2be76e190b04300490cddfafb24f683f37e3e"
+    }
+  },
+  "macro": {
+    "png": {
+      "balanced_accuracy": 0.7257666666666667,
+      "auroc": 0.8464672366666667,
+      "real_recall": 0.9332,
+      "fake_recall": 0.5183333333333333
+    },
+    "jpg": {
+      "balanced_accuracy": 0.6350833333333334,
+      "auroc": 0.7608905166666666,
+      "real_recall": 0.933,
+      "fake_recall": 0.33716666666666667
+    },
+    "delta_jpg_minus_png": {
+      "balanced_accuracy": -0.09068333333333323,
+      "auroc": -0.08557672000000005,
+      "real_recall": -0.00019999999999997797,
+      "fake_recall": -0.18116666666666664
+    }
+  },
+  "shards": [
+    {
+      "format": "png",
+      "cuda_index": 0,
+      "gpu_uuid": "4180b75d-bf04-af4a-5b27-18de482b17a3",
+      "count": 35000,
+      "num_workers": 16,
+      "prediction_sha256": "43fcb98ddd601fde63d20dbc917d29f46ed91f9568eccdc71d8f48b998223d7a",
+      "receipt_sha256": "e121b1c3e75d29531705dc84ffe43c1c047092380797834772ae7a581913b08f",
+      "manifest_sha256": "ab03ab2fb4f0c478faf142b8e4318c6659915d94f73cc1c085549282cce88aa6"
+    },
+    {
+      "format": "jpg",
+      "cuda_index": 0,
+      "gpu_uuid": "4180b75d-bf04-af4a-5b27-18de482b17a3",
+      "count": 35000,
+      "num_workers": 16,
+      "prediction_sha256": "7ce263a81d497e7764fb4ed33f7ef175ecf82b12aa27e3ff753626628a16c8bc",
+      "receipt_sha256": "2894505ef7642ee0a88617743b4d2cdf45b8f9f3388030506182d751c4bcdfc1",
+      "manifest_sha256": "cb0403b58004578db1d2b00f17d016b5bffc3913d0bec3b95d46b95c482126ee"
+    }
+  ],
+  "manifest_sha256_by_format": {
+    "png": "ab03ab2fb4f0c478faf142b8e4318c6659915d94f73cc1c085549282cce88aa6",
+    "jpg": "cb0403b58004578db1d2b00f17d016b5bffc3913d0bec3b95d46b95c482126ee"
+  }
+}

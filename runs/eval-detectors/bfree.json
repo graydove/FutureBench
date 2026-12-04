@@ -1,0 +1,67 @@
+{
+  "detector": "B-Free",
+  "variant": "bfree",
+  "threshold": 0.5,
+  "num_workers": 16,
+  "batch_size": 8,
+  "precision": "FP32",
+  "tf32": false,
+  "torch_version": "2.12.0+cu132",
+  "torchvision_version": "0.27.0+cu132",
+  "assets": {
+    "checkpoint": {
+      "filename": "model_epoch_best.pth",
+      "sha256": "5948ca78f4d94e820c250d24cdf155035b4a85960443800bfe6bb7f06bffe947"
+    },
+    "config_yaml": {
+      "filename": "config.yaml",
+      "sha256": "1f0cb4988933de06a4c2427b1b5b015baa18cea7bc5223a9f54ca5e077ec8d40"
+    }
+  },
+  "macro": {
+    "png": {
+      "balanced_accuracy": 0.5867,
+      "auroc": 0.71346066,
+      "real_recall": 0.946,
+      "fake_recall": 0.2274
+    },
+    "jpg": {
+      "balanced_accuracy": 0.5817833333333333,
+      "auroc": 0.7204489866666667,
+      "real_recall": 0.946,
+      "fake_recall": 0.21756666666666666
+    },
+    "delta_jpg_minus_png": {
+      "balanced_accuracy": -0.00491666666666668,
+      "auroc": 0.006988326666666711,
+      "real_recall": 0.0,
+      "fake_recall": -0.009833333333333333
+    }
+  },
+  "shards": [
+    {
+      "format": "png",
+      "cuda_index": 2,
+      "gpu_uuid": "9aa9e4ae-2394-19f3-cdfc-fbf41a1dd3d7",
+      "count": 35000,
+      "num_workers": 16,
+      "prediction_sha256": "1f18a0ab361b2af25240dc7381451cb3d606528956e84ce385afb66483c6ffb7",
+      "receipt_sha256": "18e7fe5808827a75073d639b186e7472162ed56df9a14a8ed3bae00a94380eee",
+      "manifest_sha256": "ab03ab2fb4f0c478faf142b8e4318c6659915d94f73cc1c085549282cce88aa6"
+    },
+    {
+      "format": "jpg",
+      "cuda_index": 3,
+      "gpu_uuid": "d888db78-dc2e-731f-1a68-632c25c26b6b",
+      "count": 35000,
+      "num_workers": 16,
+      "prediction_sha256": "ad014868bb9477ec4ae59274fb4baac74a734ee5b34f60b15e1e0f9c1fa6acb4",
+      "receipt_sha256": "4be06c3de7ceff1dbfe233b6492f19ffc3aa4d9b7f30546859547c67a1f2d2d2",
+      "manifest_sha256": "cb0403b58004578db1d2b00f17d016b5bffc3913d0bec3b95d46b95c482126ee"
+    }
+  ],
+  "manifest_sha256_by_format": {
+    "png": "ab03ab2fb4f0c478faf142b8e4318c6659915d94f73cc1c085549282cce88aa6",
+    "jpg": "cb0403b58004578db1d2b00f17d016b5bffc3913d0bec3b95d46b95c482126ee"
+  }
+}

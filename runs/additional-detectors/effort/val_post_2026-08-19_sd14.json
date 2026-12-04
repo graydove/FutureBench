@@ -1,25 +1,25 @@
 {
   "detector": "effort",
   "split": "val_post_2026-08-19_sd14",
-  "dataset_manifest_sha256": "36b93fd4a4ba0358e6626c72460655ba1012847eccd1f2f45a877eedc31f2e3e",
+  "dataset_manifest_sha256": "46faff7a9f5defc7e5238bb55db721f6b95c44f81b6b79603e0745968b008a38",
   "count": 10000,
-  "correct": 6664,
-  "accuracy": 0.6664,
-  "real_recall": 0.7652,
-  "fake_recall": 0.5676,
-  "auroc": 0.7254166200000001,
+  "correct": 6668,
+  "accuracy": 0.6668,
+  "real_recall": 0.7246,
+  "fake_recall": 0.609,
+  "auroc": 0.7195216,
   "confusion_rows_true_cols_pred_real_fake": [
     [
-      3826,
-      1174
+      3623,
+      1377
     ],
     [
-      2162,
-      2838
+      1955,
+      3045
     ]
   ],
   "threshold": 0.5,
-  "prediction_sha256": "c2d95054cba4928f189ae964d966ed5c041612690086d0e1469dbcb8355fcf2d",
+  "prediction_sha256": "6ad82d26702c929cdec1ed852765a7c893a94398cfe7943c5ac750e25f1c927e",
   "assets": {
     "checkpoint": {
       "filename": "effort_clip_L14_trainOn_sdv14.pth",

@@ -1,25 +1,25 @@
 {
   "detector": "mirror_nojpeg",
   "split": "val_post_2026-08-19_sd14",
-  "dataset_manifest_sha256": "36b93fd4a4ba0358e6626c72460655ba1012847eccd1f2f45a877eedc31f2e3e",
+  "dataset_manifest_sha256": "46faff7a9f5defc7e5238bb55db721f6b95c44f81b6b79603e0745968b008a38",
   "count": 10000,
-  "correct": 5582,
-  "accuracy": 0.5582,
-  "real_recall": 0.9814,
-  "fake_recall": 0.135,
-  "auroc": 0.6859406800000001,
+  "correct": 5505,
+  "accuracy": 0.5505,
+  "real_recall": 0.9856,
+  "fake_recall": 0.1154,
+  "auroc": 0.68022066,
   "confusion_rows_true_cols_pred_real_fake": [
     [
-      4907,
-      93
+      4928,
+      72
     ],
     [
-      4325,
-      675
+      4423,
+      577
     ]
   ],
   "threshold": 0.5,
-  "prediction_sha256": "702867a92588e689356170dc55b7e8730454ad5a6ea783374c1383269faebe99",
+  "prediction_sha256": "34d2bccbb38e4e3f3fc4ebbfa7315e567f722f6f314f58d3bb3e2fcb8dc46795",
   "assets": {
     "checkpoint": {
       "filename": "checkpoint-h-cur.pth",

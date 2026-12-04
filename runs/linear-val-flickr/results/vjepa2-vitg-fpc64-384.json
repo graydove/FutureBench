@@ -1,21 +1,21 @@
 {
   "model": "vjepa2-vitg-fpc64-384",
   "split": "val_post_2026-08-19_sd14",
-  "dataset_manifest_sha256": "36b93fd4a4ba0358e6626c72460655ba1012847eccd1f2f45a877eedc31f2e3e",
-  "correct": 5704,
-  "accuracy": 0.5704,
-  "real_recall": 0.5056,
-  "fake_recall": 0.6352,
+  "dataset_manifest_sha256": "46faff7a9f5defc7e5238bb55db721f6b95c44f81b6b79603e0745968b008a38",
+  "correct": 5760,
+  "accuracy": 0.576,
+  "real_recall": 0.499,
+  "fake_recall": 0.653,
   "method": "Linear",
   "count": 10000,
   "confusion_rows_true_cols_pred_real_fake": [
     [
-      2528,
-      2472
+      2495,
+      2505
     ],
     [
-      1824,
-      3176
+      1735,
+      3265
     ]
   ],
   "batch_size": 128,

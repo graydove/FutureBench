@@ -1,25 +1,25 @@
 {
   "detector": "pgc",
   "split": "val_post_2026-08-19_sd14",
-  "dataset_manifest_sha256": "36b93fd4a4ba0358e6626c72460655ba1012847eccd1f2f45a877eedc31f2e3e",
+  "dataset_manifest_sha256": "46faff7a9f5defc7e5238bb55db721f6b95c44f81b6b79603e0745968b008a38",
   "count": 10000,
-  "correct": 8721,
-  "accuracy": 0.8721,
-  "real_recall": 0.8534,
-  "fake_recall": 0.8908,
-  "auroc": 0.9625755999999999,
+  "correct": 8845,
+  "accuracy": 0.8845,
+  "real_recall": 0.852,
+  "fake_recall": 0.917,
+  "auroc": 0.9670182,
   "confusion_rows_true_cols_pred_real_fake": [
     [
-      4267,
-      733
+      4260,
+      740
     ],
     [
-      546,
-      4454
+      415,
+      4585
     ]
   ],
   "threshold": 0.5,
-  "prediction_sha256": "8bbc5a44e24668ecfed51eecd90a5ac1e2811bfda26bdad6bf15970ab9c8cd15",
+  "prediction_sha256": "e3138250db34e0897719ded9cf1e22d3aff934bbe3ca8d21e6811de40c3757dd",
   "assets": {
     "checkpoint": {
       "filename": "pgc_joint.pth",

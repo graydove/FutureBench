@@ -1,25 +1,25 @@
 {
   "detector": "realnet_nocrop",
   "split": "val_post_2026-08-19_sd14",
-  "dataset_manifest_sha256": "36b93fd4a4ba0358e6626c72460655ba1012847eccd1f2f45a877eedc31f2e3e",
+  "dataset_manifest_sha256": "46faff7a9f5defc7e5238bb55db721f6b95c44f81b6b79603e0745968b008a38",
   "count": 10000,
-  "correct": 5000,
-  "accuracy": 0.5,
+  "correct": 5001,
+  "accuracy": 0.5001,
   "real_recall": 1.0,
-  "fake_recall": 0.0,
-  "auroc": 0.50206934,
+  "fake_recall": 0.0002,
+  "auroc": 0.49998265999999997,
   "confusion_rows_true_cols_pred_real_fake": [
     [
       5000,
       0
     ],
     [
-      5000,
-      0
+      4999,
+      1
     ]
   ],
   "threshold": 0.5,
-  "prediction_sha256": "d31f25893b7a8917fb4c24076ded3b2abca5575231f1b6873c07f90dc7e16a48",
+  "prediction_sha256": "3661536a90293d5c8255bd703214bf572aed6eda5d9cb8ad5ebca9d7e3f66d24",
   "assets": {
     "checkpoint": {
       "filename": "all_model_best.pth",

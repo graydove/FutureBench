@@ -1,25 +1,25 @@
 {
   "detector": "dou",
   "split": "val_post_2026-08-19_sd14",
-  "dataset_manifest_sha256": "36b93fd4a4ba0358e6626c72460655ba1012847eccd1f2f45a877eedc31f2e3e",
+  "dataset_manifest_sha256": "46faff7a9f5defc7e5238bb55db721f6b95c44f81b6b79603e0745968b008a38",
   "count": 10000,
-  "correct": 9972,
-  "accuracy": 0.9972,
-  "real_recall": 0.9948,
-  "fake_recall": 0.9996,
-  "auroc": 0.9999126799999999,
+  "correct": 9969,
+  "accuracy": 0.9969,
+  "real_recall": 0.995,
+  "fake_recall": 0.9988,
+  "auroc": 0.99986354,
   "confusion_rows_true_cols_pred_real_fake": [
     [
-      4974,
-      26
+      4975,
+      25
     ],
     [
-      2,
-      4998
+      6,
+      4994
     ]
   ],
   "threshold": 0.5,
-  "prediction_sha256": "593577a74e6b4de9e7be8dab0555cc59384411700ffc92f2272a05e5aae0280b",
+  "prediction_sha256": "cba7bda13e4c6e80b871bf5b33a945a2b8111d9f450725179bcb309c58270f1b",
   "assets": {
     "checkpoint": {
       "filename": "dou_best.pth",
