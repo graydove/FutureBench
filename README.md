@@ -18,15 +18,15 @@ Within each metric column, **bold** marks the highest value and <ins>underlining
 | `ForensicConcept (CLIP)`[\[21\]](#ref-detector-forensicconcept-dino) | ICML 2026 | 52.46% | 55.11% | 53.63% | 53.92% | 52.33% | 52.64% | 53.35% |
 | `B-Free`[\[12\]](#ref-detector-bfree) | CVPR 2025 | 54.90% | 54.26% | 53.65% | 69.74% | 49.94% | 69.53% | 58.67% |
 | `PROBE (DINOv2)`[\[24\]](#ref-detector-probe) | ICML 2026 | 58.80% | 54.39% | 56.42% | 88.10% | 52.85% | 71.40% | 63.66% |
-| `DEAR-r (center crop)`[\[28\]](#ref-detector-dear) | ICML 2026 | 56.62% | 53.49% | 55.54% | 77.76% | 64.31% | 86.47% | 65.70% |
+| `DEAR-r`[\[28\]](#ref-detector-dear) | ICML 2026 | 54.01% | 52.57% | 53.48% | 79.45% | 61.30% | 90.80% | 65.27% |
 | `ForensicConcept (DINOv3)`[\[21\]](#ref-detector-forensicconcept-dino) | ICML 2026 | 62.06% | 60.38% | 68.35% | 73.15% | 68.85% | 66.47% | 66.54% |
 | `DoU`[\[18\]](#ref-detector-dou) | CVPR 2026 | 53.71% | 64.63% | 63.00% | 80.73% | 93.73% | 78.75% | 72.43% |
 | `DDA`[\[15\]](#ref-detector-dual-data-alignment) | NeurIPS 2025 | 65.48% | 66.39% | 74.37% | 82.08% | 69.41% | 77.73% | 72.58% |
 | `PGC (joint)`[\[23\]](#ref-detector-pgc) | ICML 2026 | 67.09% | 68.55% | 73.06% | 81.68% | 73.76% | 72.55% | 72.78% |
 | `GAPL`[\[19\]](#ref-detector-gapl) | CVPR 2026 | 66.36% | 70.04% | 68.84% | 83.18% | 73.78% | 79.15% | 73.56% |
-| `DEAR-c (center crop)`[\[28\]](#ref-detector-dear) | ICML 2026 | 77.06% | 80.15% | 80.89% | 71.23% | <ins>96.91%</ins> | <ins>97.20%</ins> | 83.91% |
+| `DEAR-c`[\[28\]](#ref-detector-dear) | ICML 2026 | 77.75% | 87.01% | 88.74% | 67.89% | **99.24%** | **99.24%** | 86.64% |
 | `GenSign`[\[20\]](#ref-detector-gensign) | CVPR 2026 | <ins>92.52%</ins> | <ins>92.24%</ins> | <ins>93.30%</ins> | <ins>92.58%</ins> | 93.40% | 93.34% | <ins>92.90%</ins> |
-| `HybridDet`[\[11\]](#ref-hybriddet) | ACM CIKM 2026 | **97.38%** | **95.92%** | **95.56%** | **97.41%** | **97.51%** | **97.84%** | **96.94%** |
+| `HybridDet`[\[11\]](#ref-hybriddet) | ACM CIKM 2026 | **97.38%** | **95.92%** | **95.56%** | **97.41%** | <ins>97.51%</ins> | <ins>97.84%</ins> | **96.94%** |
 
 &nbsp;
 
@@ -45,14 +45,14 @@ Within each metric column, **bold** marks the highest value and <ins>underlining
 | `DoU`[\[18\]](#ref-detector-dou) | CVPR 2026 | 50.09% | 50.05% | 50.08% | 50.13% | 50.25% | 50.10% | 50.12% |
 | `MIRROR (official JPEG QF=96)`[\[27\]](#ref-detector-mirror-nojpeg) | NeurIPS 2026 | 50.03% | 50.41% | 51.31% | 50.33% | 50.17% | 50.02% | 50.38% |
 | `PGC (joint)`[\[23\]](#ref-detector-pgc) | ICML 2026 | 50.54% | 51.08% | 52.47% | 59.12% | 53.64% | 52.67% | 53.25% |
+| `DEAR-r`[\[28\]](#ref-detector-dear) | ICML 2026 | 50.92% | 50.38% | 50.66% | 67.20% | 56.28% | <ins>71.88%</ins> | 57.89% |
 | `B-Free`[\[12\]](#ref-detector-bfree) | CVPR 2025 | 53.44% | 53.52% | 53.26% | 71.44% | 52.47% | 64.94% | 58.18% |
-| `DEAR-r (center crop)`[\[28\]](#ref-detector-dear) | ICML 2026 | 52.41% | 50.97% | 52.43% | 73.78% | 58.80% | <ins>70.85%</ins> | 59.87% |
 | `GAPL`[\[19\]](#ref-detector-gapl) | CVPR 2026 | 57.63% | 55.18% | 58.99% | 69.25% | 61.98% | 61.22% | 60.71% |
 | `HybridDet`[\[11\]](#ref-hybriddet) | ACM CIKM 2026 | 55.23% | 53.07% | 54.66% | <ins>86.22%</ins> | 55.82% | 66.02% | 61.84% |
 | `PROBE (DINOv2)`[\[24\]](#ref-detector-probe) | ICML 2026 | 56.16% | 53.11% | 54.82% | **89.25%** | 54.30% | 64.94% | 62.10% |
-| `ForensicConcept (DINOv3)`[\[21\]](#ref-detector-forensicconcept-dino) | ICML 2026 | 58.41% | 56.94% | **63.50%** | 69.01% | <ins>65.19%</ins> | 62.59% | 62.61% |
+| `ForensicConcept (DINOv3)`[\[21\]](#ref-detector-forensicconcept-dino) | ICML 2026 | 58.41% | <ins>56.94%</ins> | **63.50%** | 69.01% | <ins>65.19%</ins> | 62.59% | 62.61% |
 | `DDA`[\[15\]](#ref-detector-dual-data-alignment) | NeurIPS 2025 | <ins>59.06%</ins> | **57.99%** | <ins>61.63%</ins> | 73.71% | 63.68% | 64.98% | <ins>63.51%</ins> |
-| `DEAR-c (center crop)`[\[28\]](#ref-detector-dear) | ICML 2026 | **66.43%** | <ins>57.65%</ins> | 57.73% | 69.65% | **83.40%** | **86.31%** | **70.19%** |
+| `DEAR-c`[\[28\]](#ref-detector-dear) | ICML 2026 | **61.56%** | 53.99% | 54.38% | 62.42% | **87.75%** | **91.40%** | **68.58%** |
 
 <a name="futurebench"></a>
 

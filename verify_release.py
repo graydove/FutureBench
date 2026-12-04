@@ -187,8 +187,8 @@ def verify_eval(readme, references):
         "mirror": ("MIRROR (official JPEG QF=96)", "ref-detector-mirror-nojpeg"),
         "moevie_linear": ("MoEViE-H14-448 + Linear", "ref-moevie"),
         "cptformer": ("CPTFormer", "ref-detector-cptformer"),
-        "dear_c": ("DEAR-c (center crop)", "ref-detector-dear"),
-        "dear_r": ("DEAR-r (center crop)", "ref-detector-dear"),
+        "dear_c": ("DEAR-c", "ref-detector-dear"),
+        "dear_r": ("DEAR-r", "ref-detector-dear"),
     }
     sha = r"[a-f0-9]{64}"
     inputs = load("runs/eval-detectors/inputs.json")
@@ -227,6 +227,20 @@ def verify_eval(readme, references):
         assert set(values) == set(expected)
         assert all(close(values[k], expected[k]) for k in expected)
 
+    dear_policy = {
+        "source_revision": "5e0dc665eee24b632c03be09a27a05319abc9e7f",
+        "preprocessing": "original resolution full frame; no resize or crop",
+        "normalization": "ImageNet",
+        "exif_transpose": False,
+        "size_bucketing": True,
+        "pixel_budget": 16 * 1024 * 1024,
+        "score_transform": "fp64 sigmoid",
+        "auroc_score": "fp32 logit",
+        "logit_threshold": 0.0,
+        "cudnn_tf32": True,
+        "matmul_tf32": False,
+        "encode_receipt_sha256": inputs["encode_receipt_sha256"],
+    }
     audited = {}
     added_audits = {'cptformer': {'blur_prob': 1.0,
                    'blur_sig': [0, 3],
@@ -240,16 +254,10 @@ def verify_eval(readme, references):
                    'source_revision': 'a7fae60f2b72890eb92a2a4f4c164a90967c5e92'},
      'dear_c': {'checkpoint': 'c8fa321d0cac86d36def6508f787f65bf22420d4648722956ad00375a347c7bc',
                 'checkpoint_tensors': 321,
-                'exif_transpose': True,
-                'preprocessing': 'original-resolution center crop 224x224; no resize',
-                'score_transform': 'sigmoid',
-                'source_revision': '5e0dc665eee24b632c03be09a27a05319abc9e7f'},
+                **dear_policy},
      'dear_r': {'checkpoint': '430fde11debe1850ab24af43945b4d68f2bb3ee52a837d84cf525eb603ccde97',
                 'checkpoint_tensors': 321,
-                'exif_transpose': True,
-                'preprocessing': 'original-resolution center crop 224x224; no resize',
-                'score_transform': 'sigmoid',
-                'source_revision': '5e0dc665eee24b632c03be09a27a05319abc9e7f'}}
+                **dear_policy}}
     extra_assets = {
         "probe": {"dino_config", "dino_weights"},
         "pgc": {"dino_config", "dino_weights"},
@@ -260,8 +268,9 @@ def verify_eval(readme, references):
         run = load(f"runs/eval-detectors/{method}.json")
         audited[method] = run
         variant = {"dda": "dual_data_alignment", "forensicconcept_dinov3": "forensicconcept_dino"}.get(method, method)
+        is_dear = method in {"dear_c", "dear_r"}
         assert (run["detector"], run["variant"], run["threshold"]) == (detector, variant, 0.5), method
-        assert run["num_workers"] >= 16 and run["tf32"] is False, method
+        assert run["num_workers"] >= 16 and run["tf32"] is is_dear, method
         verified = {fmt for fmt in formats if (method, fmt) not in pending}
         macros = run["macro"]
         assert set(macros) == verified | ({"delta_jpg_minus_png"} if verified == set(formats) else set()), method
@@ -274,9 +283,24 @@ def verify_eval(readme, references):
             continue
         assert run["manifest_sha256_by_format"] == hashes, method
         shards = run["shards"]
-        assert len(shards) == len(verified) and {s["format"] for s in shards} == verified, method
+        assert {s["format"] for s in shards} == verified, method
+        image_count = inputs["real_count"] + inputs["fake_count"]
+        per_format = 3 if is_dear else 1
+        assert len(shards) == per_format * len(verified), method
+        for fmt in verified:
+            format_shards = [s for s in shards if s["format"] == fmt]
+            assert len(format_shards) == per_format, (method, fmt)
+            if is_dear:
+                ordered = sorted(format_shards, key=lambda s: s["shard_index"])
+                assert [s["shard_index"] for s in ordered] == list(range(per_format)), (method, fmt)
+                assert len({s["cuda_index"] for s in ordered}) == per_format, (method, fmt)
+                assert [s["count"] for s in ordered] == [
+                    len(range(index, image_count, per_format)) for index in range(per_format)
+                ], (method, fmt)
+            else:
+                assert format_shards[0]["count"] == image_count, (method, fmt)
         for shard in shards:
-            assert shard["count"] == 35000 and shard["num_workers"] == run["num_workers"], method
+            assert shard["num_workers"] == run["num_workers"], method
             assert shard["manifest_sha256"] == hashes[shard["format"]]
             assert shard["cuda_index"] in (0, 2, 3), method
             assert all(re.fullmatch(sha, shard[k]) for k in ("prediction_sha256", "receipt_sha256")), method
@@ -313,6 +337,8 @@ def verify_eval(readme, references):
             if method == "cptformer":
                 val = load(f"runs/additional-detectors/cptformer/{FLICKR}.json")["assets"]
                 assert assets == val, method
+            if is_dear:
+                assert run["n_exact_zero_logits"] == dict.fromkeys(verified, 0), method
             assert all(run[k] == v for k, v in expected.items() if k not in {"checkpoint", "checkpoint_tensors"}), method
             assert all(s["strict_tensor_coverage"] is True and s["checkpoint_tensors"] == expected["checkpoint_tensors"]
                        for s in shards), method
