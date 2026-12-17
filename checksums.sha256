@@ -1,8 +1,8 @@
 60c9bdd905fcf45ac485c680d32e9773962cf061b6f041dcddd033911558a672  ./.gitignore
 f02b1904cce2acbf5294755d215c2465dbda7b48683bc8cbdb662ea8f4c7910e  ./FutureBench-Eval-Aligned/manifest.jsonl
 dfc225ed9d953a810441225ed2a3927d3c72128249a57465a35d88997890f9de  ./FutureBench-Eval/manifest.jsonl
-a6d667f953938d3b3c38c5734eb6065f737a4eaa0f9c5e733b281ea14a66efd0  ./PROTOCOL.md
-22dc9c4dd43c29f8bf4e120594ce32b3588236558fb5cf13c5461582b5b63668  ./README.md
+dd7699ffd5c9956e8990bac5c3c1dffff67362cc0c14a614922ce12ac804230e  ./PROTOCOL.md
+4551830b73e8bb4e9f807e33570976603ba0309b904a821d535be879a23c09a7  ./README.md
 230197045a60a50dc6bdbe845d51e92ba5d2a5cb7f7557d61ba3bf822e44dea2  ./RESULTS_ADDITIONAL_DETECTORS.md
 c514b79c67bad0dff44abefdc676825c947e4de7869315c59b95716b9b72628b  ./RESULTS_VAL_FLICKR.md
 08917ab47637ca69c5fd10b9f13b22dc2041f8b345aa5bddd02abbc5391e197f  ./RESULTS_VAL_FLICKR_HYBRIDDET.md
@@ -12,6 +12,17 @@ bc1e35a8c39f77a01e9a4a646edc1c90c73a65c3acdfdda5ec3091eff4764c9b  ./RESULTS_VAL_
 6a6f80510c8c4dda1e9288df7e1952bd606418280cc5b7255c31841cc2365049  ./additional_detector_results.csv
 64ededb7102128f197cddbf94ed18fcd9277726180bd0b2cb75e27f5203f5934  ./eval_results.csv
 6d626c8c8b414e027da4badba960afd3a81081d9885a59df9400c819030bef18  ./moevie_statistics.json
+0c337911d0bd132c09115a2305f700551f97937d2060ac064b274e78898e7ced  ./paper/v6.3.3/README.md
+ddf2566c1af7e1cfd0dcd79079e0dc3eaf4b8e2650bd2d179bcdb0d3858263fe  ./paper/v6.3.3/closed-source-bacc.csv
+b755df3b67c603bca6439fc9a7e2cfe430c888ab7b009e0e0e50b4deb4d88124  ./paper/v6.3.3/eval.csv
+7dbacd4b2f56220c453f96190ddd91f2317d3bc8e1b067f26b4fd4ad1b08e9a5  ./paper/v6.3.3/eval_uploads.csv
+735cf11d77163638123d48e783eb04b2c6b4f26ec05f99caa9d9f4881f7bf3b9  ./paper/v6.3.3/flickr-dda-fpr.csv
+faa5947bfbd1522273a41e29ac49c34176b851ff627ce6b9efc995bc0e36b486  ./paper/v6.3.3/historical.csv
+d87daa4d59d21e8f20394354a3554e6e3356fd1d80813a95ac1906160bfb750f  ./paper/v6.3.3/metrics.csv
+34beafa67c29c0863bdd8826d68b7c3ac606c7dc117e518e830a42059c4f8ca6  ./paper/v6.3.3/paired.csv
+7837ca081aeaec8584dd29b57cf4e84c27e8a31f123e553fc56fa9ab43c1178e  ./paper/v6.3.3/val.csv
+e171f75d16c7c346ef9070f5dba9129bcf6a3d9780721a3b3a86465db912242a  ./paper/v6.3.3/val_settings.csv
+aad10f3f616e30ed3325ea3f741d34cf35ddbaec985065074285c6af4e468fbb  ./paper/v6.3.3/verify.py
 77e0569ff11ecdb803631d83a3f4d1dfb7bf2b913fc3d643f6cec55bf3a2021e  ./provenance/additional_detector_releases.json
 bb685201af9f7ee2dceb3fe282a3f8d4dfdbcb3ccd344eb83a17f151469cd406  ./provenance/detector_release_dates.json
 0876d49212db6c11f24da044ae81938e44e3762649d8a3c4680ebde9b7668b35  ./provenance/flickr_sample_dates.csv
@@ -134,4 +145,4 @@ acb027aec360a51d36a1fec4f4d0f1fe129f815dbd0dda0e88013fd57261ebae  ./val_mscoco_s
 46faff7a9f5defc7e5238bb55db721f6b95c44f81b6b79603e0745968b008a38  ./val_post_2026-08-19_sd14/manifest.jsonl
 a6f7c670ace447e0c5f3e2b5af73915ce1781f23daf841e7685fdc0bb4b0d555  ./val_post_2026-08-19_sd14/summary.json
 6f5f27b63721fbfd246d5b80f8a5f1adcf671b31ca7572d735669dc14194d0a7  ./verify_additional.py
-c3cdf42dc4f5ffe3cafdf208e5b928d3affebb7ae3733b350ce36c1253f59483  ./verify_release.py
+7be00aa38a3972d5692f72ef9f200f979ccdd6615eca37ad40aa47a600eabf17  ./verify_release.py

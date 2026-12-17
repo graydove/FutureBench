@@ -1,5 +1,7 @@
 # Experimental Protocol
 
+The [v6.3.3 paper snapshot](paper/v6.3.3/) defines the manuscript cohort and metrics. The Eval protocols below describe the original leaderboard, which uses a different set of checkpoints. The frozen VFM and linear sections describe the original validation runs, not the paper’s 20-setting probes. The manifests and the Raw/Aligned encoding definitions are shared.
+
 ## FutureBench-Eval
 
 Each input format contains 30,000 VAE reconstructions: 5,000 per generator, paired with a shared set of 5,000 real Flickr photos. The same fake images are evaluated as PNG and as JPEG re-encodings matched to the paired real JPEGs' quantization tables and sampling factors. Encoding preserves image dimensions and does not copy EXIF or ICC metadata. Each detector uses the same checkpoint, preprocessing policy, numerical settings, and fixed fake-score threshold of 0.5 across both formats, with no evaluation-set calibration.

@@ -1,8 +1,19 @@
-# FutureBench: Benchmarking and Improving Temporal Generalization in AI-Generated Image Detection
+# FutureBench: Benchmarking Temporal Generalization and Encoding Sensitivity in AI-Generated Image Detection
 
 For FutureBench, we used the Flickr API to collect a source archive and selected 5,000 photographs by 510 photographers for FutureBench-Eval (the test split) and 5,000 photographs by 519 photographers for FutureBench-Val, all publicly uploaded to Flickr after the release of the VFMs studied here. The two subsets share neither Flickr photo IDs nor photographer IDs. Eval has a [Raw PNG](FutureBench-Eval/manifest.jsonl) version and an [Aligned JPEG](FutureBench-Eval-Aligned/manifest.jsonl) version that matches the paired original JPEG's encoding. Attribution and [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) information are recorded in the image-free manifests.
 
 **Note:** Please do not train detectors specifically to fit the test set.
+
+## Paper results · v6.3.3
+
+The [paper snapshot](paper/v6.3.3/) contains the 14 configurations used in Tables 2–4, the 20-setting validation study, upload dates and text-to-image results. Run `python3 paper/v6.3.3/verify.py` to reproduce the ranking analysis without downloading images or weights.
+
+| FutureBench-Eval | Mean balanced accuracy | Rank correlation with the eight-suite mean |
+| --- | ---: | ---: |
+| Raw (PNG) | 67.49% | 0.204 |
+| Aligned (JPEG) | 57.65% | 0.749 |
+
+All 14 configurations have lower six-VAE mean balanced accuracy on Aligned at threshold 0.5, but **their ranking agrees more closely with historical results**. The two tables below are the original repository leaderboards, not the paper cohort. They include other checkpoints (e.g., CPTFormer) and omit some paper configurations. Do not pool the two sets.
 
 ## FutureBench-Eval (Raw Version)
 
@@ -59,6 +70,8 @@ Within each metric column, **bold** marks the highest value and <ins>underlining
 &nbsp;
 
 ## FutureBench-Val
+
+**Original repository protocol.** For Table 1 of the paper, use the [20-setting validation results](paper/v6.3.3/val.csv) instead of the single-setting baselines below.
 
 Each validation split uses the **Raw Version: 5,000 real photos and 5,000 same-size SD 1.4 VAE reconstructions,** all stored as `.png` files.
 

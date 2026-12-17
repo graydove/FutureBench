@@ -1,0 +1,121 @@
+detector,dataset,score_percent,metric,source
+DDA,AIGIBench,83.18,group_macro_bacc,Local evaluation
+DDA,Chameleon,82.41,group_macro_bacc,Local evaluation
+DDA,RRDataset,75.99,group_macro_bacc,Local evaluation
+DDA,ForenSynths,81.39,group_macro_bacc,Local evaluation
+DDA,GenImage,91.74,group_macro_bacc,Local evaluation
+DDA,AIGCDB,85.35,group_macro_bacc,Local evaluation
+DDA,AIGI-Holmes,96.35,group_macro_bacc,Local evaluation
+DDA,LOKI,77.17,group_macro_bacc,Local evaluation
+GAPL,AIGIBench,78.04,group_macro_bacc,Local evaluation
+GAPL,Chameleon,69.30,group_macro_bacc,Local evaluation
+GAPL,RRDataset,76.61,group_macro_bacc,Local evaluation
+GAPL,ForenSynths,90.95,group_macro_bacc,Local evaluation
+GAPL,GenImage,95.56,group_macro_bacc,Local evaluation
+GAPL,AIGCDB,97.43,group_macro_bacc,Local evaluation
+GAPL,AIGI-Holmes,98.39,group_macro_bacc,Local evaluation
+GAPL,LOKI,77.47,group_macro_bacc,Local evaluation
+ForensicConcept (DINOv3),AIGIBench,75.55,group_macro_bacc,Local evaluation
+ForensicConcept (DINOv3),Chameleon,70.21,group_macro_bacc,Local evaluation
+ForensicConcept (DINOv3),RRDataset,66.35,group_macro_bacc,Local evaluation
+ForensicConcept (DINOv3),ForenSynths,79.68,group_macro_bacc,Local evaluation
+ForensicConcept (DINOv3),GenImage,86.85,group_macro_bacc,Local evaluation
+ForensicConcept (DINOv3),AIGCDB,85.23,group_macro_bacc,Local evaluation
+ForensicConcept (DINOv3),AIGI-Holmes,87.28,group_macro_bacc,Local evaluation
+ForensicConcept (DINOv3),LOKI,76.67,group_macro_bacc,Local evaluation
+PROBE (DINOv2),AIGIBench,89.88,group_macro_bacc,Local evaluation
+PROBE (DINOv2),Chameleon,87.16,group_macro_bacc,Local evaluation
+PROBE (DINOv2),RRDataset,76.43,group_macro_bacc,Local evaluation
+PROBE (DINOv2),ForenSynths,86.66,group_macro_bacc,Local evaluation
+PROBE (DINOv2),GenImage,97.47,group_macro_bacc,Local evaluation
+PROBE (DINOv2),AIGCDB,90.20,group_macro_bacc,Local evaluation
+PROBE (DINOv2),AIGI-Holmes,98.49,group_macro_bacc,Local evaluation
+PROBE (DINOv2),LOKI,79.28,group_macro_bacc,Local evaluation
+C2P-CLIP (GenImage),GenImage,77.26,group_macro_bacc,Local evaluation
+AIDE (SD v1.4),Chameleon,59.35,group_macro_bacc,Local evaluation
+AIDE (SD v1.4),GenImage,61.07,group_macro_bacc,Local evaluation
+AIDE (SD v1.4),RRDataset,61.07,group_macro_bacc,Local evaluation
+DEAR-c,Chameleon,77.05,derived_bacc,Kim et al. ICML 2026 Table 2 original condition; mean of rounded 76.2 real and 77.9 synthetic recalls
+DEAR-r,Chameleon,72.95,derived_bacc,Kim et al. ICML 2026 Table 2 original condition; mean of rounded 81.7 real and 64.2 synthetic recalls
+B-Free,GenImage,89.3,published_bacc,Guillaro et al. CVPR 2025 Table 7 (unbiased GenImage)
+ForensicConcept (CLIP),AIGIBench,70.77,corrected_group_macro_bacc,Local evaluation
+ForensicConcept (CLIP),Chameleon,67.07,corrected_group_macro_bacc,Local evaluation
+ForensicConcept (CLIP),RRDataset,67.53,corrected_group_macro_bacc,Local evaluation
+ForensicConcept (CLIP),ForenSynths,53.02,corrected_group_macro_bacc,Local evaluation
+ForensicConcept (CLIP),GenImage,75.39,corrected_group_macro_bacc,Local evaluation
+ForensicConcept (CLIP),AIGCDB,83.16,corrected_group_macro_bacc,Local evaluation
+ForensicConcept (CLIP),AIGI-Holmes,83.57,corrected_group_macro_bacc,Local evaluation
+ForensicConcept (CLIP),LOKI,75.32,corrected_group_macro_bacc,Local evaluation
+AIDE (SD v1.4),AIGCDB,82.50,group_macro_bacc,Local evaluation
+AIDE (SD v1.4),AIGI-Holmes,80.55,derived_bacc,"PE-SMP arXiv:2611.37378 Tables 9 and 15 (released weights, GenImage SDv1.4 protocol; macro accuracy equals B.Acc because each generator group has equal real and fake counts); https://arxiv.org/pdf/2611.37378#page=18"
+AIDE (SD v1.4),AIGIBench,61.21,derived_bacc,"PE-SMP arXiv:2611.37378 Tables 1 and 9 (released weights, GenImage SDv1.4 protocol; mean of CommunityAI 61.93 and SocialRF 60.48; exact class balance in both); https://arxiv.org/pdf/2611.37378#page=7"
+AIDE (SD v1.4),ForenSynths,42.42,group_macro_bacc,Local evaluation
+AIDE (SD v1.4),LOKI,72.77,group_macro_bacc,Local evaluation
+B-Free,AIGCDB,89.25,group_macro_bacc,Local evaluation
+B-Free,AIGI-Holmes,96.89,group_macro_bacc,Local evaluation
+B-Free,AIGIBench,83.35,group_macro_bacc,Local evaluation
+B-Free,Chameleon,76.61,group_macro_bacc,Local evaluation
+B-Free,ForenSynths,88.93,group_macro_bacc,Local evaluation
+B-Free,LOKI,78.14,group_macro_bacc,Local evaluation
+B-Free,RRDataset,72.33,group_macro_bacc,Local evaluation
+C2P-CLIP (GenImage),AIGCDB,84.57,group_macro_bacc,Local evaluation
+C2P-CLIP (GenImage),AIGI-Holmes,92.99,group_macro_bacc,Local evaluation
+C2P-CLIP (GenImage),AIGIBench,46.57,group_macro_bacc,Local evaluation
+C2P-CLIP (GenImage),Chameleon,51.29,group_macro_bacc,Local evaluation
+C2P-CLIP (GenImage),ForenSynths,46.42,group_macro_bacc,Local evaluation
+C2P-CLIP (GenImage),LOKI,64.79,group_macro_bacc,Local evaluation
+C2P-CLIP (GenImage),RRDataset,55.77,group_macro_bacc,Local evaluation
+FatFormer,AIGIBench,54.42500000,group_macro_bacc,Local evaluation
+FatFormer,Chameleon,51.10664270,group_macro_bacc,Local evaluation
+FatFormer,RRDataset,52.99395592,group_macro_bacc,Local evaluation
+FatFormer,ForenSynths,86.15704418,group_macro_bacc,Local evaluation
+FatFormer,GenImage,61.01901042,group_macro_bacc,Local evaluation
+FatFormer,AIGCDB,84.91479342,group_macro_bacc,Local evaluation
+FatFormer,AIGI-Holmes,64.04300620,group_macro_bacc,Local evaluation
+FatFormer,LOKI,64.24142688,group_macro_bacc,Local evaluation
+DRCT (CLIP-L/14),AIGIBench,52.65833333,group_macro_bacc,Local evaluation
+DRCT (CLIP-L/14),Chameleon,57.72018094,group_macro_bacc,Local evaluation
+DRCT (CLIP-L/14),RRDataset,51.92376081,group_macro_bacc,Local evaluation
+DRCT (CLIP-L/14),ForenSynths,68.90203207,group_macro_bacc,Local evaluation
+DRCT (CLIP-L/14),GenImage,88.84765625,group_macro_bacc,Local evaluation
+DRCT (CLIP-L/14),AIGCDB,83.21416243,group_macro_bacc,Local evaluation
+DRCT (CLIP-L/14),AIGI-Holmes,85.26780436,group_macro_bacc,Local evaluation
+DRCT (CLIP-L/14),LOKI,61.55693783,group_macro_bacc,Local evaluation
+DEAR-r,LOKI,79.95472418,group_macro_bacc,Local evaluation
+DEAR-c,LOKI,78.86858502,group_macro_bacc,Local evaluation
+AlignedForensics (Ours-Sync),LOKI,74.10717151018040738991553218,group_macro_bacc,Local evaluation
+Stay-Positive (Corvi+),LOKI,79.95839486924935772020719741,group_macro_bacc,Local evaluation
+Stay-Positive (Rajan+),LOKI,75.72026091517955082520042373,group_macro_bacc,Local evaluation
+DEAR-r,AIGIBench,77.57916667,group_macro_bacc,Local evaluation
+DEAR-c,AIGIBench,80.17916667,group_macro_bacc,Local evaluation
+DEAR-c,RRDataset,79.06444057,group_macro_bacc,Local evaluation
+AlignedForensics (Ours-Sync),AIGIBench,71.66666666666666666666666668,group_macro_bacc,Local evaluation
+Stay-Positive (Corvi+),AIGIBench,69.99166666666666666666666668,group_macro_bacc,Local evaluation
+Stay-Positive (Rajan+),AIGIBench,68.800,group_macro_bacc,Local evaluation
+DEAR-c,ForenSynths,68.88533018,group_macro_bacc,Local evaluation
+DEAR-r,RRDataset,75.87839884,group_macro_bacc,Local evaluation
+DEAR-r,ForenSynths,57.46162326,group_macro_bacc,Local evaluation
+AlignedForensics (Ours-Sync),Chameleon,65.78581241950127487874783060,group_macro_bacc,Local evaluation
+Stay-Positive (Corvi+),Chameleon,62.95290089351439055037501270,group_macro_bacc,Local evaluation
+Stay-Positive (Rajan+),Chameleon,62.19546251466166276281292145,group_macro_bacc,Local evaluation
+DEAR-c,GenImage,89.15052083,group_macro_bacc,Local evaluation
+DEAR-r,GenImage,86.73489583,group_macro_bacc,Local evaluation
+DEAR-c,AIGI-Holmes,99.18592519,group_macro_bacc,Local evaluation
+DEAR-r,AIGI-Holmes,97.68595919,group_macro_bacc,Local evaluation
+DEAR-c,AIGCDB,76.94488723,group_macro_bacc,Local evaluation
+DEAR-r,AIGCDB,74.63845970,group_macro_bacc,Local evaluation
+AlignedForensics (Ours-Sync),RRDataset,65.10587127897399694081656667,group_macro_bacc,Local evaluation
+Stay-Positive (Corvi+),RRDataset,71.32704977978954848205901963,group_macro_bacc,Local evaluation
+Stay-Positive (Rajan+),RRDataset,62.39598384123622386947484018,group_macro_bacc,Local evaluation
+AlignedForensics (Ours-Sync),ForenSynths,51.58261168996266677233976271,group_macro_bacc,Local evaluation
+Stay-Positive (Corvi+),ForenSynths,65.86721162598443104256222017,group_macro_bacc,Local evaluation
+Stay-Positive (Rajan+),ForenSynths,54.95186893428409472782103717,group_macro_bacc,Local evaluation
+AlignedForensics (Ours-Sync),GenImage,77.60182291666666666666666667,group_macro_bacc,Local evaluation
+Stay-Positive (Corvi+),GenImage,87.57786458333333333333333332,group_macro_bacc,Local evaluation
+Stay-Positive (Rajan+),GenImage,80.7289062500,group_macro_bacc,Local evaluation
+AlignedForensics (Ours-Sync),AIGI-Holmes,83.22839027805561112222444489,group_macro_bacc,Local evaluation
+Stay-Positive (Corvi+),AIGI-Holmes,95.18781656331266253250650130,group_macro_bacc,Local evaluation
+Stay-Positive (Rajan+),AIGI-Holmes,86.05685797159431886377275455,group_macro_bacc,Local evaluation
+AlignedForensics (Ours-Sync),AIGCDB,68.04348843444124132316150183,group_macro_bacc,Local evaluation
+Stay-Positive (Corvi+),AIGCDB,77.88077209822228715494129764,group_macro_bacc,Local evaluation
+Stay-Positive (Rajan+),AIGCDB,71.00935939839295455959482121,group_macro_bacc,Local evaluation

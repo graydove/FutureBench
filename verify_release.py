@@ -531,7 +531,7 @@ def main():
     for model in set(dates_release) - {"HybridDet"}:
         assert found[model, "Linear", COCO]["checkpoint_sha256"] == found[model, "Linear", FLICKR]["checkpoint_sha256"]
     readme = path("README.md").read_text()
-    assert readme.startswith("# FutureBench: Benchmarking and Improving Temporal Generalization in AI-Generated Image Detection\n")
+    assert readme.startswith("# FutureBench: Benchmarking Temporal Generalization and Encoding Sensitivity in AI-Generated Image Detection\n")
     visible = re.sub(r"<!--.*?-->", "", readme, flags=re.DOTALL)
     assert "## Inference Timing" not in visible
     assert "## Results at a glance" not in visible
