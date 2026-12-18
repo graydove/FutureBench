@@ -1,19 +1,55 @@
 # FutureBench: Benchmarking Temporal Generalization and Encoding Sensitivity in AI-Generated Image Detection
 
-For FutureBench, we used the Flickr API to collect a source archive and selected 5,000 photographs by 510 photographers for FutureBench-Eval (the test split) and 5,000 photographs by 519 photographers for FutureBench-Val, all publicly uploaded to Flickr after the release of the VFMs studied here. The two subsets share neither Flickr photo IDs nor photographer IDs. Eval has a [Raw PNG](FutureBench-Eval/manifest.jsonl) version and an [Aligned JPEG](FutureBench-Eval-Aligned/manifest.jsonl) version that matches the paired original JPEG's encoding. Attribution and [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) information are recorded in the image-free manifests.
+FutureBench tests how AI-generated image detectors behave on recently uploaded photographs and how their results change when the same image pairs are encoded differently. It contains 10,000 Flickr photographs across two splits that share neither Flickr photo IDs nor uploader account IDs. The upload cutoff is **August 19, 2026 UTC**; it refers to upload time, not capture time or first publication. A later upload does not rule out prior training exposure.
 
-**Note:** Please do not train detectors specifically to fit the test set.
+| Component | What it measures |
+| --- | --- |
+| **FutureBench-Val** | 5,000 photographs from 519 accounts and 5,000 Stable Diffusion v1.4 VAE reconstructions, all in PNG, for validation comparisons. |
+| **FutureBench-Eval** | 5,000 photographs from 510 accounts and 30,000 reconstructions from six VAEs, evaluated as [Raw PNG](FutureBench-Eval/manifest.jsonl) and [Aligned JPEG](FutureBench-Eval-Aligned/manifest.jsonl). Aligned keeps the original JPEGs and matches their quantization tables and chroma sampling on the paired reconstructions. |
+| **Text-to-image (T2I)** | Two 1,000-photo Eval subsets pair real photographs with images generated from photo descriptions, not source pixels. Compare Raw and Aligned within each cohort; the cohorts are not interchangeable. |
 
-## Paper results · v6.3.3
+## Main results
 
-The [paper snapshot](paper/v6.3.3/) contains the 14 configurations used in Tables 2–4, the 20-setting validation study, upload dates and text-to-image results. Run `python3 paper/v6.3.3/verify.py` to reproduce the ranking analysis without downloading images or weights.
+At a fixed threshold of 0.5, **all 14 detector configurations** scored lower on Aligned than on Raw when averaged across the six VAEs. Yet the Aligned ranking agreed more closely with the ranking across eight historical benchmarks.
 
-| FutureBench-Eval | Mean balanced accuracy | Rank correlation with the eight-suite mean |
+| FutureBench-Eval view | Mean balanced accuracy | Spearman ρ vs. the eight-benchmark mean |
 | --- | ---: | ---: |
 | Raw (PNG) | 67.49% | 0.204 |
 | Aligned (JPEG) | 57.65% | 0.749 |
 
-All 14 configurations have lower six-VAE mean balanced accuracy on Aligned at threshold 0.5, but **their ranking agrees more closely with historical results**. The two tables below are the original repository leaderboards, not the paper cohort. They include other checkpoints (e.g., CPTFormer) and omit some paper configurations. Do not pool the two sets.
+The 9.84 percentage point drop came almost entirely from missed reconstructions: mean synthetic recall fell from 48.06% to 28.38%, while real recall rounded to 86.92% in both views. Each VAE receives equal weight.
+
+The [frozen results snapshot (v6.3.3)](paper/v6.3.3/) contains the configuration-level results, the 20-setting validation study, upload dates, and T2I results. The [Figure 5 cohort summaries](paper/v6.3.3/flickr-dda-fpr.csv) report aggregate DDA false-positive rates and confidence intervals, not row-level predictions.
+
+The leaderboards below show the **original repository runs**, not the 14 paper configurations. They include checkpoints such as CPTFormer that are not in the paper cohort and omit some configurations from that cohort. Do not pool the two sets.
+
+## Quick start
+
+1. **Check the results.** From the repository root, run these checks with Python 3.11+; no images, model weights, or third-party Python packages are needed.
+
+   ```sh
+   python3 paper/v6.3.3/verify.py
+   python3 verify_release.py
+   python3 verify_additional.py
+   ```
+
+   The first recomputes the paper's rankings and checks the validation aggregates and upload dates. The others check the original repository records and leaderboards. They do not rerun inference or reconstruct uncertainty intervals from individual paper predictions.
+2. **Choose the inputs.** Read the [evaluation protocol](PROTOCOL.md), then pick a split and encoding. This repository contains image-free manifests and results. The image archives are not yet public. Keep the photographer attribution and per-photo license information in the manifests.
+3. **Evaluate a fixed detector.** Do not train or tune on Eval. For a paper-style comparison, keep the checkpoint and preprocessing policy fixed across views, use the 0.5 fake-score threshold, and report real and synthetic recall alongside balanced accuracy. Record the encoding and cohort.
+
+## Citation
+
+If you use FutureBench, cite the work and identify the data revision, split, and encoding you evaluated.
+
+```bibtex
+@misc{zhou-futurebench,
+  author = {Zhou, Xinghui and Huang, Heng and Mao, Ming and Zhang, Weiming},
+  title = {{FutureBench}: Benchmarking Temporal Generalization and Encoding
+           Sensitivity in AI-Generated Image Detection},
+  note = {Preprint},
+  url = {https://github.com/graydove/FutureBench}
+}
+```
 
 ## FutureBench-Eval (Raw Version)
 
@@ -137,7 +173,7 @@ The two validation splits use the same VAE and PNG protocol but differ in photo 
 - [FutureBench Val Linear results and baseline deltas](RESULTS_VAL_FLICKR_LINEAR.md) and [MSCOCO-SD14 Linear results](RESULTS_VAL_MSCOCO_SD14_LINEAR.md).
 - [Full HybridDet results, AUROC, and per-image scores](RESULTS_VAL_FLICKR_HYBRIDDET.md).
 - [All 54 FutureBench-Val result records](results.csv) · [Protocol and licensing](PROTOCOL.md) · Paired manifests: [FutureBench Val](val_post_2026-08-19_sd14/manifest.jsonl), [MSCOCO](val_mscoco_sd14/manifest.jsonl).
-- Run `python3 verify_release.py` to verify both Eval tables against the published records, plus the Val manifests, timeline, metrics, and both sets of Val HybridDet predictions, without downloading images or models.
+- The repository verifier checks both legacy Eval tables against the published records and validates the Val manifests, timeline, metrics, and legacy HybridDet scores.
 
 &nbsp;
 ## Additional Task-Trained Detectors
