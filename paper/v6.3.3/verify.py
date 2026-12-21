@@ -42,12 +42,14 @@ def check_rankings() -> None:
     assert local == {"RRDataset", "ForenSynths", "AIGCDB", "LOKI"}
 
     correct: dict[tuple[str, str], dict[str, int]] = defaultdict(dict)
+    real_counts: dict[tuple[str, str], int] = {}
     for r in rows("eval.csv"):
         key = r["detector"], r["format"]
         vae = r["generator"]
         assert vae not in correct[key] and float(r["threshold"]) == 0.5
         tn, fp, fn, tp = (int(r[k]) for k in ("tn", "fp", "fn", "tp"))
         assert tn + fp == fn + tp == 5000 and min(tn, fp, fn, tp) >= 0
+        assert real_counts.setdefault(key, tn) == tn, key
         assert isclose(float(r["balanced_accuracy"]), (tn + tp) / 10000)
         correct[key][vae] = tn + tp
     assert set(correct) == {(n, f) for n in history for f in ("png", "jpg")}
@@ -97,7 +99,7 @@ def check_uploads() -> None:
     cutoff = datetime.fromisoformat("2026-08-19T00:55:13Z")
     for manifest, dates in [
         ("FutureBench-Eval", "eval_uploads.csv"),
-        ("val_post_2026-08-19_sd14", "../../provenance/flickr_sample_dates.csv"),
+        ("FutureBench-Val", "../../FutureBench-Val/uploads.csv"),
     ]:
         with (HERE.parents[1] / manifest / "manifest.jsonl").open() as src:
             ids = {json.loads(line)["id"] for line in src}

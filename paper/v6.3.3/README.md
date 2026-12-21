@@ -1,17 +1,19 @@
-# FutureBench: Benchmarking Temporal Generalization and Encoding Sensitivity in AI-Generated Image Detection
+# FutureBench paper results
 
-**Paper snapshot · v6.3.3.** Run these commands from the repository root with Python 3.11+ (standard library only):
+[arXiv:2612.30021](https://arxiv.org/abs/2612.30021) · [Evaluation protocol](../../PROTOCOL.md) · [Frozen snapshot cited in Appendix A](https://github.com/graydove/FutureBench/tree/a64a34bb4ad8e87653f454078050401ce385c2c9/paper/v6.3.3)
+
+Run these commands from the repository root with Python 3.11+ (standard library only):
 
 ```sh
 python3 verify_release.py
 python3 paper/v6.3.3/verify.py
 ```
 
-The first command checks repository hashes and the original leaderboard. The second recomputes the paper's rank correlations and mean balanced accuracies, checks validation aggregates and matches upload dates to manifests. Neither reruns inference or reconstructs uncertainty intervals from individual predictions.
+The first command checks the release checksums, split separation and pairing across views. The second recomputes the paper's rank correlations and mean balanced accuracies, checks validation aggregates and matches upload dates to manifests. Neither reruns inference or reconstructs uncertainty intervals from individual predictions.
 
 ## Do historical detector rankings transfer?
 
-Each row reports balanced accuracy (%) for one configuration. The historical column weights the eight benchmarks equally. Raw and Aligned each weight the six VAEs equally at threshold 0.5. The [original leaderboard](../../README.md) covers a different set of configurations. ForensicConcept (CLIP) is supplementary in the paper and is not included in these 14 rows.
+Each row reports balanced accuracy (%) for one configuration. The historical column weights the eight benchmarks equally. Raw and Aligned each weight the six VAEs equally at threshold 0.5. ForensicConcept (CLIP) is supplementary in the paper and is not included in these 14 rows.
 
 | Configuration | Historical mean | Raw | Aligned |
 | :--- | ---: | ---: | ---: |
@@ -50,7 +52,8 @@ Rank agreement is higher on Aligned despite lower mean balanced accuracy (57.65%
 ## Data guide
 
 - **Table 1:** [means](val.csv) and [340 individual settings](val_settings.csv), on a 0–1 scale. Six encoders use 20 text prompt pairs; all 11 use 20 shared 1-NN draws of 1,000 labeled pairs from a 2,000-pair MSCOCO Train bank. The held-out Train control has 1,000 disjoint pairs. COCO Val and FutureBench-Val each have 5,000 pairs. All three query sets use SD v1.4 and PNGs. The reference bank uses JPEG photos and PNG reconstructions.
-- **Tables 2–4:** [Eval counts, B.Acc and AUROC](eval.csv) (fractions) and [historical B.Acc](historical.csv) (percentages). Both files contain 14 main configurations plus ForensicConcept (CLIP). The historical metric and source fields distinguish local scores from reported or derived values. The paper's Appendix B describes the protocols.
-- **Tables 5–8:** [closed-source results](closed-source-bacc.csv), [open-weight models and MiniMax API comparison](metrics.csv) and [five-family paired comparisons](paired.csv). The two studies use different 1,000-photo samples. Scores are percentages; differences are percentage points. The VAE rows in these files refer to the second study's subset, not full Eval.
-- **Figure 5:** [Flickr cohort summaries](flickr-dda-fpr.csv). The 2026 point is the all-2,048-pixel Eval subset, not the mixed-resolution archive sample.
-- **Cutoff:** join [Eval upload times](eval_uploads.csv) and [Val dates](../../provenance/flickr_sample_dates.csv) by photo ID to the [Eval](../../FutureBench-Eval/manifest.jsonl) and [Val](../../val_post_2026-08-19_sd14/manifest.jsonl) manifests. All uploads postdate 2026-08-19 00:55:13 UTC. Upload dates are not capture dates or evidence of first publication.
+- **[Appendix A](https://arxiv.org/html/2612.30021v1#A1), supplementary Val comparison:** ForensicConcept (CLIP) scored 74.06% B.Acc on COCO Val and 63.69% on FutureBench-Val. Real recall was 97.78% and 75.78%, respectively; synthetic recall was 50.34% and 51.60%.
+- **Tables 2–4:** [Eval counts, B.Acc and AUROC](eval.csv) (fractions) and [historical B.Acc](historical.csv) (percentages). Both files contain 14 main configurations plus ForensicConcept (CLIP). The historical metric and source fields distinguish local scores from reported or derived values. Appendix G describes the historical protocols.
+- **Table 5 and Appendix J:** [closed-source results](closed-source-bacc.csv), [open-weight models and MiniMax API comparison](metrics.csv) and [five-family paired comparisons](paired.csv). The two studies use different 1,000-photo samples. Scores are percentages; differences are percentage points. The VAE rows in these files refer to the second study's subset, not full Eval.
+- **Figure 5:** [Flickr cohort summaries](flickr-dda-fpr.csv). These are aggregate DDA false-positive rates and confidence intervals, not individual predictions. The 2026 point uses the Eval subset with a 2,048-pixel long edge, not the mixed-resolution archive sample.
+- **Cutoff:** join [Eval upload times](eval_uploads.csv) and [Val dates](../../FutureBench-Val/uploads.csv) by photo ID to the [Eval](../../FutureBench-Eval/manifest.jsonl) and [Val](../../FutureBench-Val/manifest.jsonl) manifests. All uploads postdate 2026-08-19 00:55:13 UTC. Upload dates are not capture dates or evidence of first publication.

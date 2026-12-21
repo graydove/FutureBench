@@ -1,41 +1,47 @@
-# Experimental Protocol
+# FutureBench evaluation protocol
 
-The [v6.3.3 paper snapshot](paper/v6.3.3/) defines the manuscript cohort and metrics. The Eval protocols below describe the original leaderboard, which uses a different set of checkpoints. The frozen VFM and linear sections describe the original validation runs, not the paper’s 20-setting probes. The manifests and the Raw/Aligned encoding definitions are shared.
+[Paper](https://arxiv.org/html/2612.30021v1) · [Dataset revision](https://huggingface.co/datasets/Dove1996/FutureBench/tree/aa994c78348fb16c866c361067e29a4ffe8ba287) · [Result files](paper/v6.3.3/)
 
-## FutureBench-Eval
+## Choose the cohort and view
 
-Each input format contains 30,000 VAE reconstructions: 5,000 per generator, paired with a shared set of 5,000 real Flickr photos. The same fake images are evaluated as PNG and as JPEG re-encodings matched to the paired real JPEGs' quantization tables and sampling factors. Encoding preserves image dimensions and does not copy EXIF or ICC metadata. Each detector uses the same checkpoint, preprocessing policy, numerical settings, and fixed fake-score threshold of 0.5 across both formats, with no evaluation-set calibration.
+The cutoff is **August 19, 2026 at 00:55:13 UTC**, the initial weight release of MoEViE-H14-448, the latest backbone surveyed. It applies to Flickr uploads, not capture dates or detector training dates. The [Val](FutureBench-Val/uploads.csv) and [Eval](paper/v6.3.3/eval_uploads.csv) timestamps join to the manifests by Flickr photo `id`. The 519 Val and 510 Eval uploader accounts are disjoint. Accounts serve as a proxy for photographers.
 
-[BCNet](https://github.com/rstao-bjtu/BCNet/tree/61fff5ec041dfa195cfe8f8d187cc30a4fac4f2e) uses the released test transform: bilinear resize to 256×256, 224×224 center crop, and ImageNet normalization, followed by the sigmoid of the detector logit. This uses the same checkpoint as Val, but the earlier Val run used bicubic resize. [MIRROR](README.md#ref-detector-mirror-nojpeg) bicubically downsizes images with a short side above 512 pixels, then center-crops to 224×224. Its official path-dependent preprocessing runs an in-memory Pillow JPEG round trip at QF=96 after the crop for Raw PNG inputs (real and fake), but skips it for Aligned JPEG inputs. MIRROR reports the softmax probability of the fake class. Both runs use 16 data loader workers and FP32 without AMP or TF32. See the [BCNet](runs/eval-detectors/bcnet.json) and [MIRROR](runs/eval-detectors/mirror.json) inference audits.
+| Hugging Face configuration | Split | Source rows | Paths relative to the manifest directory |
+| :--- | :--- | ---: | :--- |
+| `val` | `validation` | 5,000 | `real_path`, `fake_path` |
+| `eval-raw` | `test` | 5,000 | `real_path`, construct `<generator>/<id>.png` |
+| `eval-aligned` | `test` | 5,000 | `real_path`, `fake_paths[generator]` |
+| `t2i-closed-raw`, `t2i-closed-aligned` | `test` | 1,000 each | `real_path`, `fake_paths[generator]` |
+| `t2i-open-raw`, `t2i-open-aligned` | `test` | 1,000 each | `real_path`, `fake_paths[generator]` |
 
-[MoEViE-H14-448 + Linear](runs/eval-detectors/moevie_linear.json) uses the [released MoEViE-H14-448 backbone](https://huggingface.co/facebook/MoEViE-H14-448/tree/9c5a613df3855620dd3ac9c1eeef3de65962d90a) and the same frozen-backbone linear head as [FutureBench-Val](#linear). Both formats use bicubic short-side resize to 448, 448×448 center crop, and RGB normalization with mean and standard deviation 0.5 per channel. The frozen vision encoder runs in BF16, with a single FP32 affine head. A logit ≥ 0 means fake (sigmoid score ≥ 0.5); no refitting, calibration, or detector-side JPEG re-encoding was applied. Each Eval format is measured over ten complete inference passes. The Eval CSV reports mean metrics; [per-pass results and sample variances](moevie_statistics.json) use the fraction scale and its square, respectively. AUROC uses the FP32 logits to preserve ranks when sigmoid probabilities round to the same value.
+Use one dataset revision. Extract each ZIP into its parent directory, then pair images across views by `id`, not row order. Do not convert the downloaded files from one format to the other.
 
-[CPTFormer](README.md#ref-detector-cptformer) uses the released 2-class checkpoint. It bilinearly resizes to 256×256, then takes a 224×224 center crop, followed by the native Gaussian blur with a deterministic seed derived from each input file. The RGB and phase branches use the same blurred crop. It does not re-encode the inputs.
+- **Raw:** the source JPEG is decoded with EXIF orientation applied and saved as a lossless PNG. Synthetic images are also PNGs. Raw does not mean camera RAW.
+- **Aligned:** the photograph is the original Flickr JPEG. The synthetic image is JPEG-encoded at its native dimensions using the source quantization tables, component assignments and chroma sampling. Matching these settings does not equalize compression histories.
 
-[DEAR-c and DEAR-r](README.md#ref-detector-dear) use the released checkpoints and the [official full-frame input transform](https://github.com/anti-fake/dear/blob/5e0dc665eee24b632c03be09a27a05319abc9e7f/scripts/inference.py#L65-L88): decode the image as stored in RGB, then apply ImageNet normalization without EXIF transposition, resizing, cropping, or re-encoding. Inference batches same-size images, uses FP32 without AMP, and leaves cuDNN TF32 enabled and matmul TF32 disabled. Balanced accuracy uses the fixed 0.5 fake-probability cutoff; AUROC ranks the original logits. See the [DEAR-c](runs/eval-detectors/dear_c.json) and [DEAR-r](runs/eval-detectors/dear_r.json) audits.
+## Score FutureBench-Eval (Tables 2–4)
 
-The [Eval records](eval_results.csv) contain one row per detector, input format, and generator. TN and FP refer to real photos; FN and TP refer to reconstructions. Each generator group is class-balanced, so its balanced accuracy equals its ordinary accuracy. Mean balanced accuracy and mean AUROC average the six groups equally; the real images are shared across groups and are not six independent sets. The verifier checks the published aggregate records and README tables; it does not rerun model inference or recompute Eval AUROC from per-image scores.
+1. Score each image independently, without showing the detector its counterpart. Keep the checkpoint and detector-native preprocessing fixed across views. Do not train or tune on Eval. See [Appendix A](https://arxiv.org/html/2612.30021v1#A1) for input and scoring policies.
+2. For the main comparison, a synthetic score **≥ 0.5** predicts synthetic. For each VAE, compare 5,000 reconstructions with the same pool of 5,000 real photographs.
+3. Compute real recall as `TN / (TN + FP)`, synthetic recall as `TP / (TP + FN)`, and balanced accuracy as their arithmetic mean. Compute AUROC per VAE using native logits when available, giving ties half credit.
+4. Average each metric equally across `FLUX.1`, `FLUX.2`, `KVAE-2D-3.0`, `MiniMax-H3-Image`, `Qwen-Image-2.1` and `SD3.5-Large`. The real pool counts once. Do not compute ordinary accuracy over the pooled 35,000 images.
+5. Report each view separately. Cross-detector means give each of the 14 main configurations equal weight. Compute differences before rounding. For paired confidence intervals, the paper resamples uploader accounts 20,000 times, retaining all their images together across conditions.
 
-## Dataset construction
+For the historical comparison, first average each configuration's balanced accuracy over the eight benchmarks, then rank the configurations. Compare this ranking with each Eval ranking using Spearman's ρ. The [results guide](paper/v6.3.3/) identifies the supplementary configuration and the historical score sources.
 
-The Flickr Eval and Val each use 5,000 original JPEGs from distinct, owner-disjoint subsets of the source archive. Both splits decode the originals to RGB PNG at native EXIF-oriented dimensions; Eval uses six VAE reconstructions and Val uses Stable Diffusion v1.4. The MSCOCO-SD14 comparison is unchanged. The VAE decodes the encoder posterior mode, without a prompt, U-Net, or diffusion denoising. Padding is removed after inference. For the Aligned Eval, original JPEGs remain unchanged and reconstructions match the paired quantization tables and sampling factors, including the single grayscale profile. Original Flickr licenses and attribution are preserved. Recorded upload dates are not evidence of first public appearance or proof of no prior model exposure.
+## Validation (Table 1)
 
-## Frozen VFM
+FutureBench-Val pairs 5,000 photographs with SD v1.4 VAE reconstructions. The same PNG recipe applies to the COCO Val and held-out COCO Train query sets. Six encoders support a text comparison averaged over 20 prompt pairs. All 11 encoders also use frozen 1-nearest-neighbor classification over 20 shared draws of 1,000 labeled pairs from a 2,000-pair COCO Train reference bank. Neither probe fits weights or thresholds on the query sets. The COCO and Flickr samples differ in more than upload date.
 
-Six image–text models classify via FP32 cosine comparison between the normalized image feature and the two fixed pretrained text features `a real photograph` / `an AI-generated photograph`. Seven vision-only models use exact cosine 1-NN on the model-native frozen visual feature: 5,000 matched real/fake reference pairs drawn with Python `random.Random(42).sample(sorted(train_stems), 5000)` from the original 118,287 paired training examples. Reference labels are used only to return the selected neighbor's class. Both splits use that same reference pool; no test images are used as references. Native image preprocessing is used. Vision inference is BF16, with FP32 cosine; the TIPSv2 native text path is FP32. The full result records identify the method per backbone.
+## Text-to-image studies (Table 5 and Appendix J)
 
-## Linear
+Generators receive descriptions of the photographs, not the photographs themselves. Each generator produces one output per source. Compare Raw and Aligned **within each study**, using the same scoring rule as Eval.
 
-A frozen backbone provides its native feature vector. Only a single FP32 affine binary head was optimized on the historical local training set (236,574 images, balanced classes) for one epoch with AdamW, constant LR `1e-4`, zero weight decay and binary cross-entropy with logits. No LoRA or backbone update is used. Results reuse the original trained checkpoints, checked against the historical replay hashes. Inference uses the native preprocessing, BF16 backbone and FP32 linear head; a logit ≥ 0 means fake. Neither validation split was used for training, checkpoint selection, or threshold calibration.
+- `CloseSource_T2I`: GPT-Image-2.6 Sunburst and Nano-Banana-3 share 1,000 sources from 232 accounts.
+- `OpenSource_T2I`: six local open-weight generators and the MiniMax-H3 API share 1,000 sources from 379 accounts.
 
-## HybridDet
+The studies overlap by 329 photos and use different captioning procedures. For the five-family T2I versus VAE comparison, use the second study's paired subset, not the full Eval averages.
 
-The [official HybridDet release](https://github.com/graydove/HybridDet/tree/c0d59487d56909d51e986011236f252a12f0a211) provides the artifact-driven DINOv3-S/16 (9-channel DCT) and representation-driven DINOv3-H+/16 experts. Both released experts, their original DINOv3 bases, and native 336-pixel center-crop preprocessing without resize were used. The fixed raw-probability router selects the artifact score if it is ≥ 0.992167 and the representation score is < 0.5; otherwise it selects the representation score. The final fake threshold is 0.5, temperatures are 1, and no calibration is fit. FP32 inference, AMP and TF32 off. Both expert weight hashes and the pinned source revision are in the [Flickr metrics](runs/hybriddet-val-flickr/metrics.json) and [MSCOCO metrics](runs/hybriddet-val-mscoco/metrics.json). The detector is a task-trained external comparison, not a zero-shot VFM.
+## Interpretation
 
-## Metrics and publication scope
-
-For each split, both classes contain 5,000 images, so accuracy equals balanced accuracy. The reported class recalls are correct / 5,000. Cross-model averages are equal-weighted over the 13 checkpoints, not estimated from pooled predictions.
-
-Benchmark manifests are released without the image files. Flickr photo IDs, original URLs, credited public photographer names and license URLs are kept for attribution and provenance. Each listed Flickr photo carries [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) per its source record. This repository does not relicense Flickr or COCO images, third-party model code or weights. HybridDet per-image scores refer to relative evaluation paths in the manifest; no trained weights, local credentials or internal logs are included.
-
-Primary papers for all evaluated model families are listed in [References](README.md#references).
+The Flickr photographs were not independently authenticated. A later upload cannot exclude previous circulation or model exposure. The paired comparison measures sensitivity to encoding, not which cues caused a change in score. A detector score alone does not establish that an image is synthetic.
