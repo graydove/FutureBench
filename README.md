@@ -25,14 +25,15 @@ In two separate text-to-image (T2I) studies, mean balanced accuracy across detec
 
 ## Additional FutureBench-Eval results
 
-Two additional checkpoints evaluated on the same six VAEs. All values are percentages. The paper's 14-configuration averages above remain unchanged.
+Three additional checkpoints evaluated on the same six VAEs. All values are percentages. The paper's 14-configuration averages above remain unchanged.
 
 | Detector | Raw B.Acc | Raw AUROC | Aligned B.Acc | Aligned AUROC |
 | :--- | ---: | ---: | ---: | ---: |
 | OmniAID-DINO v2 | 50.30 | 52.85 | 50.33 | 52.97 |
 | SICA (train) | 56.81 | 63.35 | 50.06 | 51.44 |
+| SimLBR (GenImage) | 50.44 | 50.70 | 49.73 | 49.65 |
 
-[Full 16-configuration leaderboard and evaluation details](results/) · [Per-VAE results for both added checkpoints](results/eval.csv)
+[Full 17-configuration leaderboard and evaluation details](results/) · [Per-VAE results for all three added checkpoints](results/eval.csv)
 
 ## Verify the paper results
 

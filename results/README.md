@@ -2,7 +2,7 @@
 
 [Evaluation protocol](../PROTOCOL.md) · [Paper results](../paper/v6.3.3/eval.csv) · [Additional results](eval.csv)
 
-The table combines the 14 main paper configurations with OmniAID-DINO v2 and SICA (train). It is sorted by unrounded Aligned balanced accuracy. All metrics are percentages, averaged equally over six VAEs. The paper's historical rank comparison and cross-detector means use only the original 14 configurations.
+The table combines the 14 main paper configurations with OmniAID-DINO v2, SICA (train) and SimLBR (GenImage). It is sorted by unrounded Aligned balanced accuracy. All metrics are percentages, averaged equally over six VAEs. The paper's historical rank comparison and cross-detector means use only the original 14 configurations.
 
 | Detector | Raw B.Acc | Raw AUROC | Aligned B.Acc | Aligned AUROC |
 | :--- | ---: | ---: | ---: | ---: |
@@ -21,16 +21,18 @@ The table combines the 14 main paper configurations with OmniAID-DINO v2 and SIC
 | AIDE (SD v1.4) | 76.62 | 86.24 | 50.36 | 52.43 |
 | OmniAID-DINO v2 | 50.30 | 52.85 | 50.33 | 52.97 |
 | SICA (train) | 56.81 | 63.35 | 50.06 | 51.44 |
+| SimLBR (GenImage) | 50.44 | 50.70 | 49.73 | 49.65 |
 | FatFormer | 52.32 | 55.45 | 49.04 | 46.44 |
 
 ## Additional checkpoints
 
-Both detectors used the released weights and the same preprocessing in both views. Each view contains 5,000 Flickr photographs and 5,000 reconstructions per VAE. Each image was scored independently. We used no training or threshold selection on Eval.
+All three detectors used the released weights and the same preprocessing in both views. Each view contains 5,000 Flickr photographs and 5,000 reconstructions per VAE. Each image was scored independently. We used no training or threshold selection on Eval.
 
 - **OmniAID-DINO v2** ([ICML 2026](https://proceedings.mlr.press/v306/guo26ag.html), [inference code](https://github.com/yunncheng/OmniAID/blob/40749406fbcd8893c11a160edf4a72a2d4dc7056/reward/omniaid-dino.py), [weights](https://huggingface.co/Yunncheng/OmniAID/blob/279cae7398ac6636f46fc4668f755f11210b36bf/ckpt/checkpoint_omniaid_dino_v2.pth)). The v2 checkpoint uses DINOv3 ViT-L/16. We resized RGB images to 448 × 448 with bilinear interpolation and used ImageNet normalization. The synthetic score is the class-1 softmax probability. AUROC uses the class-1 minus class-0 logit.
 - **SICA (train)** ([ICML 2026](https://proceedings.mlr.press/v306/du26g.html), [inference code](https://github.com/venus-guangjian/SICA_OpenMMSec/blob/def6e344ca3f18a2313adb6be3bd1f8fb8d27e7d/model.py), [weights](https://drive.google.com/drive/folders/1HQ2tj_1aeeoWP7meAf01fqVHmsAcEGPU)). We used the OpenMMSec training-split checkpoint with CLIP ViT-L/14. We resized the shorter side to 224 pixels with bicubic interpolation, center-cropped 224 × 224 and used CLIP normalization. The synthetic score is the sigmoid of the binary logit. AUROC uses that logit.
+- **SimLBR (GenImage)** ([CVPR 2026](https://arxiv.org/abs/2602.20412), [inference code](https://github.com/mvrl/SimLBR/blob/ac90f86eafaaffdbce08e274d6b831e40d50887e/simlbr/predict.py), [weights](https://huggingface.co/MVRL/SimLBR/tree/d92b9a5c34c39ed2ea05ce164f85716bf7fa82c9/genimage)). We used the GenImage SD v1.4 classification head on the normalized CLS token of frozen DINOv3 ViT-L/16 (LVD-1689M). We converted the Hugging Face backbone tensors to the native DINOv3 layout, combining query, key and value projections and retaining the fixed key masks and rotary position frequencies. We resized RGB tensors to 256 × 256 with antialiased bilinear interpolation and applied the released mean (0.430, 0.411, 0.296) and standard deviation (0.213, 0.156, 0.143). The synthetic score is the sigmoid of the binary logit. AUROC uses the logit.
 
-We decoded images in stored orientation with Pillow, without additional JPEG encoding. We ran both models on an RTX 4090 in FP32 with TF32 disabled, using PyTorch 2.12.0 and batches of up to 32. The first 32 disjoint Val pairs served as a check against prior predictions. All 64 binary decisions per detector matched.
+We decoded images in stored orientation with Pillow, without additional JPEG encoding. We used an RTX 4090 in FP32 with TF32 disabled and PyTorch 2.12.0. Batch sizes were up to 32 for OmniAID and SICA and 64 for SimLBR. On 32 held-out Val pairs, OmniAID and SICA matched all previous binary decisions. For SimLBR, the native DINOv3 implementation and the Hugging Face implementation agreed on all 64 decisions with the same backbone weights.
 
 ## Reading the CSV
 
@@ -40,3 +42,5 @@ Each row in [eval.csv](eval.csv) compares one VAE with the shared real pool. The
 | :--- | :--- |
 | `checkpoint_omniaid_dino_v2.pth` | `8135cf83a7acbd3d88e457062f7ad693b1f2e27ffc8d5ae7ec73fcb5de806ea9` |
 | `sica_weight_train.pth` | `0c6ebd56280d437576a573a6fcfe2c34b115ab9a7e1338cadde6ab4f1efafc60` |
+| `genimage/model.safetensors` (SimLBR head) | `d829f60e91a8c8b7d1acbb99c59bb8271001401705d8cf73ce229fd91f46226b` |
+| `model.safetensors` (SimLBR DINOv3 ViT-L/16 backbone) | `dcb2e45127cccbf1601e5f42fef165eea275c8e5213197e8dcf3f48822718179` |
