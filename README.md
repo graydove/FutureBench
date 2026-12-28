@@ -25,7 +25,7 @@ In two separate text-to-image (T2I) studies, mean balanced accuracy across detec
 
 ## Additional FutureBench-Eval results
 
-Six additional checkpoints evaluated on the same six VAEs. All values are percentages. The paper's 14-configuration averages above remain unchanged.
+Eight additional checkpoints evaluated on the same six VAEs. All values are percentages. The paper's 14-configuration averages above remain unchanged.
 
 | Detector | Raw B.Acc | Raw AUROC | Aligned B.Acc | Aligned AUROC |
 | :--- | ---: | ---: | ---: | ---: |
@@ -35,8 +35,10 @@ Six additional checkpoints evaluated on the same six VAEs. All values are percen
 | RA-Det | 75.02 | 83.01 | 57.64 | 59.01 |
 | SDAIE-BC | 97.23 | 99.58 | 50.46 | 58.26 |
 | PoundNet (ProGAN) | 49.70 | 48.99 | 49.68 | 48.78 |
+| LTD (UFD ProGAN) | 69.50 | 82.88 | 50.27 | 50.09 |
+| DGS-Net | 93.80 | 98.19 | 50.15 | 47.47 |
 
-[Full 20-configuration leaderboard and evaluation details](results/) · [Per-VAE results for all six added checkpoints](results/eval.csv)
+[Full 22-configuration leaderboard and evaluation details](results/) · [Per-VAE results for all eight added checkpoints](results/eval.csv)
 
 ## Verify the paper results
 
