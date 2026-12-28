@@ -1,5 +1,6 @@
 """Check the FutureBench release without downloading the image archives."""
 
+import csv
 import hashlib
 import json
 import re
@@ -38,6 +39,8 @@ def check_files() -> None:
         "README.md",
         "PROTOCOL.md",
         "verify_release.py",
+        "results/README.md",
+        "results/eval.csv",
         "figures/FutureBench-Comparison.png",
         "FutureBench-Val/uploads.csv",
         "FutureBench-Val/manifest.jsonl",
@@ -126,9 +129,27 @@ def check_cohorts() -> None:
     assert len(studies[0] & studies[1]) == 329
 
 
+def check_additional_eval() -> None:
+    methods = {"OmniAID-DINO v2", "SICA (train)"}
+    expected = {(m, f, v) for m in methods for f in ("png", "jpg") for v in VAES}
+    real: dict[tuple[str, str], int] = {}
+    with (ROOT / "results/eval.csv").open(newline="", encoding="utf-8") as src:
+        for row in csv.DictReader(src):
+            key = row["detector"], row["format"], row["generator"]
+            assert key in expected and float(row["threshold"]) == 0.5, key
+            expected.remove(key)
+            tn, fp, fn, tp = (int(row[k]) for k in ("tn", "fp", "fn", "tp"))
+            assert min(tn, fp, fn, tp) >= 0 and tn + fp == fn + tp == 5000, key
+            assert real.setdefault(key[:2], tn) == tn, key
+            assert float(row["balanced_accuracy"]) == (tn + tp) / 10000, key
+            assert 0 <= float(row["auroc"]) <= 1, key
+    assert not expected, expected
+
+
 if __name__ == "__main__":
     if not __debug__:
         raise SystemExit("Run without -O to enable data checks.")
     check_files()
     check_cohorts()
-    print("Verified: release checksums, Val/Eval separation and paired Eval/T2I views.")
+    check_additional_eval()
+    print("Verified: checksums, cohort separation, paired views and additional Eval rows.")

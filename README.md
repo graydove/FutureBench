@@ -23,6 +23,17 @@ The chart shows percentages from 40 to 100. Black ticks in the Aligned panel mar
 
 In two separate text-to-image (T2I) studies, mean balanced accuracy across detectors also fell on Aligned for each of the nine generators ([Table 5](https://arxiv.org/html/2612.30021v1#S6.T5)).
 
+## Additional FutureBench-Eval results
+
+Two additional checkpoints evaluated on the same six VAEs. All values are percentages. The paper's 14-configuration averages above remain unchanged.
+
+| Detector | Raw B.Acc | Raw AUROC | Aligned B.Acc | Aligned AUROC |
+| :--- | ---: | ---: | ---: | ---: |
+| OmniAID-DINO v2 | 50.30 | 52.85 | 50.33 | 52.97 |
+| SICA (train) | 56.81 | 63.35 | 50.06 | 51.44 |
+
+[Full 16-configuration leaderboard and evaluation details](results/) · [Per-VAE results for both added checkpoints](results/eval.csv)
+
 ## Verify the paper results
 
 From the repository root, run with Python 3.11 or later. No image downloads, model weights or third-party packages are needed.
