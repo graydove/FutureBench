@@ -130,7 +130,7 @@ def check_cohorts() -> None:
 
 
 def check_additional_eval() -> None:
-    methods = {"OmniAID-DINO v2", "SICA (train)", "SimLBR (GenImage)"}
+    methods = {"OmniAID-DINO v2", "SICA (train)", "SimLBR (GenImage)", "RA-Det"}
     expected = {(m, f, v) for m in methods for f in ("png", "jpg") for v in VAES}
     real: dict[tuple[str, str], int] = {}
     with (ROOT / "results/eval.csv").open(newline="", encoding="utf-8") as src:
