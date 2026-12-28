@@ -2,7 +2,7 @@
 
 [Evaluation protocol](../PROTOCOL.md) · [Paper results](../paper/v6.3.3/eval.csv) · [Additional results](eval.csv)
 
-The table combines the 14 main paper configurations with OmniAID-DINO v2, SICA (train), SimLBR (GenImage) and RA-Det. It is sorted by unrounded Aligned balanced accuracy. All metrics are percentages, averaged equally over six VAEs. The paper's historical rank comparison and cross-detector means use only the original 14 configurations.
+The table combines the 14 main paper configurations with OmniAID-DINO v2, SICA (train), SimLBR (GenImage), RA-Det and SDAIE-BC. It is sorted by unrounded Aligned balanced accuracy. All metrics are percentages, averaged equally over six VAEs. The paper's historical rank comparison and cross-detector means use only the original 14 configurations.
 
 | Detector | Raw B.Acc | Raw AUROC | Aligned B.Acc | Aligned AUROC |
 | :--- | ---: | ---: | ---: | ---: |
@@ -19,6 +19,7 @@ The table combines the 14 main paper configurations with OmniAID-DINO v2, SICA (
 | Stay-Positive (Rajan+) | 54.70 | 83.46 | 52.35 | 76.70 |
 | AlignedForensics (Ours-Sync) | 53.63 | 63.39 | 51.88 | 71.08 |
 | C2P-CLIP (GenImage) | 78.82 | 89.78 | 51.24 | 52.81 |
+| SDAIE-BC | 97.23 | 99.58 | 50.46 | 58.26 |
 | AIDE (SD v1.4) | 76.62 | 86.24 | 50.36 | 52.43 |
 | OmniAID-DINO v2 | 50.30 | 52.85 | 50.33 | 52.97 |
 | SICA (train) | 56.81 | 63.35 | 50.06 | 51.44 |
@@ -27,7 +28,7 @@ The table combines the 14 main paper configurations with OmniAID-DINO v2, SICA (
 
 ## Additional checkpoints
 
-All four detectors used the released weights and the same preprocessing in both views. Each view contains 5,000 Flickr photographs and 5,000 reconstructions per VAE. Each image was scored independently. We used no training or threshold selection on Eval.
+All five detectors used the released weights and the same preprocessing in both views. Each view contains 5,000 Flickr photographs and 5,000 reconstructions per VAE. Each image was scored independently. We used no training or threshold selection on Eval.
 
 - **OmniAID-DINO v2** ([ICML 2026](https://proceedings.mlr.press/v306/guo26ag.html), [inference code](https://github.com/yunncheng/OmniAID/blob/40749406fbcd8893c11a160edf4a72a2d4dc7056/reward/omniaid-dino.py), [weights](https://huggingface.co/Yunncheng/OmniAID/blob/279cae7398ac6636f46fc4668f755f11210b36bf/ckpt/checkpoint_omniaid_dino_v2.pth)). The v2 checkpoint uses DINOv3 ViT-L/16. We resized RGB images to 448 × 448 with bilinear interpolation and used ImageNet normalization. The synthetic score is the class-1 softmax probability. AUROC uses the class-1 minus class-0 logit.
 - **SICA (train)** ([ICML 2026](https://proceedings.mlr.press/v306/du26g.html), [inference code](https://github.com/venus-guangjian/SICA_OpenMMSec/blob/def6e344ca3f18a2313adb6be3bd1f8fb8d27e7d/model.py), [weights](https://drive.google.com/drive/folders/1HQ2tj_1aeeoWP7meAf01fqVHmsAcEGPU)). We used the OpenMMSec training-split checkpoint with CLIP ViT-L/14. We resized the shorter side to 224 pixels with bicubic interpolation, center-cropped 224 × 224 and used CLIP normalization. The synthetic score is the sigmoid of the binary logit. AUROC uses that logit.
@@ -35,8 +36,11 @@ All four detectors used the released weights and the same preprocessing in both 
 - **RA-Det** ([ICML 2026](https://proceedings.mlr.press/v306/wang26ad.html), [validation code](https://github.com/dongdongunique/RA-Det/blob/591d4c0d24798b49dc881af58093883c6fdf45f9/trainers/embedding_trainer.py#L540-L687), [weights](https://huggingface.co/dongdongunique/RA-Det-Checkpoints/tree/0dc6c271b513b9a5dc7a4fec8aa7f1223491a6b1)). We used the released four-branch ensemble, a 224 × 224 center crop at native resolution and ImageNet normalization. The frozen DINOv3 ViT-L/16 encoder uses BF16 autocast as in the authors' implementation. The perturbation budget is 16/255. The detector takes the maximum synthetic probability over the four branches. We used its fused logit for AUROC and the fixed FutureBench threshold of 0.5 for both views. We did not optimize thresholds on Eval.
 
   The decoder input includes random noise. We kept photo IDs in manifest order, used 500-image blocks and reset the PyTorch seed to 20261229 plus the zero-based block index within each group. Corresponding Raw and Aligned inputs therefore used the same noise draws. We checked the scoring path against the authors' evaluator on 32 held-out Val pairs.
+- **SDAIE-BC** ([TPAMI 2026](https://doi.org/10.1109/TPAMI.2026.3654274), [binary evaluation](https://github.com/Ekko-zn/SDAIE/blob/532f0fe3773e591b73d5c28924a579707f789cc4/bc_eval.py), [weights](https://drive.google.com/drive/folders/10cMAWnlo6SFLdp5gR3ykiQHwRRbOJlT-)). We used the released binary classifier with adaptive, non-overlapping 64 × 64 patches and CLIP normalization. The checkpoint includes the EXIF teacher used in training. Its 67 backbone tensors matched the separate EXIF checkpoint. Inference uses the trained binary branch and the image pixels alone. The synthetic score is one minus the class-0 softmax probability. AUROC uses the class-1 minus class-0 logit.
 
-We decoded images in stored orientation with Pillow, without additional JPEG encoding. We used an RTX 4090 with PyTorch 2.12.0 and TF32 disabled. Computation used FP32 except for the encoder autocast in RA-Det. Batch sizes were up to 32 for OmniAID, SICA and RA-Det and 64 for SimLBR. On 32 held-out Val pairs, OmniAID and SICA matched all previous binary decisions. For SimLBR, the native DINOv3 implementation and the Hugging Face implementation agreed on all 64 decisions with the same backbone weights.
+  We preserved the [released crop order](https://github.com/Ekko-zn/SDAIE/blob/532f0fe3773e591b73d5c28924a579707f789cc4/utils.py#L366-L400). The loader rounds each dimension down to a multiple of 64 and passes width first to a center crop that expects height first. This can pad one dimension and crop the other on non-square images. Changing only the order flipped 3 of 64 decisions on a held-out Val sample. The leaderboard uses the original order.
+
+We decoded images in stored orientation with Pillow, without additional JPEG encoding. We used an RTX 4090 with PyTorch 2.12.0 and TF32 disabled. Computation used FP32 except for the encoder autocast in RA-Det. Batch sizes were 1 for SDAIE-BC, up to 32 for OmniAID, SICA and RA-Det, and up to 64 for SimLBR. On 32 held-out Val pairs, OmniAID and SICA matched all previous binary decisions. For SimLBR, the native DINOv3 implementation and the Hugging Face implementation agreed on all 64 decisions with the same backbone weights.
 
 ## Reading the CSV
 
@@ -49,3 +53,5 @@ Each row in [eval.csv](eval.csv) compares one VAE with the shared real pool. The
 | `genimage/model.safetensors` (SimLBR head) | `d829f60e91a8c8b7d1acbb99c59bb8271001401705d8cf73ce229fd91f46226b` |
 | `model.safetensors` (SimLBR DINOv3 ViT-L/16 backbone) | `dcb2e45127cccbf1601e5f42fef165eea275c8e5213197e8dcf3f48822718179` |
 | `checkpoint_best.pt` (RA-Det) | `a9af9050fab46ce5d23ddd012cbe942a0c5327891cc61d1c1b03efe33c891fb3` |
+| `pretrained_BC.pth` (SDAIE binary classifier) | `b944188ca2d7e059bb0d1102cb6888a69fae628c48ecaa95e1a59452767b2646` |
+| `pretrained_EXIF.pth` (SDAIE teacher check) | `e5f12e8797ab3141c4a9b96f9a2ca9218918ca0a54e5557f1dde8a06790ebd89` |
