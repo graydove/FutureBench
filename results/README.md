@@ -1,6 +1,6 @@
 # FutureBench-Eval leaderboard
 
-[Evaluation protocol](../PROTOCOL.md) · [Paper results](../paper/v6.3.3/eval.csv) · [Additional results](eval.csv)
+[Evaluation protocol](../PROTOCOL.md) · [Paper results](../paper/v6.3.3/eval.csv) · [Additional results](eval.csv) · [T2I leaderboards for all 22 configurations](t2i/)
 
 The table combines the 14 main paper configurations with OmniAID-DINO v2, SICA (train), SimLBR (GenImage), RA-Det, SDAIE-BC, PoundNet (ProGAN), LTD (UFD ProGAN) and DGS-Net. It is sorted by unrounded Aligned balanced accuracy. All metrics are percentages, averaged equally over six VAEs. The paper's historical rank comparison and cross-detector means use only the original 14 configurations.
 

@@ -41,6 +41,8 @@ def check_files() -> None:
         "verify_release.py",
         "results/README.md",
         "results/eval.csv",
+        "results/t2i/README.md",
+        "results/t2i/metrics.csv",
         "figures/FutureBench-Comparison.png",
         "FutureBench-Val/uploads.csv",
         "FutureBench-Val/manifest.jsonl",
@@ -129,20 +131,48 @@ def check_cohorts() -> None:
     assert len(studies[0] & studies[1]) == 329
 
 
-def check_additional_eval() -> None:
-    methods = {"OmniAID-DINO v2", "SICA (train)", "SimLBR (GenImage)", "RA-Det", "SDAIE-BC", "PoundNet (ProGAN)", "LTD (UFD ProGAN)", "DGS-Net"}
-    expected = {(m, f, v) for m in methods for f in ("png", "jpg") for v in VAES}
-    real: dict[tuple[str, str], int] = {}
-    with (ROOT / "results/eval.csv").open(newline="", encoding="utf-8") as src:
+def detectors(file: str) -> set[str]:
+    with (ROOT / file).open(newline="", encoding="utf-8") as src:
+        return {row["detector"] for row in csv.DictReader(src)}
+
+
+def check_results() -> None:
+    added = {
+        "OmniAID-DINO v2", "SICA (train)", "SimLBR (GenImage)", "RA-Det",
+        "SDAIE-BC", "PoundNet (ProGAN)", "LTD (UFD ProGAN)", "DGS-Net",
+    }
+    main = detectors("paper/v6.3.3/eval.csv") - {"ForensicConcept (CLIP)"}
+    assert len(main) == 14 and main.isdisjoint(added)
+    check_metrics("results/eval.csv", added, {"Eval": VAES}, 5000)
+    generators = {study: names for study, (_, names) in STUDIES.items()}
+    check_metrics("results/t2i/metrics.csv", main | added, generators, 1000)
+
+
+def check_metrics(
+    file: str, methods: set[str], studies: dict[str, set[str]], size: int
+) -> None:
+    expected = {
+        (m, s, f, g)
+        for m in methods
+        for s, names in studies.items()
+        for f in ("png", "jpg")
+        for g in names
+    }
+    real: dict[tuple[str, str, str], int] = {}
+    with (ROOT / file).open(newline="", encoding="utf-8") as src:
         for row in csv.DictReader(src):
-            key = row["detector"], row["format"], row["generator"]
+            study = row["study"] if file != "results/eval.csv" else "Eval"
+            key = row["detector"], study, row["format"], row["generator"]
             assert key in expected and float(row["threshold"]) == 0.5, key
             expected.remove(key)
             tn, fp, fn, tp = (int(row[k]) for k in ("tn", "fp", "fn", "tp"))
-            assert min(tn, fp, fn, tp) >= 0 and tn + fp == fn + tp == 5000, key
-            assert real.setdefault(key[:2], tn) == tn, key
-            assert float(row["balanced_accuracy"]) == (tn + tp) / 10000, key
+            assert min(tn, fp, fn, tp) >= 0 and tn + fp == fn + tp == size, key
+            assert real.setdefault(key[:3], tn) == tn, key
+            assert float(row["balanced_accuracy"]) == (tn + tp) / (2 * size), key
             assert 0 <= float(row["auroc"]) <= 1, key
+            if study != "Eval":
+                assert float(row["real_recall"]) == tn / size, key
+                assert float(row["synthetic_recall"]) == tp / size, key
     assert not expected, expected
 
 
@@ -151,5 +181,5 @@ if __name__ == "__main__":
         raise SystemExit("Run without -O to enable data checks.")
     check_files()
     check_cohorts()
-    check_additional_eval()
-    print("Verified: checksums, cohort separation, paired views and additional Eval rows.")
+    check_results()
+    print("Verified: checksums, cohort separation, paired views, additional Eval rows and 396 T2I rows.")

@@ -1,0 +1,397 @@
+detector,study,format,generator,tn,fp,fn,tp,balanced_accuracy,auroc,threshold,real_recall,synthetic_recall
+AIDE (SD v1.4),CloseSource_T2I,png,GPT-Image-2.6-Sunburst,986,14,895,105,0.5455,0.667215,0.5,0.986,0.105
+AIDE (SD v1.4),CloseSource_T2I,png,Nano-Banana-3,986,14,941,59,0.5225,0.60595,0.5,0.986,0.059
+AIDE (SD v1.4),CloseSource_T2I,jpg,GPT-Image-2.6-Sunburst,986,14,991,9,0.4975,0.410261,0.5,0.986,0.009
+AIDE (SD v1.4),CloseSource_T2I,jpg,Nano-Banana-3,986,14,991,9,0.4975,0.350913,0.5,0.986,0.009
+AlignedForensics (Ours-Sync),CloseSource_T2I,png,GPT-Image-2.6-Sunburst,1000,0,763,237,0.6185,0.937301,0.5,1.0,0.237
+AlignedForensics (Ours-Sync),CloseSource_T2I,png,Nano-Banana-3,1000,0,349,651,0.8255,0.969894,0.5,1.0,0.651
+AlignedForensics (Ours-Sync),CloseSource_T2I,jpg,GPT-Image-2.6-Sunburst,1000,0,897,103,0.5515,0.939344,0.5,1.0,0.103
+AlignedForensics (Ours-Sync),CloseSource_T2I,jpg,Nano-Banana-3,1000,0,562,438,0.719,0.950907,0.5,1.0,0.438
+B-Free,CloseSource_T2I,png,GPT-Image-2.6-Sunburst,956,44,736,264,0.61,0.736173,0.5,0.956,0.264
+B-Free,CloseSource_T2I,png,Nano-Banana-3,956,44,483,517,0.7365,0.889948,0.5,0.956,0.517
+B-Free,CloseSource_T2I,jpg,GPT-Image-2.6-Sunburst,956,44,641,359,0.6575,0.802284,0.5,0.956,0.359
+B-Free,CloseSource_T2I,jpg,Nano-Banana-3,956,44,579,421,0.6885,0.849763,0.5,0.956,0.421
+C2P-CLIP (GenImage),CloseSource_T2I,png,GPT-Image-2.6-Sunburst,625,375,0,1000,0.8125,0.9673195,0.5,0.625,1.0
+C2P-CLIP (GenImage),CloseSource_T2I,png,Nano-Banana-3,625,375,33,967,0.796,0.8988295,0.5,0.625,0.967
+C2P-CLIP (GenImage),CloseSource_T2I,jpg,GPT-Image-2.6-Sunburst,625,375,665,335,0.48,0.5187865,0.5,0.625,0.335
+C2P-CLIP (GenImage),CloseSource_T2I,jpg,Nano-Banana-3,625,375,578,422,0.5235,0.567849,0.5,0.625,0.422
+DDA,CloseSource_T2I,png,GPT-Image-2.6-Sunburst,929,71,87,913,0.921,0.977378,0.5,0.929,0.913
+DDA,CloseSource_T2I,png,Nano-Banana-3,929,71,175,825,0.877,0.957838,0.5,0.929,0.825
+DDA,CloseSource_T2I,jpg,GPT-Image-2.6-Sunburst,929,71,350,650,0.7895,0.889239,0.5,0.929,0.65
+DDA,CloseSource_T2I,jpg,Nano-Banana-3,929,71,503,497,0.713,0.858374,0.5,0.929,0.497
+DEAR-c,CloseSource_T2I,png,GPT-Image-2.6-Sunburst,983,17,1,999,0.991,0.999942,0.5,0.983,0.999
+DEAR-c,CloseSource_T2I,png,Nano-Banana-3,983,17,15,985,0.984,0.998628,0.5,0.983,0.985
+DEAR-c,CloseSource_T2I,jpg,GPT-Image-2.6-Sunburst,983,17,30,970,0.9765,0.997914,0.5,0.983,0.97
+DEAR-c,CloseSource_T2I,jpg,Nano-Banana-3,983,17,65,935,0.959,0.990928,0.5,0.983,0.935
+DEAR-r,CloseSource_T2I,png,GPT-Image-2.6-Sunburst,991,9,7,993,0.992,0.999552,0.5,0.991,0.993
+DEAR-r,CloseSource_T2I,png,Nano-Banana-3,991,9,54,946,0.9685,0.995248,0.5,0.991,0.946
+DEAR-r,CloseSource_T2I,jpg,GPT-Image-2.6-Sunburst,991,9,336,664,0.8275,0.983225,0.5,0.991,0.664
+DEAR-r,CloseSource_T2I,jpg,Nano-Banana-3,991,9,224,776,0.8835,0.965036,0.5,0.991,0.776
+DGS-Net,CloseSource_T2I,png,GPT-Image-2.6-Sunburst,998,2,8,992,0.995,0.999908,0.5,0.998,0.992
+DGS-Net,CloseSource_T2I,png,Nano-Banana-3,998,2,950,50,0.524,0.840606,0.5,0.998,0.05
+DGS-Net,CloseSource_T2I,jpg,GPT-Image-2.6-Sunburst,998,2,994,6,0.502,0.4639355,0.5,0.998,0.006
+DGS-Net,CloseSource_T2I,jpg,Nano-Banana-3,998,2,998,2,0.5,0.4082695,0.5,0.998,0.002
+DRCT (CLIP-L/14),CloseSource_T2I,png,GPT-Image-2.6-Sunburst,359,641,187,813,0.586,0.618912,0.5,0.359,0.813
+DRCT (CLIP-L/14),CloseSource_T2I,png,Nano-Banana-3,359,641,69,931,0.645,0.756613,0.5,0.359,0.931
+DRCT (CLIP-L/14),CloseSource_T2I,jpg,GPT-Image-2.6-Sunburst,359,641,300,700,0.5295,0.544346,0.5,0.359,0.7
+DRCT (CLIP-L/14),CloseSource_T2I,jpg,Nano-Banana-3,359,641,193,807,0.583,0.634844,0.5,0.359,0.807
+FatFormer,CloseSource_T2I,png,GPT-Image-2.6-Sunburst,905,95,863,137,0.521,0.469494,0.5,0.905,0.137
+FatFormer,CloseSource_T2I,png,Nano-Banana-3,905,95,866,134,0.5195,0.5192655,0.5,0.905,0.134
+FatFormer,CloseSource_T2I,jpg,GPT-Image-2.6-Sunburst,905,95,938,62,0.4835,0.368134,0.5,0.905,0.062
+FatFormer,CloseSource_T2I,jpg,Nano-Banana-3,905,95,920,80,0.4925,0.464512,0.5,0.905,0.08
+ForensicConcept (DINOv3),CloseSource_T2I,png,GPT-Image-2.6-Sunburst,658,342,56,944,0.801,0.923206,0.5,0.658,0.944
+ForensicConcept (DINOv3),CloseSource_T2I,png,Nano-Banana-3,658,342,186,814,0.736,0.837679,0.5,0.658,0.814
+ForensicConcept (DINOv3),CloseSource_T2I,jpg,GPT-Image-2.6-Sunburst,658,342,252,748,0.703,0.7794685,0.5,0.658,0.748
+ForensicConcept (DINOv3),CloseSource_T2I,jpg,Nano-Banana-3,658,342,279,721,0.6895,0.768787,0.5,0.658,0.721
+GAPL,CloseSource_T2I,png,GPT-Image-2.6-Sunburst,805,195,16,984,0.8945,0.985008,0.5,0.805,0.984
+GAPL,CloseSource_T2I,png,Nano-Banana-3,805,195,521,479,0.642,0.726101,0.5,0.805,0.479
+GAPL,CloseSource_T2I,jpg,GPT-Image-2.6-Sunburst,805,195,263,737,0.771,0.8561955,0.5,0.805,0.737
+GAPL,CloseSource_T2I,jpg,Nano-Banana-3,805,195,621,379,0.592,0.663473,0.5,0.805,0.379
+LTD (UFD ProGAN),CloseSource_T2I,png,GPT-Image-2.6-Sunburst,967,33,200,800,0.8835,0.970596,0.5,0.967,0.8
+LTD (UFD ProGAN),CloseSource_T2I,png,Nano-Banana-3,967,33,994,6,0.4865,0.489061,0.5,0.967,0.006
+LTD (UFD ProGAN),CloseSource_T2I,jpg,GPT-Image-2.6-Sunburst,967,33,952,48,0.5075,0.529998,0.5,0.967,0.048
+LTD (UFD ProGAN),CloseSource_T2I,jpg,Nano-Banana-3,967,33,999,1,0.484,0.264757,0.5,0.967,0.001
+OmniAID-DINO v2,CloseSource_T2I,png,GPT-Image-2.6-Sunburst,993,7,921,79,0.536,0.64852,0.5,0.993,0.079
+OmniAID-DINO v2,CloseSource_T2I,png,Nano-Banana-3,993,7,971,29,0.511,0.592711,0.5,0.993,0.029
+OmniAID-DINO v2,CloseSource_T2I,jpg,GPT-Image-2.6-Sunburst,993,7,917,83,0.538,0.658947,0.5,0.993,0.083
+OmniAID-DINO v2,CloseSource_T2I,jpg,Nano-Banana-3,993,7,968,32,0.5125,0.606495,0.5,0.993,0.032
+PROBE (DINOv2),CloseSource_T2I,png,GPT-Image-2.6-Sunburst,984,16,125,875,0.9295,0.986382,0.5,0.984,0.875
+PROBE (DINOv2),CloseSource_T2I,png,Nano-Banana-3,984,16,436,564,0.774,0.946601,0.5,0.984,0.564
+PROBE (DINOv2),CloseSource_T2I,jpg,GPT-Image-2.6-Sunburst,984,16,98,902,0.943,0.988575,0.5,0.984,0.902
+PROBE (DINOv2),CloseSource_T2I,jpg,Nano-Banana-3,984,16,557,443,0.7135,0.923495,0.5,0.984,0.443
+PoundNet (ProGAN),CloseSource_T2I,png,GPT-Image-2.6-Sunburst,924,76,939,61,0.4925,0.461456,0.5,0.924,0.061
+PoundNet (ProGAN),CloseSource_T2I,png,Nano-Banana-3,924,76,967,33,0.4785,0.408979,0.5,0.924,0.033
+PoundNet (ProGAN),CloseSource_T2I,jpg,GPT-Image-2.6-Sunburst,924,76,940,60,0.492,0.459439,0.5,0.924,0.06
+PoundNet (ProGAN),CloseSource_T2I,jpg,Nano-Banana-3,924,76,969,31,0.4775,0.410415,0.5,0.924,0.031
+RA-Det,CloseSource_T2I,png,GPT-Image-2.6-Sunburst,885,115,0,1000,0.9425,0.999854,0.5,0.885,1.0
+RA-Det,CloseSource_T2I,png,Nano-Banana-3,885,115,681,319,0.602,0.7266295,0.5,0.885,0.319
+RA-Det,CloseSource_T2I,jpg,GPT-Image-2.6-Sunburst,885,115,185,815,0.85,0.9075585,0.5,0.885,0.815
+RA-Det,CloseSource_T2I,jpg,Nano-Banana-3,885,115,655,345,0.615,0.733671,0.5,0.885,0.345
+SDAIE-BC,CloseSource_T2I,png,GPT-Image-2.6-Sunburst,980,20,12,988,0.984,0.997808,0.5,0.98,0.988
+SDAIE-BC,CloseSource_T2I,png,Nano-Banana-3,980,20,621,379,0.6795,0.899618,0.5,0.98,0.379
+SDAIE-BC,CloseSource_T2I,jpg,GPT-Image-2.6-Sunburst,980,20,899,101,0.5405,0.729542,0.5,0.98,0.101
+SDAIE-BC,CloseSource_T2I,jpg,Nano-Banana-3,980,20,886,114,0.547,0.808275,0.5,0.98,0.114
+SICA (train),CloseSource_T2I,png,GPT-Image-2.6-Sunburst,889,111,377,623,0.756,0.835111,0.5,0.889,0.623
+SICA (train),CloseSource_T2I,png,Nano-Banana-3,889,111,632,368,0.6285,0.693658,0.5,0.889,0.368
+SICA (train),CloseSource_T2I,jpg,GPT-Image-2.6-Sunburst,889,111,651,349,0.619,0.685442,0.5,0.889,0.349
+SICA (train),CloseSource_T2I,jpg,Nano-Banana-3,889,111,776,224,0.5565,0.597317,0.5,0.889,0.224
+SimLBR (GenImage),CloseSource_T2I,png,GPT-Image-2.6-Sunburst,715,285,560,440,0.5775,0.597305,0.5,0.715,0.44
+SimLBR (GenImage),CloseSource_T2I,png,Nano-Banana-3,715,285,651,349,0.532,0.548352,0.5,0.715,0.349
+SimLBR (GenImage),CloseSource_T2I,jpg,GPT-Image-2.6-Sunburst,715,285,569,431,0.573,0.588792,0.5,0.715,0.431
+SimLBR (GenImage),CloseSource_T2I,jpg,Nano-Banana-3,715,285,659,341,0.528,0.5404705,0.5,0.715,0.341
+Stay-Positive (Corvi+),CloseSource_T2I,png,GPT-Image-2.6-Sunburst,994,6,1,999,0.9965,0.999979,0.5,0.994,0.999
+Stay-Positive (Corvi+),CloseSource_T2I,png,Nano-Banana-3,994,6,13,987,0.9905,0.999386,0.5,0.994,0.987
+Stay-Positive (Corvi+),CloseSource_T2I,jpg,GPT-Image-2.6-Sunburst,994,6,65,935,0.9645,0.9918,0.5,0.994,0.935
+Stay-Positive (Corvi+),CloseSource_T2I,jpg,Nano-Banana-3,994,6,92,908,0.951,0.991296,0.5,0.994,0.908
+Stay-Positive (Rajan+),CloseSource_T2I,png,GPT-Image-2.6-Sunburst,999,1,874,126,0.5625,0.982654,0.5,0.999,0.126
+Stay-Positive (Rajan+),CloseSource_T2I,png,Nano-Banana-3,999,1,165,835,0.917,0.995674,0.5,0.999,0.835
+Stay-Positive (Rajan+),CloseSource_T2I,jpg,GPT-Image-2.6-Sunburst,999,1,916,84,0.5415,0.967399,0.5,0.999,0.084
+Stay-Positive (Rajan+),CloseSource_T2I,jpg,Nano-Banana-3,999,1,389,611,0.805,0.981269,0.5,0.999,0.611
+AIDE (SD v1.4),OpenSource_T2I,png,FLUX.1-dev,984,16,237,763,0.8735,0.952003,0.5,0.984,0.763
+AIDE (SD v1.4),OpenSource_T2I,png,FLUX.2-dev,984,16,319,681,0.8325,0.938582,0.5,0.984,0.681
+AIDE (SD v1.4),OpenSource_T2I,png,Ming-Image-0.2-Design,984,16,233,767,0.8755,0.946948,0.5,0.984,0.767
+AIDE (SD v1.4),OpenSource_T2I,png,MiniMax-H3-Image,984,16,237,763,0.8735,0.956198,0.5,0.984,0.763
+AIDE (SD v1.4),OpenSource_T2I,png,Qwen-Image-2.1,984,16,291,709,0.8465,0.954035,0.5,0.984,0.709
+AIDE (SD v1.4),OpenSource_T2I,png,SD3.5-Large,984,16,133,867,0.9255,0.973803,0.5,0.984,0.867
+AIDE (SD v1.4),OpenSource_T2I,png,flux-3-image-klein,984,16,192,808,0.896,0.963747,0.5,0.984,0.808
+AIDE (SD v1.4),OpenSource_T2I,jpg,FLUX.1-dev,984,16,861,139,0.5615,0.75868,0.5,0.984,0.139
+AIDE (SD v1.4),OpenSource_T2I,jpg,FLUX.2-dev,984,16,950,50,0.517,0.634662,0.5,0.984,0.05
+AIDE (SD v1.4),OpenSource_T2I,jpg,Ming-Image-0.2-Design,984,16,914,86,0.535,0.63994,0.5,0.984,0.086
+AIDE (SD v1.4),OpenSource_T2I,jpg,MiniMax-H3-Image,984,16,965,35,0.5095,0.5725455,0.5,0.984,0.035
+AIDE (SD v1.4),OpenSource_T2I,jpg,Qwen-Image-2.1,984,16,900,100,0.542,0.724177,0.5,0.984,0.1
+AIDE (SD v1.4),OpenSource_T2I,jpg,SD3.5-Large,984,16,951,49,0.5165,0.576269,0.5,0.984,0.049
+AIDE (SD v1.4),OpenSource_T2I,jpg,flux-3-image-klein,984,16,992,8,0.496,0.417385,0.5,0.984,0.008
+AlignedForensics (Ours-Sync),OpenSource_T2I,png,FLUX.1-dev,999,1,763,237,0.618,0.932497,0.5,0.999,0.237
+AlignedForensics (Ours-Sync),OpenSource_T2I,png,FLUX.2-dev,999,1,754,246,0.6225,0.905483,0.5,0.999,0.246
+AlignedForensics (Ours-Sync),OpenSource_T2I,png,Ming-Image-0.2-Design,999,1,56,944,0.9715,0.998625,0.5,0.999,0.944
+AlignedForensics (Ours-Sync),OpenSource_T2I,png,MiniMax-H3-Image,999,1,996,4,0.5015,0.629565,0.5,0.999,0.004
+AlignedForensics (Ours-Sync),OpenSource_T2I,png,Qwen-Image-2.1,999,1,841,159,0.579,0.889303,0.5,0.999,0.159
+AlignedForensics (Ours-Sync),OpenSource_T2I,png,SD3.5-Large,999,1,64,936,0.9675,0.995672,0.5,0.999,0.936
+AlignedForensics (Ours-Sync),OpenSource_T2I,png,flux-3-image-klein,999,1,876,124,0.5615,0.879181,0.5,0.999,0.124
+AlignedForensics (Ours-Sync),OpenSource_T2I,jpg,FLUX.1-dev,999,1,967,33,0.516,0.926087,0.5,0.999,0.033
+AlignedForensics (Ours-Sync),OpenSource_T2I,jpg,FLUX.2-dev,999,1,992,8,0.5035,0.822331,0.5,0.999,0.008
+AlignedForensics (Ours-Sync),OpenSource_T2I,jpg,Ming-Image-0.2-Design,999,1,346,654,0.8265,0.99447,0.5,0.999,0.654
+AlignedForensics (Ours-Sync),OpenSource_T2I,jpg,MiniMax-H3-Image,999,1,997,3,0.501,0.744646,0.5,0.999,0.003
+AlignedForensics (Ours-Sync),OpenSource_T2I,jpg,Qwen-Image-2.1,999,1,991,9,0.504,0.895848,0.5,0.999,0.009
+AlignedForensics (Ours-Sync),OpenSource_T2I,jpg,SD3.5-Large,999,1,442,558,0.7785,0.985977,0.5,0.999,0.558
+AlignedForensics (Ours-Sync),OpenSource_T2I,jpg,flux-3-image-klein,999,1,997,3,0.501,0.812751,0.5,0.999,0.003
+B-Free,OpenSource_T2I,png,FLUX.1-dev,949,51,817,183,0.566,0.628379,0.5,0.949,0.183
+B-Free,OpenSource_T2I,png,FLUX.2-dev,949,51,809,191,0.57,0.624675,0.5,0.949,0.191
+B-Free,OpenSource_T2I,png,Ming-Image-0.2-Design,949,51,732,268,0.6085,0.698968,0.5,0.949,0.268
+B-Free,OpenSource_T2I,png,MiniMax-H3-Image,949,51,529,471,0.71,0.865453,0.5,0.949,0.471
+B-Free,OpenSource_T2I,png,Qwen-Image-2.1,949,51,728,272,0.6105,0.717574,0.5,0.949,0.272
+B-Free,OpenSource_T2I,png,SD3.5-Large,949,51,49,951,0.95,0.989629,0.5,0.949,0.951
+B-Free,OpenSource_T2I,png,flux-3-image-klein,949,51,732,268,0.6085,0.684334,0.5,0.949,0.268
+B-Free,OpenSource_T2I,jpg,FLUX.1-dev,949,51,854,146,0.5475,0.585563,0.5,0.949,0.146
+B-Free,OpenSource_T2I,jpg,FLUX.2-dev,949,51,872,128,0.5385,0.541638,0.5,0.949,0.128
+B-Free,OpenSource_T2I,jpg,Ming-Image-0.2-Design,949,51,707,293,0.621,0.722184,0.5,0.949,0.293
+B-Free,OpenSource_T2I,jpg,MiniMax-H3-Image,949,51,501,499,0.724,0.87426,0.5,0.949,0.499
+B-Free,OpenSource_T2I,jpg,Qwen-Image-2.1,949,51,684,316,0.6325,0.7538265,0.5,0.949,0.316
+B-Free,OpenSource_T2I,jpg,SD3.5-Large,949,51,104,896,0.9225,0.975687,0.5,0.949,0.896
+B-Free,OpenSource_T2I,jpg,flux-3-image-klein,949,51,802,198,0.5735,0.613683,0.5,0.949,0.198
+C2P-CLIP (GenImage),OpenSource_T2I,png,FLUX.1-dev,646,354,24,976,0.811,0.9173805,0.5,0.646,0.976
+C2P-CLIP (GenImage),OpenSource_T2I,png,FLUX.2-dev,646,354,8,992,0.819,0.932273,0.5,0.646,0.992
+C2P-CLIP (GenImage),OpenSource_T2I,png,Ming-Image-0.2-Design,646,354,1,999,0.8225,0.9644915,0.5,0.646,0.999
+C2P-CLIP (GenImage),OpenSource_T2I,png,MiniMax-H3-Image,646,354,33,967,0.8065,0.9352775,0.5,0.646,0.967
+C2P-CLIP (GenImage),OpenSource_T2I,png,Qwen-Image-2.1,646,354,1,999,0.8225,0.957225,0.5,0.646,0.999
+C2P-CLIP (GenImage),OpenSource_T2I,png,SD3.5-Large,646,354,8,992,0.819,0.9590005,0.5,0.646,0.992
+C2P-CLIP (GenImage),OpenSource_T2I,png,flux-3-image-klein,646,354,1,999,0.8225,0.948787,0.5,0.646,0.999
+C2P-CLIP (GenImage),OpenSource_T2I,jpg,FLUX.1-dev,646,354,701,299,0.4725,0.464047,0.5,0.646,0.299
+C2P-CLIP (GenImage),OpenSource_T2I,jpg,FLUX.2-dev,646,354,738,262,0.454,0.4565955,0.5,0.646,0.262
+C2P-CLIP (GenImage),OpenSource_T2I,jpg,Ming-Image-0.2-Design,646,354,476,524,0.585,0.6379565,0.5,0.646,0.524
+C2P-CLIP (GenImage),OpenSource_T2I,jpg,MiniMax-H3-Image,646,354,708,292,0.469,0.476192,0.5,0.646,0.292
+C2P-CLIP (GenImage),OpenSource_T2I,jpg,Qwen-Image-2.1,646,354,730,270,0.458,0.4746575,0.5,0.646,0.27
+C2P-CLIP (GenImage),OpenSource_T2I,jpg,SD3.5-Large,646,354,760,240,0.443,0.4651855,0.5,0.646,0.24
+C2P-CLIP (GenImage),OpenSource_T2I,jpg,flux-3-image-klein,646,354,826,174,0.41,0.4024055,0.5,0.646,0.174
+DDA,OpenSource_T2I,png,FLUX.1-dev,939,61,150,850,0.8945,0.962202,0.5,0.939,0.85
+DDA,OpenSource_T2I,png,FLUX.2-dev,939,61,248,752,0.8455,0.937142,0.5,0.939,0.752
+DDA,OpenSource_T2I,png,Ming-Image-0.2-Design,939,61,106,894,0.9165,0.97711,0.5,0.939,0.894
+DDA,OpenSource_T2I,png,MiniMax-H3-Image,939,61,330,670,0.8045,0.904924,0.5,0.939,0.67
+DDA,OpenSource_T2I,png,Qwen-Image-2.1,939,61,129,871,0.905,0.970419,0.5,0.939,0.871
+DDA,OpenSource_T2I,png,SD3.5-Large,939,61,14,986,0.9625,0.99498,0.5,0.939,0.986
+DDA,OpenSource_T2I,png,flux-3-image-klein,939,61,106,894,0.9165,0.973778,0.5,0.939,0.894
+DDA,OpenSource_T2I,jpg,FLUX.1-dev,939,61,404,596,0.7675,0.883564,0.5,0.939,0.596
+DDA,OpenSource_T2I,jpg,FLUX.2-dev,939,61,638,362,0.6505,0.777702,0.5,0.939,0.362
+DDA,OpenSource_T2I,jpg,Ming-Image-0.2-Design,939,61,396,604,0.7715,0.890152,0.5,0.939,0.604
+DDA,OpenSource_T2I,jpg,MiniMax-H3-Image,939,61,449,551,0.745,0.861581,0.5,0.939,0.551
+DDA,OpenSource_T2I,jpg,Qwen-Image-2.1,939,61,334,666,0.8025,0.913325,0.5,0.939,0.666
+DDA,OpenSource_T2I,jpg,SD3.5-Large,939,61,165,835,0.887,0.954589,0.5,0.939,0.835
+DDA,OpenSource_T2I,jpg,flux-3-image-klein,939,61,518,482,0.7105,0.850483,0.5,0.939,0.482
+DEAR-c,OpenSource_T2I,png,FLUX.1-dev,984,16,7,993,0.9885,0.999078,0.5,0.984,0.993
+DEAR-c,OpenSource_T2I,png,FLUX.2-dev,984,16,7,993,0.9885,0.999108,0.5,0.984,0.993
+DEAR-c,OpenSource_T2I,png,Ming-Image-0.2-Design,984,16,0,1000,0.992,0.999999,0.5,0.984,1.0
+DEAR-c,OpenSource_T2I,png,MiniMax-H3-Image,984,16,536,464,0.724,0.901535,0.5,0.984,0.464
+DEAR-c,OpenSource_T2I,png,Qwen-Image-2.1,984,16,0,1000,0.992,0.999997,0.5,0.984,1.0
+DEAR-c,OpenSource_T2I,png,SD3.5-Large,984,16,0,1000,0.992,1,0.5,0.984,1.0
+DEAR-c,OpenSource_T2I,png,flux-3-image-klein,984,16,3,997,0.9905,0.999669,0.5,0.984,0.997
+DEAR-c,OpenSource_T2I,jpg,FLUX.1-dev,984,16,135,865,0.9245,0.988778,0.5,0.984,0.865
+DEAR-c,OpenSource_T2I,jpg,FLUX.2-dev,984,16,573,427,0.7055,0.949238,0.5,0.984,0.427
+DEAR-c,OpenSource_T2I,jpg,Ming-Image-0.2-Design,984,16,1,999,0.9915,0.999851,0.5,0.984,0.999
+DEAR-c,OpenSource_T2I,jpg,MiniMax-H3-Image,984,16,618,382,0.683,0.928901,0.5,0.984,0.382
+DEAR-c,OpenSource_T2I,jpg,Qwen-Image-2.1,984,16,10,990,0.987,0.998887,0.5,0.984,0.99
+DEAR-c,OpenSource_T2I,jpg,SD3.5-Large,984,16,27,973,0.9785,0.997826,0.5,0.984,0.973
+DEAR-c,OpenSource_T2I,jpg,flux-3-image-klein,984,16,119,881,0.9325,0.98994,0.5,0.984,0.881
+DEAR-r,OpenSource_T2I,png,FLUX.1-dev,994,6,94,906,0.95,0.994004,0.5,0.994,0.906
+DEAR-r,OpenSource_T2I,png,FLUX.2-dev,994,6,86,914,0.954,0.995445,0.5,0.994,0.914
+DEAR-r,OpenSource_T2I,png,Ming-Image-0.2-Design,994,6,0,1000,0.997,0.999999,0.5,0.994,1.0
+DEAR-r,OpenSource_T2I,png,MiniMax-H3-Image,994,6,772,228,0.611,0.873834,0.5,0.994,0.228
+DEAR-r,OpenSource_T2I,png,Qwen-Image-2.1,994,6,48,952,0.973,0.997701,0.5,0.994,0.952
+DEAR-r,OpenSource_T2I,png,SD3.5-Large,994,6,1,999,0.9965,0.99996,0.5,0.994,0.999
+DEAR-r,OpenSource_T2I,png,flux-3-image-klein,994,6,63,937,0.9655,0.998012,0.5,0.994,0.937
+DEAR-r,OpenSource_T2I,jpg,FLUX.1-dev,994,6,400,600,0.797,0.977339,0.5,0.994,0.6
+DEAR-r,OpenSource_T2I,jpg,FLUX.2-dev,994,6,827,173,0.5835,0.895092,0.5,0.994,0.173
+DEAR-r,OpenSource_T2I,jpg,Ming-Image-0.2-Design,994,6,17,983,0.9885,0.999584,0.5,0.994,0.983
+DEAR-r,OpenSource_T2I,jpg,MiniMax-H3-Image,994,6,932,68,0.531,0.855925,0.5,0.994,0.068
+DEAR-r,OpenSource_T2I,jpg,Qwen-Image-2.1,994,6,237,763,0.8785,0.991358,0.5,0.994,0.763
+DEAR-r,OpenSource_T2I,jpg,SD3.5-Large,994,6,102,898,0.946,0.993829,0.5,0.994,0.898
+DEAR-r,OpenSource_T2I,jpg,flux-3-image-klein,994,6,577,423,0.7085,0.958128,0.5,0.994,0.423
+DGS-Net,OpenSource_T2I,png,FLUX.1-dev,999,1,34,966,0.9825,0.993317,0.5,0.999,0.966
+DGS-Net,OpenSource_T2I,png,FLUX.2-dev,999,1,135,865,0.932,0.994635,0.5,0.999,0.865
+DGS-Net,OpenSource_T2I,png,Ming-Image-0.2-Design,999,1,0,1000,0.9995,1.0,0.5,0.999,1.0
+DGS-Net,OpenSource_T2I,png,MiniMax-H3-Image,999,1,4,996,0.9975,0.99996,0.5,0.999,0.996
+DGS-Net,OpenSource_T2I,png,Qwen-Image-2.1,999,1,0,1000,0.9995,0.999994,0.5,0.999,1.0
+DGS-Net,OpenSource_T2I,png,SD3.5-Large,999,1,8,992,0.9955,0.99964,0.5,0.999,0.992
+DGS-Net,OpenSource_T2I,png,flux-3-image-klein,999,1,420,580,0.7895,0.980908,0.5,0.999,0.58
+DGS-Net,OpenSource_T2I,jpg,FLUX.1-dev,999,1,993,7,0.503,0.4324145,0.5,0.999,0.007
+DGS-Net,OpenSource_T2I,jpg,FLUX.2-dev,999,1,998,2,0.5005,0.4077005,0.5,0.999,0.002
+DGS-Net,OpenSource_T2I,jpg,Ming-Image-0.2-Design,999,1,972,28,0.5135,0.520796,0.5,0.999,0.028
+DGS-Net,OpenSource_T2I,jpg,MiniMax-H3-Image,999,1,990,10,0.5045,0.454213,0.5,0.999,0.01
+DGS-Net,OpenSource_T2I,jpg,Qwen-Image-2.1,999,1,977,23,0.511,0.687448,0.5,0.999,0.023
+DGS-Net,OpenSource_T2I,jpg,SD3.5-Large,999,1,998,2,0.5005,0.513986,0.5,0.999,0.002
+DGS-Net,OpenSource_T2I,jpg,flux-3-image-klein,999,1,1000,0,0.4995,0.2190725,0.5,0.999,0.0
+DRCT (CLIP-L/14),OpenSource_T2I,png,FLUX.1-dev,378,622,220,780,0.579,0.6240555,0.5,0.378,0.78
+DRCT (CLIP-L/14),OpenSource_T2I,png,FLUX.2-dev,378,622,544,456,0.417,0.383802,0.5,0.378,0.456
+DRCT (CLIP-L/14),OpenSource_T2I,png,Ming-Image-0.2-Design,378,622,127,873,0.6255,0.7095995,0.5,0.378,0.873
+DRCT (CLIP-L/14),OpenSource_T2I,png,MiniMax-H3-Image,378,622,199,801,0.5895,0.636256,0.5,0.378,0.801
+DRCT (CLIP-L/14),OpenSource_T2I,png,Qwen-Image-2.1,378,622,83,917,0.6475,0.763012,0.5,0.378,0.917
+DRCT (CLIP-L/14),OpenSource_T2I,png,SD3.5-Large,378,622,246,754,0.566,0.615334,0.5,0.378,0.754
+DRCT (CLIP-L/14),OpenSource_T2I,png,flux-3-image-klein,378,622,556,444,0.411,0.372501,0.5,0.378,0.444
+DRCT (CLIP-L/14),OpenSource_T2I,jpg,FLUX.1-dev,378,622,294,706,0.542,0.564523,0.5,0.378,0.706
+DRCT (CLIP-L/14),OpenSource_T2I,jpg,FLUX.2-dev,378,622,531,469,0.4235,0.38996,0.5,0.378,0.469
+DRCT (CLIP-L/14),OpenSource_T2I,jpg,Ming-Image-0.2-Design,378,622,218,782,0.58,0.61609,0.5,0.378,0.782
+DRCT (CLIP-L/14),OpenSource_T2I,jpg,MiniMax-H3-Image,378,622,345,655,0.5165,0.536849,0.5,0.378,0.655
+DRCT (CLIP-L/14),OpenSource_T2I,jpg,Qwen-Image-2.1,378,622,220,780,0.579,0.640503,0.5,0.378,0.78
+DRCT (CLIP-L/14),OpenSource_T2I,jpg,SD3.5-Large,378,622,393,607,0.4925,0.495765,0.5,0.378,0.607
+DRCT (CLIP-L/14),OpenSource_T2I,jpg,flux-3-image-klein,378,622,690,310,0.344,0.29449,0.5,0.378,0.31
+FatFormer,OpenSource_T2I,png,FLUX.1-dev,904,96,943,57,0.4805,0.415087,0.5,0.904,0.057
+FatFormer,OpenSource_T2I,png,FLUX.2-dev,904,96,934,66,0.485,0.477168,0.5,0.904,0.066
+FatFormer,OpenSource_T2I,png,Ming-Image-0.2-Design,904,96,942,58,0.481,0.3882675,0.5,0.904,0.058
+FatFormer,OpenSource_T2I,png,MiniMax-H3-Image,904,96,960,40,0.472,0.355606,0.5,0.904,0.04
+FatFormer,OpenSource_T2I,png,Qwen-Image-2.1,904,96,828,172,0.538,0.567319,0.5,0.904,0.172
+FatFormer,OpenSource_T2I,png,SD3.5-Large,904,96,866,134,0.519,0.547405,0.5,0.904,0.134
+FatFormer,OpenSource_T2I,png,flux-3-image-klein,904,96,930,70,0.487,0.4050155,0.5,0.904,0.07
+FatFormer,OpenSource_T2I,jpg,FLUX.1-dev,904,96,995,5,0.4545,0.234601,0.5,0.904,0.005
+FatFormer,OpenSource_T2I,jpg,FLUX.2-dev,904,96,991,9,0.4565,0.303504,0.5,0.904,0.009
+FatFormer,OpenSource_T2I,jpg,Ming-Image-0.2-Design,904,96,990,10,0.457,0.235753,0.5,0.904,0.01
+FatFormer,OpenSource_T2I,jpg,MiniMax-H3-Image,904,96,988,12,0.458,0.274466,0.5,0.904,0.012
+FatFormer,OpenSource_T2I,jpg,Qwen-Image-2.1,904,96,954,46,0.475,0.3736125,0.5,0.904,0.046
+FatFormer,OpenSource_T2I,jpg,SD3.5-Large,904,96,968,32,0.468,0.336101,0.5,0.904,0.032
+FatFormer,OpenSource_T2I,jpg,flux-3-image-klein,904,96,987,13,0.4585,0.258222,0.5,0.904,0.013
+ForensicConcept (DINOv3),OpenSource_T2I,png,FLUX.1-dev,639,361,101,899,0.769,0.869464,0.5,0.639,0.899
+ForensicConcept (DINOv3),OpenSource_T2I,png,FLUX.2-dev,639,361,204,796,0.7175,0.821839,0.5,0.639,0.796
+ForensicConcept (DINOv3),OpenSource_T2I,png,Ming-Image-0.2-Design,639,361,27,973,0.806,0.9609135,0.5,0.639,0.973
+ForensicConcept (DINOv3),OpenSource_T2I,png,MiniMax-H3-Image,639,361,111,889,0.764,0.854697,0.5,0.639,0.889
+ForensicConcept (DINOv3),OpenSource_T2I,png,Qwen-Image-2.1,639,361,33,967,0.803,0.945371,0.5,0.639,0.967
+ForensicConcept (DINOv3),OpenSource_T2I,png,SD3.5-Large,639,361,16,984,0.8115,0.962448,0.5,0.639,0.984
+ForensicConcept (DINOv3),OpenSource_T2I,png,flux-3-image-klein,639,361,162,838,0.7385,0.8470565,0.5,0.639,0.838
+ForensicConcept (DINOv3),OpenSource_T2I,jpg,FLUX.1-dev,639,361,184,816,0.7275,0.811431,0.5,0.639,0.816
+ForensicConcept (DINOv3),OpenSource_T2I,jpg,FLUX.2-dev,639,361,378,622,0.6305,0.69308,0.5,0.639,0.622
+ForensicConcept (DINOv3),OpenSource_T2I,jpg,Ming-Image-0.2-Design,639,361,89,911,0.775,0.893861,0.5,0.639,0.911
+ForensicConcept (DINOv3),OpenSource_T2I,jpg,MiniMax-H3-Image,639,361,129,871,0.755,0.8327165,0.5,0.639,0.871
+ForensicConcept (DINOv3),OpenSource_T2I,jpg,Qwen-Image-2.1,639,361,74,926,0.7825,0.8990575,0.5,0.639,0.926
+ForensicConcept (DINOv3),OpenSource_T2I,jpg,SD3.5-Large,639,361,88,912,0.7755,0.893246,0.5,0.639,0.912
+ForensicConcept (DINOv3),OpenSource_T2I,jpg,flux-3-image-klein,639,361,410,590,0.6145,0.6635225,0.5,0.639,0.59
+GAPL,OpenSource_T2I,png,FLUX.1-dev,824,176,69,931,0.8775,0.9487235,0.5,0.824,0.931
+GAPL,OpenSource_T2I,png,FLUX.2-dev,824,176,179,821,0.8225,0.8992195,0.5,0.824,0.821
+GAPL,OpenSource_T2I,png,Ming-Image-0.2-Design,824,176,37,963,0.8935,0.977828,0.5,0.824,0.963
+GAPL,OpenSource_T2I,png,MiniMax-H3-Image,824,176,70,930,0.877,0.9521395,0.5,0.824,0.93
+GAPL,OpenSource_T2I,png,Qwen-Image-2.1,824,176,42,958,0.891,0.969099,0.5,0.824,0.958
+GAPL,OpenSource_T2I,png,SD3.5-Large,824,176,4,996,0.91,0.991345,0.5,0.824,0.996
+GAPL,OpenSource_T2I,png,flux-3-image-klein,824,176,87,913,0.8685,0.94226,0.5,0.824,0.913
+GAPL,OpenSource_T2I,jpg,FLUX.1-dev,824,176,256,744,0.784,0.8574115,0.5,0.824,0.744
+GAPL,OpenSource_T2I,jpg,FLUX.2-dev,824,176,489,511,0.6675,0.722449,0.5,0.824,0.511
+GAPL,OpenSource_T2I,jpg,Ming-Image-0.2-Design,824,176,148,852,0.838,0.9128245,0.5,0.824,0.852
+GAPL,OpenSource_T2I,jpg,MiniMax-H3-Image,824,176,275,725,0.7745,0.85184,0.5,0.824,0.725
+GAPL,OpenSource_T2I,jpg,Qwen-Image-2.1,824,176,212,788,0.806,0.882804,0.5,0.824,0.788
+GAPL,OpenSource_T2I,jpg,SD3.5-Large,824,176,178,822,0.823,0.8994475,0.5,0.824,0.822
+GAPL,OpenSource_T2I,jpg,flux-3-image-klein,824,176,468,532,0.678,0.753257,0.5,0.824,0.532
+LTD (UFD ProGAN),OpenSource_T2I,png,FLUX.1-dev,963,37,690,310,0.6365,0.767444,0.5,0.963,0.31
+LTD (UFD ProGAN),OpenSource_T2I,png,FLUX.2-dev,963,37,872,128,0.5455,0.709474,0.5,0.963,0.128
+LTD (UFD ProGAN),OpenSource_T2I,png,Ming-Image-0.2-Design,963,37,98,902,0.9325,0.983797,0.5,0.963,0.902
+LTD (UFD ProGAN),OpenSource_T2I,png,MiniMax-H3-Image,963,37,742,258,0.6105,0.765222,0.5,0.963,0.258
+LTD (UFD ProGAN),OpenSource_T2I,png,Qwen-Image-2.1,963,37,54,946,0.9545,0.989216,0.5,0.963,0.946
+LTD (UFD ProGAN),OpenSource_T2I,png,SD3.5-Large,963,37,597,403,0.683,0.86815,0.5,0.963,0.403
+LTD (UFD ProGAN),OpenSource_T2I,png,flux-3-image-klein,963,37,956,44,0.5035,0.665443,0.5,0.963,0.044
+LTD (UFD ProGAN),OpenSource_T2I,jpg,FLUX.1-dev,963,37,971,29,0.496,0.431016,0.5,0.963,0.029
+LTD (UFD ProGAN),OpenSource_T2I,jpg,FLUX.2-dev,963,37,994,6,0.4845,0.297563,0.5,0.963,0.006
+LTD (UFD ProGAN),OpenSource_T2I,jpg,Ming-Image-0.2-Design,963,37,933,67,0.515,0.482817,0.5,0.963,0.067
+LTD (UFD ProGAN),OpenSource_T2I,jpg,MiniMax-H3-Image,963,37,989,11,0.487,0.3499825,0.5,0.963,0.011
+LTD (UFD ProGAN),OpenSource_T2I,jpg,Qwen-Image-2.1,963,37,896,104,0.5335,0.6307585,0.5,0.963,0.104
+LTD (UFD ProGAN),OpenSource_T2I,jpg,SD3.5-Large,963,37,998,2,0.4825,0.372861,0.5,0.963,0.002
+LTD (UFD ProGAN),OpenSource_T2I,jpg,flux-3-image-klein,963,37,998,2,0.4825,0.198082,0.5,0.963,0.002
+OmniAID-DINO v2,OpenSource_T2I,png,FLUX.1-dev,988,12,622,378,0.683,0.870512,0.5,0.988,0.378
+OmniAID-DINO v2,OpenSource_T2I,png,FLUX.2-dev,988,12,809,191,0.5895,0.817083,0.5,0.988,0.191
+OmniAID-DINO v2,OpenSource_T2I,png,Ming-Image-0.2-Design,988,12,735,265,0.6265,0.85949,0.5,0.988,0.265
+OmniAID-DINO v2,OpenSource_T2I,png,MiniMax-H3-Image,988,12,936,64,0.526,0.59193,0.5,0.988,0.064
+OmniAID-DINO v2,OpenSource_T2I,png,Qwen-Image-2.1,988,12,844,156,0.572,0.812042,0.5,0.988,0.156
+OmniAID-DINO v2,OpenSource_T2I,png,SD3.5-Large,988,12,560,440,0.714,0.920609,0.5,0.988,0.44
+OmniAID-DINO v2,OpenSource_T2I,png,flux-3-image-klein,988,12,738,262,0.625,0.886651,0.5,0.988,0.262
+OmniAID-DINO v2,OpenSource_T2I,jpg,FLUX.1-dev,988,12,582,418,0.703,0.880551,0.5,0.988,0.418
+OmniAID-DINO v2,OpenSource_T2I,jpg,FLUX.2-dev,988,12,699,301,0.6445,0.862299,0.5,0.988,0.301
+OmniAID-DINO v2,OpenSource_T2I,jpg,Ming-Image-0.2-Design,988,12,672,328,0.658,0.893465,0.5,0.988,0.328
+OmniAID-DINO v2,OpenSource_T2I,jpg,MiniMax-H3-Image,988,12,934,66,0.527,0.590824,0.5,0.988,0.066
+OmniAID-DINO v2,OpenSource_T2I,jpg,Qwen-Image-2.1,988,12,772,228,0.608,0.846293,0.5,0.988,0.228
+OmniAID-DINO v2,OpenSource_T2I,jpg,SD3.5-Large,988,12,416,584,0.786,0.943967,0.5,0.988,0.584
+OmniAID-DINO v2,OpenSource_T2I,jpg,flux-3-image-klein,988,12,606,394,0.691,0.922888,0.5,0.988,0.394
+PROBE (DINOv2),OpenSource_T2I,png,FLUX.1-dev,977,23,812,188,0.5825,0.789241,0.5,0.977,0.188
+PROBE (DINOv2),OpenSource_T2I,png,FLUX.2-dev,977,23,734,266,0.6215,0.787757,0.5,0.977,0.266
+PROBE (DINOv2),OpenSource_T2I,png,Ming-Image-0.2-Design,977,23,251,749,0.863,0.96712,0.5,0.977,0.749
+PROBE (DINOv2),OpenSource_T2I,png,MiniMax-H3-Image,977,23,209,791,0.884,0.972641,0.5,0.977,0.791
+PROBE (DINOv2),OpenSource_T2I,png,Qwen-Image-2.1,977,23,543,457,0.717,0.916814,0.5,0.977,0.457
+PROBE (DINOv2),OpenSource_T2I,png,SD3.5-Large,977,23,6,994,0.9855,0.999237,0.5,0.977,0.994
+PROBE (DINOv2),OpenSource_T2I,png,flux-3-image-klein,977,23,144,856,0.9165,0.98509,0.5,0.977,0.856
+PROBE (DINOv2),OpenSource_T2I,jpg,FLUX.1-dev,977,23,897,103,0.54,0.726811,0.5,0.977,0.103
+PROBE (DINOv2),OpenSource_T2I,jpg,FLUX.2-dev,977,23,838,162,0.5695,0.731648,0.5,0.977,0.162
+PROBE (DINOv2),OpenSource_T2I,jpg,Ming-Image-0.2-Design,977,23,263,737,0.857,0.967161,0.5,0.977,0.737
+PROBE (DINOv2),OpenSource_T2I,jpg,MiniMax-H3-Image,977,23,197,803,0.89,0.974153,0.5,0.977,0.803
+PROBE (DINOv2),OpenSource_T2I,jpg,Qwen-Image-2.1,977,23,499,501,0.739,0.928519,0.5,0.977,0.501
+PROBE (DINOv2),OpenSource_T2I,jpg,SD3.5-Large,977,23,23,977,0.977,0.997329,0.5,0.977,0.977
+PROBE (DINOv2),OpenSource_T2I,jpg,flux-3-image-klein,977,23,178,822,0.8995,0.978132,0.5,0.977,0.822
+PoundNet (ProGAN),OpenSource_T2I,png,FLUX.1-dev,919,81,990,10,0.4645,0.267529,0.5,0.919,0.01
+PoundNet (ProGAN),OpenSource_T2I,png,FLUX.2-dev,919,81,976,24,0.4715,0.337497,0.5,0.919,0.024
+PoundNet (ProGAN),OpenSource_T2I,png,Ming-Image-0.2-Design,919,81,983,17,0.468,0.27686,0.5,0.919,0.017
+PoundNet (ProGAN),OpenSource_T2I,png,MiniMax-H3-Image,919,81,979,21,0.47,0.35671,0.5,0.919,0.021
+PoundNet (ProGAN),OpenSource_T2I,png,Qwen-Image-2.1,919,81,961,39,0.479,0.402274,0.5,0.919,0.039
+PoundNet (ProGAN),OpenSource_T2I,png,SD3.5-Large,919,81,975,25,0.472,0.320204,0.5,0.919,0.025
+PoundNet (ProGAN),OpenSource_T2I,png,flux-3-image-klein,919,81,980,20,0.4695,0.298743,0.5,0.919,0.02
+PoundNet (ProGAN),OpenSource_T2I,jpg,FLUX.1-dev,919,81,992,8,0.4635,0.257536,0.5,0.919,0.008
+PoundNet (ProGAN),OpenSource_T2I,jpg,FLUX.2-dev,919,81,982,18,0.4685,0.324696,0.5,0.919,0.018
+PoundNet (ProGAN),OpenSource_T2I,jpg,Ming-Image-0.2-Design,919,81,986,14,0.4665,0.26306,0.5,0.919,0.014
+PoundNet (ProGAN),OpenSource_T2I,jpg,MiniMax-H3-Image,919,81,980,20,0.4695,0.35397,0.5,0.919,0.02
+PoundNet (ProGAN),OpenSource_T2I,jpg,Qwen-Image-2.1,919,81,966,34,0.4765,0.383944,0.5,0.919,0.034
+PoundNet (ProGAN),OpenSource_T2I,jpg,SD3.5-Large,919,81,976,24,0.4715,0.310052,0.5,0.919,0.024
+PoundNet (ProGAN),OpenSource_T2I,jpg,flux-3-image-klein,919,81,983,17,0.468,0.2893945,0.5,0.919,0.017
+RA-Det,OpenSource_T2I,png,FLUX.1-dev,893,107,366,634,0.7635,0.8550525,0.5,0.893,0.634
+RA-Det,OpenSource_T2I,png,FLUX.2-dev,893,107,307,693,0.793,0.872687,0.5,0.893,0.693
+RA-Det,OpenSource_T2I,png,Ming-Image-0.2-Design,893,107,0,1000,0.9465,0.9975875,0.5,0.893,1.0
+RA-Det,OpenSource_T2I,png,MiniMax-H3-Image,893,107,213,787,0.84,0.9209715,0.5,0.893,0.787
+RA-Det,OpenSource_T2I,png,Qwen-Image-2.1,893,107,7,993,0.943,0.996433,0.5,0.893,0.993
+RA-Det,OpenSource_T2I,png,SD3.5-Large,893,107,481,519,0.706,0.798098,0.5,0.893,0.519
+RA-Det,OpenSource_T2I,png,flux-3-image-klein,893,107,241,759,0.826,0.8965195,0.5,0.893,0.759
+RA-Det,OpenSource_T2I,jpg,FLUX.1-dev,893,107,907,93,0.493,0.4317375,0.5,0.893,0.093
+RA-Det,OpenSource_T2I,jpg,FLUX.2-dev,893,107,682,318,0.6055,0.6180855,0.5,0.893,0.318
+RA-Det,OpenSource_T2I,jpg,Ming-Image-0.2-Design,893,107,204,796,0.8445,0.895547,0.5,0.893,0.796
+RA-Det,OpenSource_T2I,jpg,MiniMax-H3-Image,893,107,791,209,0.551,0.5739585,0.5,0.893,0.209
+RA-Det,OpenSource_T2I,jpg,Qwen-Image-2.1,893,107,284,716,0.8045,0.854182,0.5,0.893,0.716
+RA-Det,OpenSource_T2I,jpg,SD3.5-Large,893,107,759,241,0.567,0.597266,0.5,0.893,0.241
+RA-Det,OpenSource_T2I,jpg,flux-3-image-klein,893,107,576,424,0.6585,0.686113,0.5,0.893,0.424
+SDAIE-BC,OpenSource_T2I,png,FLUX.1-dev,974,26,16,984,0.979,0.997752,0.5,0.974,0.984
+SDAIE-BC,OpenSource_T2I,png,FLUX.2-dev,974,26,54,946,0.96,0.988969,0.5,0.974,0.946
+SDAIE-BC,OpenSource_T2I,png,Ming-Image-0.2-Design,974,26,7,993,0.9835,0.997215,0.5,0.974,0.993
+SDAIE-BC,OpenSource_T2I,png,MiniMax-H3-Image,974,26,3,997,0.9855,0.999813,0.5,0.974,0.997
+SDAIE-BC,OpenSource_T2I,png,Qwen-Image-2.1,974,26,25,975,0.9745,0.993835,0.5,0.974,0.975
+SDAIE-BC,OpenSource_T2I,png,SD3.5-Large,974,26,0,1000,0.987,0.999918,0.5,0.974,1.0
+SDAIE-BC,OpenSource_T2I,png,flux-3-image-klein,974,26,22,978,0.976,0.996561,0.5,0.974,0.978
+SDAIE-BC,OpenSource_T2I,jpg,FLUX.1-dev,974,26,691,309,0.6415,0.833071,0.5,0.974,0.309
+SDAIE-BC,OpenSource_T2I,jpg,FLUX.2-dev,974,26,883,117,0.5455,0.636547,0.5,0.974,0.117
+SDAIE-BC,OpenSource_T2I,jpg,Ming-Image-0.2-Design,974,26,677,323,0.6485,0.840531,0.5,0.974,0.323
+SDAIE-BC,OpenSource_T2I,jpg,MiniMax-H3-Image,974,26,989,11,0.4925,0.570065,0.5,0.974,0.011
+SDAIE-BC,OpenSource_T2I,jpg,Qwen-Image-2.1,974,26,833,167,0.5705,0.701077,0.5,0.974,0.167
+SDAIE-BC,OpenSource_T2I,jpg,SD3.5-Large,974,26,906,94,0.534,0.681275,0.5,0.974,0.094
+SDAIE-BC,OpenSource_T2I,jpg,flux-3-image-klein,974,26,912,88,0.531,0.609992,0.5,0.974,0.088
+SICA (train),OpenSource_T2I,png,FLUX.1-dev,851,149,168,832,0.8415,0.913792,0.5,0.851,0.832
+SICA (train),OpenSource_T2I,png,FLUX.2-dev,851,149,214,786,0.8185,0.895651,0.5,0.851,0.786
+SICA (train),OpenSource_T2I,png,Ming-Image-0.2-Design,851,149,140,860,0.8555,0.92717,0.5,0.851,0.86
+SICA (train),OpenSource_T2I,png,MiniMax-H3-Image,851,149,503,497,0.674,0.76025,0.5,0.851,0.497
+SICA (train),OpenSource_T2I,png,Qwen-Image-2.1,851,149,271,729,0.79,0.880987,0.5,0.851,0.729
+SICA (train),OpenSource_T2I,png,SD3.5-Large,851,149,322,678,0.7645,0.844822,0.5,0.851,0.678
+SICA (train),OpenSource_T2I,png,flux-3-image-klein,851,149,359,641,0.746,0.827812,0.5,0.851,0.641
+SICA (train),OpenSource_T2I,jpg,FLUX.1-dev,851,149,622,378,0.6145,0.687747,0.5,0.851,0.378
+SICA (train),OpenSource_T2I,jpg,FLUX.2-dev,851,149,741,259,0.555,0.602324,0.5,0.851,0.259
+SICA (train),OpenSource_T2I,jpg,Ming-Image-0.2-Design,851,149,683,317,0.584,0.661324,0.5,0.851,0.317
+SICA (train),OpenSource_T2I,jpg,MiniMax-H3-Image,851,149,743,257,0.554,0.624646,0.5,0.851,0.257
+SICA (train),OpenSource_T2I,jpg,Qwen-Image-2.1,851,149,707,293,0.572,0.639893,0.5,0.851,0.293
+SICA (train),OpenSource_T2I,jpg,SD3.5-Large,851,149,836,164,0.5075,0.524019,0.5,0.851,0.164
+SICA (train),OpenSource_T2I,jpg,flux-3-image-klein,851,149,838,162,0.5065,0.515696,0.5,0.851,0.162
+SimLBR (GenImage),OpenSource_T2I,png,FLUX.1-dev,725,275,183,817,0.771,0.869708,0.5,0.725,0.817
+SimLBR (GenImage),OpenSource_T2I,png,FLUX.2-dev,725,275,314,686,0.7055,0.781283,0.5,0.725,0.686
+SimLBR (GenImage),OpenSource_T2I,png,Ming-Image-0.2-Design,725,275,356,644,0.6845,0.753429,0.5,0.725,0.644
+SimLBR (GenImage),OpenSource_T2I,png,MiniMax-H3-Image,725,275,715,285,0.505,0.504694,0.5,0.725,0.285
+SimLBR (GenImage),OpenSource_T2I,png,Qwen-Image-2.1,725,275,481,519,0.622,0.667572,0.5,0.725,0.519
+SimLBR (GenImage),OpenSource_T2I,png,SD3.5-Large,725,275,255,745,0.735,0.817665,0.5,0.725,0.745
+SimLBR (GenImage),OpenSource_T2I,png,flux-3-image-klein,725,275,323,677,0.701,0.78089,0.5,0.725,0.677
+SimLBR (GenImage),OpenSource_T2I,jpg,FLUX.1-dev,725,275,212,788,0.7565,0.853476,0.5,0.725,0.788
+SimLBR (GenImage),OpenSource_T2I,jpg,FLUX.2-dev,725,275,332,668,0.6965,0.765089,0.5,0.725,0.668
+SimLBR (GenImage),OpenSource_T2I,jpg,Ming-Image-0.2-Design,725,275,383,617,0.671,0.736884,0.5,0.725,0.617
+SimLBR (GenImage),OpenSource_T2I,jpg,MiniMax-H3-Image,725,275,724,276,0.5005,0.49824,0.5,0.725,0.276
+SimLBR (GenImage),OpenSource_T2I,jpg,Qwen-Image-2.1,725,275,518,482,0.6035,0.647037,0.5,0.725,0.482
+SimLBR (GenImage),OpenSource_T2I,jpg,SD3.5-Large,725,275,277,723,0.724,0.804556,0.5,0.725,0.723
+SimLBR (GenImage),OpenSource_T2I,jpg,flux-3-image-klein,725,275,343,657,0.691,0.766544,0.5,0.725,0.657
+Stay-Positive (Corvi+),OpenSource_T2I,png,FLUX.1-dev,996,4,64,936,0.966,0.998359,0.5,0.996,0.936
+Stay-Positive (Corvi+),OpenSource_T2I,png,FLUX.2-dev,996,4,95,905,0.9505,0.998174,0.5,0.996,0.905
+Stay-Positive (Corvi+),OpenSource_T2I,png,Ming-Image-0.2-Design,996,4,0,1000,0.998,1,0.5,0.996,1.0
+Stay-Positive (Corvi+),OpenSource_T2I,png,MiniMax-H3-Image,996,4,483,517,0.7565,0.982042,0.5,0.996,0.517
+Stay-Positive (Corvi+),OpenSource_T2I,png,Qwen-Image-2.1,996,4,3,997,0.9965,0.999957,0.5,0.996,0.997
+Stay-Positive (Corvi+),OpenSource_T2I,png,SD3.5-Large,996,4,0,1000,0.998,1,0.5,0.996,1.0
+Stay-Positive (Corvi+),OpenSource_T2I,png,flux-3-image-klein,996,4,6,994,0.995,0.999722,0.5,0.996,0.994
+Stay-Positive (Corvi+),OpenSource_T2I,jpg,FLUX.1-dev,996,4,565,435,0.7155,0.977103,0.5,0.996,0.435
+Stay-Positive (Corvi+),OpenSource_T2I,jpg,FLUX.2-dev,996,4,952,48,0.522,0.904016,0.5,0.996,0.048
+Stay-Positive (Corvi+),OpenSource_T2I,jpg,Ming-Image-0.2-Design,996,4,17,983,0.9895,0.999212,0.5,0.996,0.983
+Stay-Positive (Corvi+),OpenSource_T2I,jpg,MiniMax-H3-Image,996,4,716,284,0.64,0.955494,0.5,0.996,0.284
+Stay-Positive (Corvi+),OpenSource_T2I,jpg,Qwen-Image-2.1,996,4,125,875,0.9355,0.992693,0.5,0.996,0.875
+Stay-Positive (Corvi+),OpenSource_T2I,jpg,SD3.5-Large,996,4,71,929,0.9625,0.997633,0.5,0.996,0.929
+Stay-Positive (Corvi+),OpenSource_T2I,jpg,flux-3-image-klein,996,4,424,576,0.786,0.989422,0.5,0.996,0.576
+Stay-Positive (Rajan+),OpenSource_T2I,png,FLUX.1-dev,999,1,883,117,0.558,0.983712,0.5,0.999,0.117
+Stay-Positive (Rajan+),OpenSource_T2I,png,FLUX.2-dev,999,1,901,99,0.549,0.979333,0.5,0.999,0.099
+Stay-Positive (Rajan+),OpenSource_T2I,png,Ming-Image-0.2-Design,999,1,51,949,0.974,0.999792,0.5,0.999,0.949
+Stay-Positive (Rajan+),OpenSource_T2I,png,MiniMax-H3-Image,999,1,989,11,0.505,0.942729,0.5,0.999,0.011
+Stay-Positive (Rajan+),OpenSource_T2I,png,Qwen-Image-2.1,999,1,837,163,0.581,0.985483,0.5,0.999,0.163
+Stay-Positive (Rajan+),OpenSource_T2I,png,SD3.5-Large,999,1,102,898,0.9485,0.999263,0.5,0.999,0.898
+Stay-Positive (Rajan+),OpenSource_T2I,png,flux-3-image-klein,999,1,882,118,0.5585,0.990403,0.5,0.999,0.118
+Stay-Positive (Rajan+),OpenSource_T2I,jpg,FLUX.1-dev,999,1,977,23,0.511,0.959018,0.5,0.999,0.023
+Stay-Positive (Rajan+),OpenSource_T2I,jpg,FLUX.2-dev,999,1,999,1,0.5,0.904427,0.5,0.999,0.001
+Stay-Positive (Rajan+),OpenSource_T2I,jpg,Ming-Image-0.2-Design,999,1,408,592,0.7955,0.996324,0.5,0.999,0.592
+Stay-Positive (Rajan+),OpenSource_T2I,jpg,MiniMax-H3-Image,999,1,994,6,0.5025,0.909897,0.5,0.999,0.006
+Stay-Positive (Rajan+),OpenSource_T2I,jpg,Qwen-Image-2.1,999,1,908,92,0.5455,0.971684,0.5,0.999,0.092
+Stay-Positive (Rajan+),OpenSource_T2I,jpg,SD3.5-Large,999,1,485,515,0.757,0.988271,0.5,0.999,0.515
+Stay-Positive (Rajan+),OpenSource_T2I,jpg,flux-3-image-klein,999,1,989,11,0.505,0.960866,0.5,0.999,0.011

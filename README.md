@@ -40,7 +40,13 @@ Eight additional checkpoints evaluated on the same six VAEs. All values are perc
 
 [Full 22-configuration leaderboard and evaluation details](results/) · [Per-VAE results for all eight added checkpoints](results/eval.csv)
 
-## Verify the paper results
+## FutureBench-T2I and FutureBench-T2I-Aligned
+
+[Both T2I leaderboards](results/t2i/) · [All 396 detector, generator and view combinations](results/t2i/metrics.csv)
+
+All 22 Eval configurations were tested on the same nine generators in two studies. Each comparison uses 1,000 photographs and 1,000 generated images. The two leaderboards keep the studies separate because the source sets and captioning procedures differ. The paper's Table 5 uses the original 14 configurations.
+
+## Verify the results
 
 From the repository root, run with Python 3.11 or later. No image downloads, model weights or third-party packages are needed.
 
@@ -49,7 +55,7 @@ python3 verify_release.py
 python3 paper/v6.3.3/verify.py
 ```
 
-The first command checks file integrity and the seven dataset manifests. The second recomputes mean balanced accuracy and rank correlations, checks the 340 validation settings against their means, and verifies 10,000 upload timestamps. It does not rerun detector inference. The [snapshot cited in Appendix A](https://github.com/graydove/FutureBench/tree/a64a34bb4ad8e87653f454078050401ce385c2c9/paper/v6.3.3) preserves the original result files.
+The first command checks file integrity and the seven dataset manifests, then validates the additional Eval rows and all 396 T2I rows. The second recomputes mean balanced accuracy and rank correlations, checks the 340 validation settings against their means, and verifies 10,000 upload timestamps. It does not rerun detector inference. The [snapshot cited in Appendix A](https://github.com/graydove/FutureBench/tree/a64a34bb4ad8e87653f454078050401ce385c2c9/paper/v6.3.3) preserves the original result files.
 
 ## Get the data
 
